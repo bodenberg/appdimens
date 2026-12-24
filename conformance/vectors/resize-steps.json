@@ -1,0 +1,13 @@
+{"spec": "1.0", "suite": "resize-steps", "op": "resizeSteps", "description": "The candidates of a range: how many, the first and the last.", "tolerance": {"relative": 1e-06, "absolute": 2e-05}, "cases": [
+{"id":"resize-steps-0000","in":{"min":12.0,"max":20.0,"step":1.0},"out":{"count":9,"first":12.0,"last":20.0}},
+{"id":"resize-steps-0001","in":{"min":12.0,"max":20.0,"step":3.0},"out":{"count":4,"first":12.0,"last":20.0}},
+{"id":"resize-steps-0002","in":{"min":20.0,"max":12.0,"step":2.0},"out":{"count":5,"first":12.0,"last":20.0}},
+{"id":"resize-steps-0003","in":{"min":12.0,"max":20.0,"step":0.0},"out":{"count":1,"first":12.0,"last":12.0}},
+{"id":"resize-steps-0004","in":{"min":12.0,"max":20.0,"step":-1.0},"out":{"count":1,"first":12.0,"last":12.0}},
+{"id":"resize-steps-0005","in":{"min":16.0,"max":16.0,"step":1.0},"out":{"count":1,"first":16.0,"last":16.0}},
+{"id":"resize-steps-0006","in":{"min":8.0,"max":96.0,"step":0.5},"out":{"count":177,"first":8.0,"last":96.0}},
+{"id":"resize-steps-0007","in":{"min":10.0,"max":11.0,"step":0.1},"out":{"count":11,"first":10.0,"last":11.0}},
+{"id":"resize-steps-0008","in":{"min":0.0,"max":100.0,"step":7.0},"out":{"count":16,"first":0.0,"last":100.0}},
+{"id":"resize-steps-0009","in":{"min":5.0,"max":6.0,"step":10.0},"out":{"count":2,"first":5.0,"last":6.0}},
+{"id":"resize-steps-0010","in":{"min":0.0,"max":6000.0,"step":1.0},"out":{"count":4096,"first":0.0,"last":4095.0}}
+]}

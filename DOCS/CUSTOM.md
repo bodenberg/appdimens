@@ -1,6 +1,6 @@
 # 🧪 Custom strategies — your own scaling, on every platform
 
-> **Status:** new module in every code library (Android, KMP, iOS, Flutter, React Native, Web, .NET, games), on each repository's `main` branch after its pull request is merged; not in a published release yet. The Android XML resource libraries (`appdimens-sdps` / `appdimens-ssps`) offer only the scaled strategy and have no custom module.
+> **Status:** new module in every code library (Android, KMP, iOS, Flutter, React Native, Web, .NET, games) and in the Python, Qt, GTK, LVGL and Roku ports, on each repository's `main` branch. Package registries can be behind `main`: if your package manager does not find the custom module, it has not been released there yet. The Android XML resource libraries (`appdimens-sdps` / `appdimens-ssps`) offer only the scaled strategy and have no custom module.
 
 The 14 built-in strategies (`sdp`, `asdp`, `psdp`…) cover most apps. When yours needs **its own growth law** — a different design frame, a formula of your own, different behavior on tablets, TVs or watches — the **custom** module lets you define it once and use it like any other token. The math and the JSON format are identical on every platform, and a shared 540-case fixture checks that every library gives the same numbers.
 

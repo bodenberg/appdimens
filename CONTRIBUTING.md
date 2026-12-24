@@ -232,7 +232,7 @@ Brief description of changes
 
 ### Review Process
 
-1. **Automated Checks**: Run tests and linters in the **relevant submodule**; this meta-repo may not define a global CI pipeline
+1. **Automated Checks**: Run tests and linters in the **relevant submodule**. This hub runs the [conformance kit](conformance/README.md) against the libraries that pass it; a change to a formula must keep it green
 2. **Code Review**: Maintainers review the code
 3. **Testing**: Changes are tested on multiple devices
 4. **Approval**: At least one maintainer approval required

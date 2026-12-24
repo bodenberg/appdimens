@@ -96,10 +96,12 @@ plumbing), and $S$ selects a **kernel** — `scaled`, `auto`, `percent`, `power`
 The kernels in `appdimens-dynamic` are not generic. They obey four invariants
 that surface in every public surface:
 
-1. **Reference fixed point.** Every kernel satisfies $f_S(b,c_{0}) = b$ when the
+1. **Reference fixed point.** Every kernel except `fluid` satisfies $f_S(b,c_{0}) = b$ when the
    snapshot $c_0$ matches the reference frame
    $(W_0, H_0, \rho_0) = (300\,\text{dp},\,533\,\text{dp},\,1.78)$
    [`DesignScaleConstants.kt`](https://github.com/bodenberg/appdimens-dynamic/blob/main/library/src/main/java/com/appdimens/dynamic/core/DesignScaleConstants.kt).
+   `fluid` is a band around the base and starts at $0.8\,b$ there ([§5.6](#56-fluid--clamped-affine-band)); `density` reads the dpi bucket,
+   so its fixed point is $160\,\text{dpi}$.
 2. **Monotone growth (in the relevant axis).** For the strategies that scale
    with device extent, $f_S$ is non‑decreasing in the chosen axis $d$. Two
    strategies break this on purpose — `fluid` saturates outside a band,
@@ -256,20 +258,13 @@ pre‑computed mould `aspectRatioMul = 1 + \kappa L_\rho` is published by
 the `auto`, `power`, `logarithmic`, `interpolated`, `diagonal`, `perimeter`,
 `fluid`, `fill`, `fit`, and `density` paths in their `*a` variants).
 
-### 4.3 Why a lookup for $\ln(\rho/\rho_0)$
+### 4.3 How $\ln(\rho/\rho_0)$ is evaluated
 
-Evaluating $\ln$ on every configuration change is cheap on x86 but visibly
-non‑trivial in tight Compose recompositions on weakly‑ordered ARM64. The
-library replaces it with a $111$‑entry **sorted `FloatArray` plus binary
-search** (`AspectRatioLookup`) keyed by $\hat\rho = \rho/\rho_0$ and valued
-by $L_\rho$. The table covers ratios from $\rho \approx 0.56$ (extreme
-portrait) up to $\approx 12$ (theoretical $12\text{K}$ panoramic). When the
-incoming $\hat\rho$ falls within the per‑entry tolerance of $\pm 0.35\%$
-the lookup returns directly; otherwise `fastLn` falls back to `kotlin.math.ln`
-and memoises the result via `DimenCache.getOrPutAspectRatio`. This pattern is
-the closest the library gets to caching an analytic function and is
-**orthogonal to the curves themselves** — it does not change any equation,
-only the cost of evaluating it.
+$L_\rho$ depends only on the window, so the library evaluates the exact natural
+logarithm once per configuration change, inside `DimenCache.updateFactors`, and
+every token reads the stored value. Versions
+before 3.1.7 used a table of pre‑computed ratios there. `fastLn` returns $0$ for
+a ratio that is not finite and positive, which switches the mould off.
 
 ### 4.4 What the mould is *not*
 
@@ -541,7 +536,8 @@ each value costs one multiply. A per‑value $F$ makes the kernel value‑depend
 shape $b \cdot E$ with $E$ independent of $b$ — then $E$ is evaluated once per
 window and the result is bit‑identical. The text language, the JSON format and
 the numbers are shared by every library and checked by a 540‑case
-cross‑platform fixture. Guide: [CUSTOM.md](CUSTOM.md).
+cross‑platform fixture. Guide: [CUSTOM.md](CUSTOM.md); exact rules:
+[conformance specification](../conformance/SPEC.md#9-custom-strategies).
 
 ---
 
@@ -651,8 +647,8 @@ The kernels above are stated as mathematical objects. Their implementation in
   changes (any of $s_{\min}, s_{\max}, sw$, `densityDpi`, `fontScale`).
   Orientation flips alone do not clear: the orientation bit is part of the
   key.
-- **Aspect‑ratio fast path.** `AspectRatioLookup` plus `fastLn` replace a
-  transcendental on the hot path of any `*a` token after the first call.
+- **Aspect‑ratio fast path.** $\ln(\rho/\rho_0)$ is evaluated once per
+  configuration, so an `*a` token costs multiplications only.
 - **Multi‑window bypass.** When `ignoreMultiWindows = true` and the
   heuristic flags the window as constrained, the strategy returns the raw
   base, by design.
@@ -723,8 +719,7 @@ auditable — every output traces to a single formula and a single
   `resize` subsystem (§6) is the bridge when a token must fit a *concrete*
   rectangle.
 - The mould of §4 is calibrated for AR sweeps observed in shipping mobile
-  hardware. Extreme aspect ratios past the `AspectRatioLookup` range fall
-  back to a single `kotlin.math.ln` call and still behave smoothly, but the
+  hardware. Extreme aspect ratios still behave smoothly, but the
   empirical constants $\varepsilon$ and $\kappa$ are not claimed to be
   optimal for every panel imaginable.
 - All math is in 32‑bit floats. Tokens beyond the safe range
@@ -834,7 +829,7 @@ When inspecting the library, the most informative files for each kernel are:
 The aspect‑ratio mould of [§4](#4-the-aspect-ratio-mould-the-optional-a-suffix)
 is shared across kernels via
 [`DimenCache.calculateRawScaling`](https://github.com/bodenberg/appdimens-dynamic/blob/main/library/src/main/java/com/appdimens/dynamic/core/DimenCache.kt)
-and the lookup table in
+and the logarithm in
 [`core/AspectRatioLookup.kt`](https://github.com/bodenberg/appdimens-dynamic/blob/main/library/src/main/java/com/appdimens/dynamic/core/AspectRatioLookup.kt).
 The shared screen plumbing — inverters, multi‑window heuristics, and
 `readScreenDp` — lives in

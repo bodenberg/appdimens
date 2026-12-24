@@ -276,6 +276,7 @@ For AI tools that read a summary file, see [`LLMS.txt`](LLMS.txt).
 | Handle rotation and foldables | [DOCS/ORIENTATION.md](DOCS/ORIENTATION.md) |
 | Understand the math | [DOCS/THEORY.md](DOCS/THEORY.md) |
 | Write my own scaling rule (custom strategies) | [DOCS/CUSTOM.md](DOCS/CUSTOM.md) |
+| Check that a library computes the right numbers, or port AppDimens to a new language | [conformance/README.md](conformance/README.md) · [specification](conformance/SPEC.md) |
 | See pictures and comparisons | [IMAGES/README.md](IMAGES/README.md) · [interactive comparison](DOCS/html/SCALING_COMPARISON_COMPLETE.html) |
 | Read the papers (PDF) | [Precision scaling](DOCS/AppDimens_Precision_Scaling.pdf) · [Android](DOCS/AppDimens_Precision_Android_Scaling.pdf) · [UI](DOCS/AppDimens_Precision_UI_Scaling.pdf) · [Beyond DP](DOCS/Beyond_DP_Scaling.pdf) |
 
@@ -312,6 +313,7 @@ This hub includes every library as a **Git submodule** (a link to another reposi
 ```text
 appdimens/                   ← you are here (the hub: docs + shared ideas)
 ├── DOCS/                    ← guides, examples, theory, migration
+├── conformance/             ← the exact rules and 15 347 neutral test cases for every library
 ├── skills/                  ← hub AI skill (routes to the right library)
 ├── appdimens-dynamic/       ← Android Compose / Kotlin / Java
 ├── appdimens-sdps/          ← Android XML sizes
