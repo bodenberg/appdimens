@@ -184,6 +184,8 @@ Version 2 or higher is rejected.
 - `axis`, device names and built-in ids ignore case. A cycle, an unknown parent or an unknown `default` is an error.
 - A document must be rejected as a whole when a field has the wrong type, a number is not finite, a minimum is above its
   maximum (also after a rule is applied), or a formula does not parse. A boolean is not a number.
+  Exception: when `reference`, `axis`, `extends`, `orientation`, `version`, `default` or a rule's `name` has the wrong JSON type,
+  the reference ignores the field instead of rejecting the document. No vector covers those cases, and a library may reject them.
 - The exact borders, including what is tolerated, are the 70 cases of [`documents.json`](vectors/documents.json).
 
 ### 9.2 Rules
