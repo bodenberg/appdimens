@@ -147,8 +147,8 @@ The candidates of a range `(min, max, step)` are `min, min + step, min + 2 × st
 - a reversed range is swapped; `step ≤ 0` gives only `min`;
 - `max` is always a candidate, even when the step does not land on it (unless the next rule drops it). A last step within `step × 0.0001` of `max` counts as `max`;
 - at most 4096 candidates; what lies beyond them, `max` included, is dropped;
-- a candidate should be computed as `min + i × step`. Adding `step` repeatedly in 32 bits, as the reference does, drifts by up
-  to 0.015 near the limit of 4096, which is within one hundredth of a pixel for usual ranges.
+- a candidate should be computed as `min + i × step`. Adding `step` repeatedly in 32 bits, as `appdimens-dynamic` 3.2.0 does,
+  drifts (up to 0.095 over 200 000 random ranges) and in rare ranges changes the number of candidates.
 
 The search returns the largest candidate that is ≤ the limit, or 0 when none is. A public wrapper may return `min` instead
 when nothing fits, if it documents that.
