@@ -2,10 +2,10 @@
 
 Every example on this page does the **same thing**: 16 of spacing, a 48-tall box and 16-size text. AppDimens then makes them look right on phones, tablets, foldables and TVs — automatically.
 
-> **Versions:** every library is **3.2.0**, except Web (**3.2.1**) and .NET (**3.6.1**). All of them are in production.
+> **Versions:** every library is **3.2.0**, except Web (**3.2.1**) and .NET (**3.6.1**). All of them are in production. PHP (**3.3.0**) is new and not on Packagist yet.
 > **Not sure which strategy to use?** Start with `sdp` / `ssp`. If your app also runs on tablets or TVs, try the `auto` versions (`asdp` / `assp`). See the [Guide](GUIDE.md).
 
-**Jump to:** [Android Compose](#android--jetpack-compose-appdimens-dynamic) · [Android Views](#android--kotlin--java-views-appdimens-dynamic) · [Android XML](#android--xml-appdimens-sdps--appdimens-ssps) · [KMP](#kotlin-multiplatform-appdimens-kmp) · [iOS](#apple--ios--macos-appdimens-ios) · [Flutter](#flutter-appdimens-flutter) · [React Native](#react-native-appdimens-react-native) · [Web](#web-appdimens-web--npm-webdimens) · [.NET](#net-appdimens-net-binding) · [Games](#games-appdimens-games) · [Comparison](#the-same-token-on-every-platform)
+**Jump to:** [Android Compose](#android--jetpack-compose-appdimens-dynamic) · [Android Views](#android--kotlin--java-views-appdimens-dynamic) · [Android XML](#android--xml-appdimens-sdps--appdimens-ssps) · [KMP](#kotlin-multiplatform-appdimens-kmp) · [iOS](#apple--ios--macos-appdimens-ios) · [Flutter](#flutter-appdimens-flutter) · [React Native](#react-native-appdimens-react-native) · [Web](#web-appdimens-web--npm-webdimens) · [.NET](#net-appdimens-net-binding) · [PHP](#php-appdimens-php) · [Games](#games-appdimens-games) · [Comparison](#the-same-token-on-every-platform)
 
 ---
 
@@ -438,6 +438,30 @@ text_obj.data.size = render_dimens(scene).asdp(0.12)
 ```
 
 📘 [README](https://github.com/bodenberg/appdimens-py/blob/main/README.md) · [Blender](https://github.com/bodenberg/appdimens-py/blob/main/docs/BLENDER.md)
+
+---
+
+## PHP (`appdimens-php`)
+
+PHP 8.1+ — Laravel, Symfony, WordPress and plain PHP. A page gets CSS that follows the window without JavaScript; an image, a PDF
+or an e-mail gets numbers.
+
+```php
+use AppDimens\Css\Page;
+use AppDimens\Dimens;
+use AppDimens\DimenMetrics;
+
+echo (new Page())->inject('<html><head></head><body class="p:16sdp fs:16ssp">Hello</body></html>');
+
+$d = new Dimens(new DimenMetrics(width: 411, height: 914, density: 2.625));
+$d->sdp(16);              // 21.92
+$d->css('8sdp 16sdp');    // 10.96px 21.92px
+```
+
+Laravel: the `CompileDimens` middleware or `@appdimensStyles`. Symfony: `AppDimensBundle` and `{{ appdimens_styles() }}`.
+WordPress: install the plugin and add the class `p:16sdp` to a block.
+
+📘 [README](https://github.com/bodenberg/appdimens-php/blob/main/README.md) · [Integrations](https://github.com/bodenberg/appdimens-php/blob/main/docs/INTEGRATIONS.md) · [Example application](https://github.com/bodenberg/appdimens-php/tree/main/examples/gallery)
 
 ---
 

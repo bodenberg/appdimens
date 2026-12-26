@@ -8,7 +8,7 @@
 [![Release](https://img.shields.io/badge/release-3.2.0-1d4ed8.svg)](#-pick-your-platform)
 [![Status](https://img.shields.io/badge/status-all%20projects%20in%20production-15803d.svg)](#-pick-your-platform)
 [![License](https://img.shields.io/badge/license-Apache%202.0-15803d.svg)](LICENSE)
-[![Platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20KMP%20%7C%20Flutter%20%7C%20React%20Native%20%7C%20Web%20%7C%20.NET%20%7C%20Qt%20%7C%20GTK%20%7C%20LVGL%20%7C%20Roku%20%7C%20Python%20%7C%20Games-f59e0b.svg)](#-pick-your-platform)
+[![Platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20KMP%20%7C%20Flutter%20%7C%20React%20Native%20%7C%20Web%20%7C%20.NET%20%7C%20Qt%20%7C%20GTK%20%7C%20LVGL%20%7C%20Roku%20%7C%20Python%20%7C%20PHP%20%7C%20Games-f59e0b.svg)](#-pick-your-platform)
 
 [![Beginner guide](https://img.shields.io/badge/Start%20here-Beginner%20guide-7c3aed?style=for-the-badge&logo=gitbook&logoColor=white&labelColor=5b21b6)](DOCS/GUIDE.md)
 [![Examples](https://img.shields.io/badge/Copy%20%26%20paste-Examples-15803d?style=for-the-badge&logo=markdown&logoColor=white&labelColor=14532d)](DOCS/EXAMPLES.md)
@@ -33,8 +33,8 @@ Tablet  →    38 dp   ✅ same proportion
 TV      →    58 dp   ✅ still readable
 ```
 
-- ✅ **Same names on every platform** — `sdp`, `ssp`, `asdp`… mean the same thing on Android, iOS, Flutter, React Native, Web, .NET, Qt, GTK, LVGL, Roku, Python and in games.
-- ✅ **Production-ready** — every library below is published and stable.
+- ✅ **Same names on every platform** — `sdp`, `ssp`, `asdp`… mean the same thing on Android, iOS, Flutter, React Native, Web, .NET, Qt, GTK, LVGL, Roku, Python, PHP and in games.
+- ✅ **Production-ready** — every library below is published and stable (PHP is new and not on Packagist yet).
 - ✅ **Tiny and fast** — a calculation takes a few nanoseconds.
 - ✅ **Free and open source** — Apache 2.0.
 
@@ -79,10 +79,11 @@ Every platform has its **own repository** (linked below). This repository is the
 | **LVGL** — v8.3 / v9 on MCUs and embedded Linux (ESP32, STM32, RP2040, Zephyr…) | [appdimens-lvgl](https://github.com/bodenberg/appdimens-lvgl) | **3.2.0** | ESP-IDF component · PlatformIO `bodenberg/appdimens-lvgl` · Arduino · CMake | [README](https://github.com/bodenberg/appdimens-lvgl/blob/main/README.md) |
 | **Roku** — BrightScript / SceneGraph channels (FHD, HD, SD coordinate spaces, 10-foot UI) | [appdimens-roku](https://github.com/bodenberg/appdimens-roku) | **3.2.0** | copy `source/AppDimens*.brs` into the channel | [README](https://github.com/bodenberg/appdimens-roku/blob/main/README.md) |
 | **Python** — Tkinter, PySide/PyQt, Kivy, pygame, pyglet, wx, Dear PyGui, Panda3D, **Blender** | [appdimens-py](https://github.com/bodenberg/appdimens-py) | **3.2.0** | `pip install appdimens` · Blender add-on zip | [README](https://github.com/bodenberg/appdimens-py/blob/main/README.md) |
+| **PHP** — Laravel, Symfony, **WordPress**, plain PHP; responsive CSS for pages, numbers for images, PDFs and e-mail | [appdimens-php](https://github.com/bodenberg/appdimens-php) | **3.3.0** (not on Packagist yet) | [from the repository](https://github.com/bodenberg/appdimens-php/blob/main/docs/PUBLISHING.md#before-the-package-is-published) · WordPress plugin zip | [README](https://github.com/bodenberg/appdimens-php/blob/main/README.md) |
 | **Games** — Unity, Unreal Engine 5, Godot 4, custom C/C++ engines, .NET engines, Android; Windows, Linux, Steam Deck, Proton, macOS, iOS, Web, consoles; OpenGL, Vulkan, Direct3D 11/12, Metal, WebGPU; FSR, DLSS, XeSS | [appdimens-games](https://github.com/bodenberg/appdimens-games) | **3.3.0** | Unity UPM · UE5 plugin · Godot addon · CMake `native/` · `implementation("io.github.bodenberg:appdimens-games:3.3.0")` | [Engines](https://github.com/bodenberg/appdimens-games/blob/main/DOCUMENTATION/ENGINES.md) · [Beginner guide](https://github.com/bodenberg/appdimens-games/blob/main/DOCUMENTATION/GUIDE-FOR-BEGINNERS.md) |
 
 > [!NOTE]
-> All libraries are **in production**. Android, KMP and Games (Android) are on **Maven Central**, Flutter on **pub.dev**, React Native and Web on **npm**, .NET on **NuGet**, iOS via **Swift Package Manager**, Python on **PyPI**, LVGL on the **ESP-IDF / PlatformIO / Arduino** registries; Qt, GTK and the game-engine packages build from source (CMake, Meson, Unity UPM, Unreal and Godot plugins). Each repository's README is the final word on its install line.
+> All libraries are **in production**. Android, KMP and Games (Android) are on **Maven Central**, Flutter on **pub.dev**, React Native and Web on **npm**, .NET on **NuGet**, iOS via **Swift Package Manager**, Python on **PyPI**, PHP installs from its repository (not on Packagist yet), LVGL on the **ESP-IDF / PlatformIO / Arduino** registries; Qt, GTK and the game-engine packages build from source (CMake, Meson, Unity UPM, Unreal and Godot plugins). Each repository's README is the final word on its install line.
 
 ---
 
@@ -168,6 +169,12 @@ font.size = AppDimens().fontSize(32) : pad = cdp(16, "brand")   ' custom strateg
 ```python
 import appdimens as ad
 pad, text = ad.sdp(16), ad.ssp(18)          # Blender: appdimens_blender.region_dimens(context.region)
+```
+
+**PHP (Laravel · Symfony · WordPress)**
+```php
+echo (new AppDimens\Css\Page())->inject($html);                          // class="p:16sdp" → responsive CSS, no JavaScript
+$pad = (new Dimens(DimenMetrics::fromPixels(1080, 1920, 3)))->sdpPx(16);  // numbers for an image or a PDF
 ```
 
 **Games (Unity · Unreal · Godot · C/C++)**
@@ -259,6 +266,7 @@ Each library also ships its own skill with the detailed API:
 | LVGL | [appdimens-lvgl/skills](https://github.com/bodenberg/appdimens-lvgl/tree/main/skills) |
 | Roku | [appdimens-roku/skills](https://github.com/bodenberg/appdimens-roku/tree/main/skills) |
 | Python / Blender | [appdimens-py/skills](https://github.com/bodenberg/appdimens-py/tree/main/skills) |
+| PHP | [appdimens-php/skills](https://github.com/bodenberg/appdimens-php/tree/main/skills) |
 | Games | [appdimens-games/skills](https://github.com/bodenberg/appdimens-games/tree/main/skills) |
 
 For AI tools that read a summary file, see [`LLMS.txt`](LLMS.txt).
@@ -329,6 +337,7 @@ appdimens/                   ← you are here (the hub: docs + shared ideas)
 ├── appdimens-lvgl/          ← LVGL v8/v9 (MCUs, embedded Linux)
 ├── appdimens-roku/          ← Roku BrightScript / SceneGraph
 ├── appdimens-py/            ← Python (Tk, Qt, Kivy, pygame…) + Blender add-on
+├── appdimens-php/           ← PHP — Laravel, Symfony, WordPress; responsive CSS, images, PDFs
 ├── appdimens-games/         ← Games: Unity, Unreal, Godot, C/C++, .NET, Android — every platform & graphics API
 └── appdimens-skills/        ← AI assistant skills for every library (npx appdimens-skills)
 ```
@@ -362,7 +371,7 @@ Only need one platform? Just use that library's repository directly.
 - **Como usar:** troque `16.dp` por `16.sdp` e `16.sp` por `16.ssp`. A biblioteca ajusta o valor sozinha para a tela atual.
 - **Celular + tablet/TV no mesmo app?** Use `16.asdp` / `16.assp` (estratégia *auto*): cresce normalmente no celular e desacelera em telas grandes.
 - **Todas as bibliotecas estão em produção**, na versão **3.2.0** (Web na **3.2.1**, .NET na **3.6.1**, Games na **3.3.0**).
-- **Novas plataformas:** **Qt** (Widgets/QML, Qt 5 e 6), **GTK** (3 e 4), **LVGL** (microcontroladores, sem FPU), **Roku** (BrightScript/SceneGraph), **Python** (Tkinter, PySide, Kivy, pygame e **Blender**).
+- **Novas plataformas:** **Qt** (Widgets/QML, Qt 5 e 6), **GTK** (3 e 4), **LVGL** (microcontroladores, sem FPU), **Roku** (BrightScript/SceneGraph), **Python** (Tkinter, PySide, Kivy, pygame e **Blender**), **PHP** (Laravel, Symfony e WordPress; ainda fora do Packagist).
 - **Jogos em todas as plataformas:** `appdimens-games` 3.3 atende Unity, Unreal Engine 5, Godot 4, engines próprias em C/C++ e .NET — Windows, Linux, Steam Deck, Proton, macOS, iOS, Android, Web e consoles; OpenGL, Vulkan, DirectX 11/12, Metal e WebGPU; presets de FSR, DLSS, XeSS, MetalFX e TSR; FOV para ultrawide; jogos 2D, pixel art, 3D, FPS, mundo aberto e AAA.
 - **Escolha sua plataforma** na tabela [📦 Pick your platform](#-pick-your-platform) — cada uma tem guia para iniciantes.
 - **Nenhuma estratégia serve?** O novo módulo *custom* deixa você escrever a sua própria regra em uma linha, com autocomplete (`CustomScaleStrategy { (width / 360f).coerceIn(0.85f, 1.8f) }`), ou em texto num JSON compartilhado entre apps e plataformas — veja [DOCS/CUSTOM.md](DOCS/CUSTOM.md).

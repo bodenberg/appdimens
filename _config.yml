@@ -21,4 +21,5 @@ exclude:
   - appdimens-gtk
   - appdimens-lvgl
   - appdimens-py
+  - appdimens-php
   - appdimens-roku

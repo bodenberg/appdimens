@@ -70,3 +70,7 @@
 	path = appdimens-roku
 	url = https://github.com/bodenberg/appdimens-roku
 	branch = main
+[submodule "appdimens-php"]
+	path = appdimens-php
+	url = https://github.com/bodenberg/appdimens-php
+	branch = main

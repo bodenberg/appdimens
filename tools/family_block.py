@@ -26,6 +26,7 @@ ROWS = [
     ("LVGL 8/9 — MCUs, embedded Linux", "appdimens-lvgl", "`lv_ad_sdp(16)`"),
     ("Roku — BrightScript / SceneGraph", "appdimens-roku", "`sdp(16)` · `ad.sdp(16)`"),
     ("Python — Tkinter, Qt, Kivy, pygame, Blender", "appdimens-py", "`ad.sdp(16)`"),
+    ("PHP — Laravel, Symfony, WordPress", "appdimens-php", "`$d->sdp(16)` · `16sdp`"),
     ("Games — Unity, Unreal, Godot, C/C++, .NET, Android", "appdimens-games",
      "`64f.ASdp()` · `AppDimens.asdp(64)` · `appdimens::asdp(64)`"),
 ]

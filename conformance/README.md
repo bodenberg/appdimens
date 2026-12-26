@@ -22,6 +22,7 @@ python3 conformance/run.py -- node conformance/adapters/js_adapter.cjs web appdi
 python3 conformance/run.py -- node conformance/adapters/js_adapter.cjs react-native appdimens-react-native
 python3 conformance/run.py -- python3 conformance/adapters/flutter_adapter.py appdimens-flutter           # after flutter pub get
 python3 conformance/run.py -- dotnet run --project conformance/adapters/dotnet -p:AppDimens="$PWD/appdimens-net-binding/appdimens-net/src" --
+python3 conformance/run.py -- php appdimens-php/conformance/adapter.php
 ```
 
 `--suite names` runs one suite, `--show 20` prints more failures. The exit code is 0 only when every case passes;
@@ -75,11 +76,11 @@ Run on 2026-12-26 with the `main` branch of each library.
 
 | Implementation | Passed | Failed | Not supported |
 |---|---|---|---|
-| Independent oracle, `appdimens-py`, `appdimens-web`, `appdimens-flutter`, `appdimens-net-binding`, C core (`appdimens-gtk`, `-qt`, `-lvgl`, native games) | 15 347 | 0 | 0 |
+| Independent oracle, `appdimens-py`, `appdimens-web`, `appdimens-php`, `appdimens-flutter`, `appdimens-net-binding`, C core (`appdimens-gtk`, `-qt`, `-lvgl`, native games) | 15 347 | 0 | 0 |
 | `appdimens-react-native` | 14 417 | 0 | 930: smallest width is always the shorter side of the window |
 
-`appdimens-kmp`, `appdimens-ios` and `appdimens-roku` have no adapter in their `main` yet; their own tests cover part of the
-same ground. `appdimens-games` runs these cases in its own workflow.
+`appdimens-kmp` and `appdimens-roku` have no adapter yet; their own tests cover part of the same ground. `appdimens-ios` and
+`appdimens-games` run these cases in their own workflows.
 [The workflow](../.github/workflows/conformance.yml) runs the implementations that pass today and must keep passing.
 
 ## Regenerate the vectors

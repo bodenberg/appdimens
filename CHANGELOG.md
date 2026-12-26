@@ -11,6 +11,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Latest — in production (`main`)
 
+### PHP — 2026-12-26
+
+- ➕ **New submodule [`appdimens-php`](https://github.com/bodenberg/appdimens-php) 3.3.0** — PHP 8.1+ with no dependencies: responsive CSS with the names of the Web library and no JavaScript, exact numbers for images, PDFs and e-mail, custom strategies, Laravel, Symfony, Twig and a WordPress plugin, and an example application. Passes the 15 347 conformance cases and joins the workflow. Not on Packagist yet.
+
+### CI — 2026-12-26
+
+- ⬆️ Every submodule points to its current `main`. The conformance vectors regenerate without a change.
+- 🧪 The conformance workflow also runs GTK, Qt, LVGL, Flutter and .NET with their own adapters, and tolerates no known failure any more.
+
 ### Conformance kit — 2026-12-24
 
 - 🧪 **New [`conformance/`](conformance/README.md):** a written [specification](conformance/SPEC.md) of every strategy (custom included), short names, text, pixels, units, resize and the JSON format; 15 347 neutral JSON cases generated from the source of `appdimens-dynamic`; a runner with no dependencies; an independent second implementation; adapters for Python, C, Web, React Native, .NET and Flutter.
