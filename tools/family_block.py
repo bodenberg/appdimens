@@ -27,6 +27,7 @@ ROWS = [
     ("Roku — BrightScript / SceneGraph", "appdimens-roku", "`sdp(16)` · `ad.sdp(16)`"),
     ("Python — Tkinter, Qt, Kivy, pygame, Blender", "appdimens-py", "`ad.sdp(16)`"),
     ("PHP — Laravel, Symfony, WordPress", "appdimens-php", "`$d->sdp(16)` · `16sdp`"),
+    ("Rust — egui, iced, Slint, Bevy, embedded", "appdimens-rust", "`d.sdp(16.0)`"),
     ("Games — Unity, Unreal, Godot, C/C++, .NET, Android", "appdimens-games",
      "`64f.ASdp()` · `AppDimens.asdp(64)` · `appdimens::asdp(64)`"),
 ]

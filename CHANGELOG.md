@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Latest — in production (`main`)
 
+### Rust — 2026-12-26
+
+- ➕ **New submodule [`appdimens-rust`](https://github.com/bodenberg/appdimens-rust) 3.3.0** — Rust 1.82+ with no mandatory dependencies and no `unsafe`, also without the standard library: every strategy and name, custom strategies, resize, physical units, a gallery and examples for iced, Slint and Bevy. Passes the 15 347 conformance cases and joins the workflow. Not on crates.io yet.
+
 ### PHP — 2026-12-26
 
 - ➕ **New submodule [`appdimens-php`](https://github.com/bodenberg/appdimens-php) 3.3.0** — PHP 8.1+ with no dependencies: responsive CSS with the names of the Web library and no JavaScript, exact numbers for images, PDFs and e-mail, custom strategies, Laravel, Symfony, Twig and a WordPress plugin, and an example application. Passes the 15 347 conformance cases and joins the workflow. Not on Packagist yet.
