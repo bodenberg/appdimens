@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Example apps — 2026-12-26
 
-- 🖼️ `appdimens-qt` and `appdimens-lvgl` have a complete example app that shows every feature; the LVGL one also runs on the computer. The submodules of Qt, LVGL, .NET and Web point to their current `main`.
+- 🖼️ `appdimens-gtk`, `appdimens-qt` and `appdimens-lvgl` have a complete example app that shows every feature; the LVGL one also runs on the computer. The submodules of GTK, Qt, LVGL, .NET and Web point to their current `main`.
 - 🧪 The C adapter of the conformance kit is the one the libraries use: all 15 347 cases, with nothing declared as not supported.
 
 ### HarmonyOS — 2026-12-26

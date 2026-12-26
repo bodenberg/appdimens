@@ -384,7 +384,7 @@ appdimens_scope_add_css(ad, ".card { padding: 16sdp; border-radius: 12sdp; } .ti
 gtk_widget_set_margin_top(box, appdimens_scope_px(ad, "8sdp"));
 ```
 
-📘 [README](https://github.com/bodenberg/appdimens-gtk/blob/main/README.md) — the portable C99 core `appdimens.h` works in any C/C++ toolkit.
+📘 [README](https://github.com/bodenberg/appdimens-gtk/blob/main/README.md) · 🖼️ [Complete example app](https://github.com/bodenberg/appdimens-gtk/tree/main/examples/showcase) — the portable C99 core `appdimens.h` works in any C/C++ toolkit.
 
 ---
 
