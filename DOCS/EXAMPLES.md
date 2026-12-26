@@ -2,10 +2,10 @@
 
 Every example on this page does the **same thing**: 16 of spacing, a 48-tall box and 16-size text. AppDimens then makes them look right on phones, tablets, foldables and TVs — automatically.
 
-> **Versions:** every library is **3.2.0**, except Web (**3.2.1**) and .NET (**3.6.1**). All of them are in production. PHP (**3.3.0**) is new and not on Packagist yet.
+> **Versions:** every library is **3.2.0**, except Web (**3.2.1**) and .NET (**3.6.1**). All of them are in production. PHP, Rust and HarmonyOS (**3.3.0**) are new and not on Packagist, crates.io and ohpm yet.
 > **Not sure which strategy to use?** Start with `sdp` / `ssp`. If your app also runs on tablets or TVs, try the `auto` versions (`asdp` / `assp`). See the [Guide](GUIDE.md).
 
-**Jump to:** [Android Compose](#android--jetpack-compose-appdimens-dynamic) · [Android Views](#android--kotlin--java-views-appdimens-dynamic) · [Android XML](#android--xml-appdimens-sdps--appdimens-ssps) · [KMP](#kotlin-multiplatform-appdimens-kmp) · [iOS](#apple--ios--macos-appdimens-ios) · [Flutter](#flutter-appdimens-flutter) · [React Native](#react-native-appdimens-react-native) · [Web](#web-appdimens-web--npm-webdimens) · [.NET](#net-appdimens-net-binding) · [PHP](#php-appdimens-php) · [Rust](#rust-appdimens-rust) · [Games](#games-appdimens-games) · [Comparison](#the-same-token-on-every-platform)
+**Jump to:** [Android Compose](#android--jetpack-compose-appdimens-dynamic) · [Android Views](#android--kotlin--java-views-appdimens-dynamic) · [Android XML](#android--xml-appdimens-sdps--appdimens-ssps) · [KMP](#kotlin-multiplatform-appdimens-kmp) · [iOS](#apple--ios--macos-appdimens-ios) · [Flutter](#flutter-appdimens-flutter) · [React Native](#react-native-appdimens-react-native) · [Web](#web-appdimens-web--npm-webdimens) · [.NET](#net-appdimens-net-binding) · [PHP](#php-appdimens-php) · [Rust](#rust-appdimens-rust) · [HarmonyOS](#harmonyos-appdimens-harmonyos) · [Games](#games-appdimens-games) · [Comparison](#the-same-token-on-every-platform)
 
 ---
 
@@ -480,6 +480,29 @@ d.set_metrics(d.metrics().with_size(914.0, 411.0)); // the window changed
 ```
 
 📘 [README](https://github.com/bodenberg/appdimens-rust/blob/main/README.md) · [Integrations](https://github.com/bodenberg/appdimens-rust/blob/main/docs/INTEGRATIONS.md) · [Example application](https://github.com/bodenberg/appdimens-rust/tree/main/examples/gallery)
+
+---
+
+## HarmonyOS (`appdimens-harmonyos`)
+
+ArkTS and ArkUI, HarmonyOS 5.0.0 (API 12) or later. Attach the library to the window once, in your `UIAbility`:
+
+```ts
+this.dimens = attachWindow(stage.getMainWindowSync());
+```
+
+Then use the names in any component. ArkUI builds them again when the window changes.
+
+```ts
+import { sdp, ssp } from 'appdimens';
+
+Column() {
+  Text('Hello').fontSize(ssp(16))
+}
+.padding(sdp(16))
+```
+
+📘 [README](https://github.com/bodenberg/appdimens-harmonyos/blob/main/README.md) · [API](https://github.com/bodenberg/appdimens-harmonyos/blob/main/docs/API.md) · [Example app](https://github.com/bodenberg/appdimens-harmonyos/tree/main/example)
 
 ---
 
