@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Latest — in production (`main`)
 
+### Conformance kit — 2026-12-24
+
+- 🧪 **New [`conformance/`](conformance/README.md):** a written [specification](conformance/SPEC.md) of every strategy (custom included), short names, text, pixels, units, resize and the JSON format; 15 347 neutral JSON cases generated from the source of `appdimens-dynamic`; a runner with no dependencies; an independent second implementation; adapters for Python, C, Web, React Native, .NET and Flutter.
+- 🔁 A workflow runs the kit for Python, Web, React Native and the C core shared by GTK, Qt, LVGL and native games. .NET and Flutter still have known differences, listed in the [status table](conformance/README.md#status), and join it when they are fixed.
+- 📚 `DOCS/THEORY.md`: the logarithm of the aspect ratio is computed exactly (the 111-entry table no longer exists), and `fluid` does not return the base at the reference window. `DOCS/CUSTOM.md`: status updated.
+
 ### New platforms — 2026-11-15 — Qt, GTK, LVGL, Roku, Python/Blender · Games 3.3.0 on every platform
 
 - ➕ **New submodule [`appdimens-roku`](https://github.com/bodenberg/appdimens-roku) 3.2.0** — Roku BrightScript / SceneGraph: coordinate space from the manifest's `ui_resolutions` (FHD/HD/SD, firmware autoscale), modes reference (px at 1920×1080 → coordinates) / tv (Android TV 960×540 dp) / pixel, 432 token methods, safe zones, integer font sizes; tested in brs-engine (10 560 parity factors, SceneGraph example) and validated with the BrighterScript compiler.

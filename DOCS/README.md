@@ -17,6 +17,7 @@ Welcome! This folder explains AppDimens for **every platform at once**. Code for
 | Handle rotation, split screen, foldables | [ORIENTATION.md](ORIENTATION.md) | 5 min |
 | Understand the math behind each strategy | [THEORY.md](THEORY.md) | 30+ min |
 | Write my own scaling rule (custom strategies) | [CUSTOM.md](CUSTOM.md) | 10 min |
+| Port AppDimens, or check that a library computes the right numbers | [conformance kit](../conformance/README.md) · [specification](../conformance/SPEC.md) | 15 min |
 
 ```mermaid
 flowchart LR

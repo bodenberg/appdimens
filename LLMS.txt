@@ -12,6 +12,7 @@
 - [Orientation — rotation, split screen, foldables, inverters](DOCS/ORIENTATION.md)
 - [Theory — formulas of every strategy](DOCS/THEORY.md)
 - [Custom strategies — your own scaling rule on every platform (code, text, JSON)](DOCS/CUSTOM.md)
+- [Conformance specification — exact rules every library must compute, with neutral JSON test vectors](conformance/SPEC.md) ([kit](conformance/README.md))
 - [AI skill for the whole family](skills/SKILL.md)
 - [appdimens-skills — installable skill pack for every AI agent (`npx appdimens-skills`)](https://github.com/bodenberg/appdimens-skills)
 - [Changelog](CHANGELOG.md)

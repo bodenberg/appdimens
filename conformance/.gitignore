@@ -1,0 +1,3 @@
+__pycache__/
+adapters/dotnet/bin/
+adapters/dotnet/obj/

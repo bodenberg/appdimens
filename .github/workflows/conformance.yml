@@ -1,0 +1,57 @@
+name: Conformance
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: conformance-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The vectors must follow from the pinned reference, and from the written rules.
+  vectors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth 1 appdimens-dynamic
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.14.3' }
+      - name: Independent implementation agrees with every vector
+        run: python3 conformance/run.py -- python3 conformance/oracle/oracle.py
+      - name: Vectors match the reference
+        run: python3 conformance/reference/generate.py --source appdimens-dynamic --check
+
+  libraries:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { library: appdimens-py, command: python3 conformance/adapters/python_adapter.py appdimens-py }
+          - { library: appdimens-web, npm: true, command: node conformance/adapters/js_adapter.cjs web appdimens-web }
+          # One core, the same file in appdimens-gtk, -qt, -lvgl and -games. Known failures: it accepts a blank strategy id
+          # and adds a candidate beyond the 4096 of a resize.
+          - { library: appdimens-gtk, flags: --allow-unsupported --known-failure blank-id --known-failure resize-0053 --known-failure resize-0054, command: python3 conformance/adapters/c_adapter.py appdimens-gtk/include/appdimens }
+          # The smallest width is always the shorter side of the window there.
+          - { library: appdimens-react-native, npm: true, flags: --allow-unsupported, command: node conformance/adapters/js_adapter.cjs react-native appdimens-react-native }
+    name: ${{ matrix.library }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth 1 ${{ matrix.library }}
+      - uses: actions/setup-node@v4
+        if: matrix.npm
+        with: { node-version: 22 }
+      - run: npm ci --ignore-scripts
+        if: matrix.npm
+        working-directory: ${{ matrix.library }}
+      - run: python3 conformance/run.py ${{ matrix.flags }} -- ${{ matrix.command }}
