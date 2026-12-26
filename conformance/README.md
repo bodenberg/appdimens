@@ -22,6 +22,7 @@ python3 conformance/run.py -- node conformance/adapters/js_adapter.cjs web appdi
 python3 conformance/run.py -- node conformance/adapters/js_adapter.cjs react-native appdimens-react-native
 python3 conformance/run.py -- python3 conformance/adapters/flutter_adapter.py appdimens-flutter           # after flutter pub get
 python3 conformance/run.py -- dotnet run --project conformance/adapters/dotnet -p:AppDimens="$PWD/appdimens-net-binding/appdimens-net/src" --
+python3 conformance/run.py -- php appdimens-php/conformance/adapter.php
 ```
 
 `--suite names` runs one suite, `--show 20` prints more failures. The exit code is 0 only when every case passes;
@@ -71,11 +72,11 @@ library's public function, or the check proves nothing. A target that cannot sta
 
 ## Status
 
-Run on 2026-12-24 with the `main` branch of each library.
+Run on 2026-12-24 with the `main` branch of each library (`appdimens-php`: 2026-12-26).
 
 | Implementation | Passed | Failed | Not supported |
 |---|---|---|---|
-| Independent oracle, `appdimens-py`, `appdimens-web` | 15 347 | 0 | 0 |
+| Independent oracle, `appdimens-py`, `appdimens-web`, `appdimens-php` | 15 347 | 0 | 0 |
 | `appdimens-react-native` | 14 417 | 0 | 930: smallest width is always the shorter side of the window |
 | C core (`appdimens-gtk`, `-qt`, `-lvgl`, native games) | 15 266 | 3: accepts a blank strategy id; adds one resize candidate beyond the limit of 4096 | 78: no sp from units, no radius helpers, no step table, smallest step instead of 0 when nothing fits |
 | `appdimens-flutter` | 14 734 | 514: `percent` with aspect ratio, text from millimetres, radius from circumference, `rules` given as an object | 99: names it does not declare, text from cm and inches |
