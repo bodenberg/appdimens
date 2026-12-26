@@ -41,6 +41,7 @@ jobs:
           - { library: appdimens-web, npm: true, command: node conformance/adapters/js_adapter.cjs web appdimens-web }
           - { library: appdimens-php, command: php appdimens-php/conformance/adapter.php }
           - { library: appdimens-rust, cargo: true, command: appdimens-rust/target/release/appdimens-conformance }
+          - { library: appdimens-harmonyos, npm: true, command: node appdimens-harmonyos/conformance/adapter.cjs }
           # One core, the same file in the three and in appdimens-games.
           - { library: appdimens-gtk, command: python3 appdimens-gtk/tests/conformance/c_adapter.py appdimens-gtk/include/appdimens }
           - { library: appdimens-qt, command: python3 appdimens-qt/tests/conformance/c_adapter.py appdimens-qt/include/appdimens }
