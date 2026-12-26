@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Latest — in production (`main`)
 
+### Example apps — 2026-12-26
+
+- 🖼️ `appdimens-qt` and `appdimens-lvgl` have a complete example app that shows every feature; the LVGL one also runs on the computer. The submodules of Qt, LVGL, .NET and Web point to their current `main`.
+- 🧪 The C adapter of the conformance kit is the one the libraries use: all 15 347 cases, with nothing declared as not supported.
+
 ### Rust — 2026-12-26
 
 - ➕ **New submodule [`appdimens-rust`](https://github.com/bodenberg/appdimens-rust) 3.3.0** — Rust 1.82+ with no mandatory dependencies and no `unsafe`, also without the standard library: every strategy and name, custom strategies, resize, physical units, a gallery and examples for iced, Slint and Bevy. Passes the 15 347 conformance cases and joins the workflow. Not on crates.io yet.
