@@ -23,4 +23,5 @@ exclude:
   - appdimens-py
   - appdimens-php
   - appdimens-rust
+  - appdimens-harmonyos
   - appdimens-roku
