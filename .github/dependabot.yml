@@ -1,0 +1,16 @@
+version: 2
+updates:
+  # One pull request a month with every action that has a new version.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+    ignore:
+      # From v6 on its default cache is a proprietary component; v5 is entirely MIT.
+      - dependency-name: gradle/actions
+        update-types: ["version-update:semver-major"]
+      - dependency-name: gradle/actions/setup-gradle
+        update-types: ["version-update:semver-major"]

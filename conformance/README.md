@@ -72,18 +72,15 @@ library's public function, or the check proves nothing. A target that cannot sta
 
 ## Status
 
-Run on 2026-12-24 with the `main` branch of each library (`appdimens-php`: 2026-12-26).
+Run on 2026-12-26 with the `main` branch of each library.
 
 | Implementation | Passed | Failed | Not supported |
 |---|---|---|---|
-| Independent oracle, `appdimens-py`, `appdimens-web`, `appdimens-php` | 15 347 | 0 | 0 |
+| Independent oracle, `appdimens-py`, `appdimens-web`, `appdimens-php`, `appdimens-flutter`, `appdimens-net-binding`, C core (`appdimens-gtk`, `-qt`, `-lvgl`, native games) | 15 347 | 0 | 0 |
 | `appdimens-react-native` | 14 417 | 0 | 930: smallest width is always the shorter side of the window |
-| C core (`appdimens-gtk`, `-qt`, `-lvgl`, native games) | 15 266 | 3: accepts a blank strategy id; adds one resize candidate beyond the limit of 4096 | 78: no sp from units, no radius helpers, no step table, smallest step instead of 0 when nothing fits |
-| `appdimens-flutter` | 14 734 | 514: `percent` with aspect ratio, text from millimetres, radius from circumference, `rules` given as an object | 99: names it does not declare, text from cm and inches |
-| `appdimens-net-binding` | 12 229 | 1 760: axis of several strategies, orientation names, text divided by the font scale, inches | 1 358: names it does not declare |
 
-`appdimens-kmp`, `appdimens-ios`, `appdimens-roku` and the games engines have no adapter yet. Their own tests cover part of
-the same ground; Roku and games run the factor table and the 540 custom cases.
+`appdimens-kmp` and `appdimens-roku` have no adapter yet; their own tests cover part of the same ground. `appdimens-ios` and
+`appdimens-games` run these cases in their own workflows.
 [The workflow](../.github/workflows/conformance.yml) runs the implementations that pass today and must keep passing.
 
 ## Regenerate the vectors

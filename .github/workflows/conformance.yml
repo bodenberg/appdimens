@@ -11,7 +11,7 @@ permissions:
 
 concurrency:
   group: conformance-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   # The vectors must follow from the pinned reference, and from the written rules.
@@ -19,11 +19,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: git submodule update --init --depth 1 appdimens-dynamic
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: '17' }
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
         with: { gradle-version: '8.14.3' }
       - name: Independent implementation agrees with every vector
         run: python3 conformance/run.py -- python3 conformance/oracle/oracle.py
@@ -40,19 +40,34 @@ jobs:
           - { library: appdimens-py, command: python3 conformance/adapters/python_adapter.py appdimens-py }
           - { library: appdimens-web, npm: true, command: node conformance/adapters/js_adapter.cjs web appdimens-web }
           - { library: appdimens-php, command: php appdimens-php/conformance/adapter.php }
-          # One core, the same file in appdimens-gtk, -qt, -lvgl and -games. Known failures: it accepts a blank strategy id
-          # and adds a candidate beyond the 4096 of a resize.
-          - { library: appdimens-gtk, flags: --allow-unsupported --known-failure blank-id --known-failure resize-0053 --known-failure resize-0054, command: python3 conformance/adapters/c_adapter.py appdimens-gtk/include/appdimens }
+          # One core, the same file in the three and in appdimens-games.
+          - { library: appdimens-gtk, command: python3 appdimens-gtk/tests/conformance/c_adapter.py appdimens-gtk/include/appdimens }
+          - { library: appdimens-qt, command: python3 appdimens-qt/tests/conformance/c_adapter.py appdimens-qt/include/appdimens }
+          - { library: appdimens-lvgl, command: python3 appdimens-lvgl/tests/conformance/c_adapter.py appdimens-lvgl/src }
+          - { library: appdimens-flutter, flutter: true, command: python3 appdimens-flutter/scripts/conformance_adapter.py }
+          - { library: appdimens-net-binding, dotnet: true, command: dotnet /tmp/net/AppDimens.Net.Conformance.dll }
           # The smallest width is always the shorter side of the window there.
           - { library: appdimens-react-native, npm: true, flags: --allow-unsupported, command: node conformance/adapters/js_adapter.cjs react-native appdimens-react-native }
     name: ${{ matrix.library }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: git submodule update --init --depth 1 ${{ matrix.library }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: matrix.npm
         with: { node-version: 22 }
       - run: npm ci --ignore-scripts
         if: matrix.npm
         working-directory: ${{ matrix.library }}
+      - uses: subosito/flutter-action@v2
+        if: matrix.flutter
+        with: { channel: stable, cache: true }
+      - run: flutter pub get
+        if: matrix.flutter
+        working-directory: ${{ matrix.library }}
+      - uses: actions/setup-dotnet@v5
+        if: matrix.dotnet
+        with: { dotnet-version: 10.0.x }
+      - run: dotnet build tests/conformance -c Release -o /tmp/net -nologo
+        if: matrix.dotnet
+        working-directory: appdimens-net-binding/appdimens-net
       - run: python3 conformance/run.py ${{ matrix.flags }} -- ${{ matrix.command }}
