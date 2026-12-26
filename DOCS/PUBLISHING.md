@@ -33,6 +33,20 @@ The Maven keys serve the five Android and Kotlin repositories, because all of th
 - **PHP**: submit the repository once at [packagist.org](https://packagist.org/packages/submit), then tags are enough.
 - **LVGL in the Arduino IDE**: one request at [arduino/library-registry](https://github.com/arduino/library-registry), then tags are enough.
 
+## From your own computer
+
+**HarmonyOS** (ohpm, package `appdimens`): no GitHub secret and no workflow yet, because the CI does not build the
+`.har`. The steps are in
+[`docs/PUBLISHING.md`](https://github.com/bodenberg/appdimens-harmonyos/blob/main/docs/PUBLISHING.md) of
+`appdimens-harmonyos`. They come from third-party guides and have not been tried.
+
+1. Create an account at [ohpm.openharmony.cn](https://ohpm.openharmony.cn). Do this first: the site may ask for an
+   identity check, and what it accepts from outside China is not known.
+2. Create an RSA key in PEM format with a passphrase. Only the `.pub` half goes to the site; the private key stays on
+   your computer. Treat it as valid for every package of the account.
+3. Copy the publish id from the account page.
+4. Build the package with Huawei's tools and test it on a device before publishing.
+
 ## How to publish
 
 1. Raise the version of the library and update its changelog; merge with the CI green; create the tag `v<version>`.
