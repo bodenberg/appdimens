@@ -40,6 +40,7 @@ jobs:
           - { library: appdimens-py, command: python3 conformance/adapters/python_adapter.py appdimens-py }
           - { library: appdimens-web, npm: true, command: node conformance/adapters/js_adapter.cjs web appdimens-web }
           - { library: appdimens-php, command: php appdimens-php/conformance/adapter.php }
+          - { library: appdimens-rust, cargo: true, command: appdimens-rust/target/release/appdimens-conformance }
           # One core, the same file in the three and in appdimens-games.
           - { library: appdimens-gtk, command: python3 appdimens-gtk/tests/conformance/c_adapter.py appdimens-gtk/include/appdimens }
           - { library: appdimens-qt, command: python3 appdimens-qt/tests/conformance/c_adapter.py appdimens-qt/include/appdimens }
@@ -70,4 +71,7 @@ jobs:
       - run: dotnet build tests/conformance -c Release -o /tmp/net -nologo
         if: matrix.dotnet
         working-directory: appdimens-net-binding/appdimens-net
+      - run: cargo build --locked --release -p appdimens-conformance
+        if: matrix.cargo
+        working-directory: ${{ matrix.library }}
       - run: python3 conformance/run.py ${{ matrix.flags }} -- ${{ matrix.command }}

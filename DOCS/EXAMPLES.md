@@ -5,7 +5,7 @@ Every example on this page does the **same thing**: 16 of spacing, a 48-tall box
 > **Versions:** every library is **3.2.0**, except Web (**3.2.1**) and .NET (**3.6.1**). All of them are in production. PHP (**3.3.0**) is new and not on Packagist yet.
 > **Not sure which strategy to use?** Start with `sdp` / `ssp`. If your app also runs on tablets or TVs, try the `auto` versions (`asdp` / `assp`). See the [Guide](GUIDE.md).
 
-**Jump to:** [Android Compose](#android--jetpack-compose-appdimens-dynamic) · [Android Views](#android--kotlin--java-views-appdimens-dynamic) · [Android XML](#android--xml-appdimens-sdps--appdimens-ssps) · [KMP](#kotlin-multiplatform-appdimens-kmp) · [iOS](#apple--ios--macos-appdimens-ios) · [Flutter](#flutter-appdimens-flutter) · [React Native](#react-native-appdimens-react-native) · [Web](#web-appdimens-web--npm-webdimens) · [.NET](#net-appdimens-net-binding) · [PHP](#php-appdimens-php) · [Games](#games-appdimens-games) · [Comparison](#the-same-token-on-every-platform)
+**Jump to:** [Android Compose](#android--jetpack-compose-appdimens-dynamic) · [Android Views](#android--kotlin--java-views-appdimens-dynamic) · [Android XML](#android--xml-appdimens-sdps--appdimens-ssps) · [KMP](#kotlin-multiplatform-appdimens-kmp) · [iOS](#apple--ios--macos-appdimens-ios) · [Flutter](#flutter-appdimens-flutter) · [React Native](#react-native-appdimens-react-native) · [Web](#web-appdimens-web--npm-webdimens) · [.NET](#net-appdimens-net-binding) · [PHP](#php-appdimens-php) · [Rust](#rust-appdimens-rust) · [Games](#games-appdimens-games) · [Comparison](#the-same-token-on-every-platform)
 
 ---
 
@@ -462,6 +462,24 @@ Laravel: the `CompileDimens` middleware or `@appdimensStyles`. Symfony: `AppDime
 WordPress: install the plugin and add the class `p:16sdp` to a block.
 
 📘 [README](https://github.com/bodenberg/appdimens-php/blob/main/README.md) · [Integrations](https://github.com/bodenberg/appdimens-php/blob/main/docs/INTEGRATIONS.md) · [Example application](https://github.com/bodenberg/appdimens-php/tree/main/examples/gallery)
+
+---
+
+## Rust (`appdimens-rust`)
+
+Rust 1.82+ — egui, iced, Slint, Bevy, winit and microcontrollers. You give the size of the window and get numbers back.
+
+```rust
+use appdimens::{token, Dimens, Metrics};
+
+let mut d = Dimens::new(Metrics::new(411.0, 914.0).with_density(2.625));
+d.sdp(16.0);                       // 21.92
+d.ssp_px(14.0);                    // text, in physical pixels
+d.resolve(200.0, token!(hdpaLw));  // flags and inverters, checked by the compiler
+d.set_metrics(d.metrics().with_size(914.0, 411.0)); // the window changed
+```
+
+📘 [README](https://github.com/bodenberg/appdimens-rust/blob/main/README.md) · [Integrations](https://github.com/bodenberg/appdimens-rust/blob/main/docs/INTEGRATIONS.md) · [Example application](https://github.com/bodenberg/appdimens-rust/tree/main/examples/gallery)
 
 ---
 

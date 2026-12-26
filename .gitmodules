@@ -74,3 +74,7 @@
 	path = appdimens-php
 	url = https://github.com/bodenberg/appdimens-php
 	branch = main
+[submodule "appdimens-rust"]
+	path = appdimens-rust
+	url = https://github.com/bodenberg/appdimens-rust
+	branch = main
