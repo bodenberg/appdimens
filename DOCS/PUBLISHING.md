@@ -51,6 +51,13 @@ The Maven keys serve the five Android and Kotlin repositories, because all of th
 3. Copy the publish id from the account page.
 4. Build the package with Huawei's tools and test it on a device before publishing.
 
+**MCP server** (npm, package `appdimens-mcp`): npm sets a trusted publisher only in an existing package, so the first
+version goes from a checkout of `main`, with no secret: `npm ci`, `npm login`, `npm publish --access public`. Then the
+tag `v0.1.0` starts its `release.yml`, which publishes to the MCP Registry through GitHub, also without a key. Before
+the next version, add the trusted publisher: user `bodenberg`, repository `appdimens-mcp`, workflow `release.yml`, no
+environment, allow `npm publish`. The steps are in
+[`CONTRIBUTING.md`](https://github.com/bodenberg/appdimens-mcp/blob/main/CONTRIBUTING.md); the workflow has not run yet.
+
 ## How to publish
 
 1. Raise the version of the library and update its changelog; merge with the CI green; create the tag `v<version>`.
