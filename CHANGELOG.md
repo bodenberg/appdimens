@@ -11,6 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Latest — in production (`main`)
 
+### Documentation — 2026-12-27
+
+- 📚 **Every guide, formula and link of the hub and of the libraries was compared with the code.** No calculation changed.
+- 🧮 [Theory](DOCS/THEORY.md): the example table was recalculated, the `a` correction of scaled and percent is written as the code does it, and the text explains the constant 611.6305, the limits of text fitting and how the cache works.
+- 🪟 The `i` names are described correctly: in split screen or a floating window they return the value without scaling.
+- 📦 Libraries and modules that are not in a registry yet say so and tell how to install them meanwhile. [Publishing](DOCS/PUBLISHING.md) lists what to update after each release.
+
 ### The screen is detected by itself, everywhere — 2026-12-27
 
 - 🪟 **Python, Go, Rust and games** outside the big engines no longer need the size of the window: `follow(window)` in Python, the packages `fynedimens`, `giodimens` and `ebitendimens` in Go, the crates `appdimens-egui`, `-iced`, `-bevy` and `-winit` in Rust, `GameScreen.follow(activity)` on Android games, `appdimens/window.h` in C and C++ (GLFW, SDL 2/3, raylib) and `FollowedWindow` in .NET games. They follow resizing, rotation and the scale of the monitor. The other libraries already did.

@@ -2,7 +2,7 @@
 
 **What is this page for?** It explains AppDimens in plain words: what problem it solves, which library to install, which "strategy" to choose, and the few rules you need to know. No math required. (If you like math, see [THEORY.md](THEORY.md).)
 
-> All AppDimens libraries are **in production**. Current version: **3.2.0** (Web **3.2.1**, .NET **3.6.1**).
+> Current version: **3.2.0** (Web **3.2.1**, .NET **3.6.1**; Games, PHP, Rust and HarmonyOS **3.3.0**). The [platform table](../README.md#-pick-your-platform) says which ones are already in a package registry.
 
 ---
 
@@ -40,16 +40,25 @@ Copy-paste code for every platform: **[EXAMPLES.md](EXAMPLES.md)**.
 | Android — XML layouts | [appdimens-sdps](https://github.com/bodenberg/appdimens-sdps) | `implementation("io.github.bodenberg:appdimens-sdps:3.2.0")` |
 | Android — XML text sizes | [appdimens-ssps](https://github.com/bodenberg/appdimens-ssps) | `implementation("io.github.bodenberg:appdimens-ssps:3.2.0")` |
 | Kotlin Multiplatform | [appdimens-kmp](https://github.com/bodenberg/appdimens-kmp) | `implementation("io.github.bodenberg:appdimens-kmp:3.2.0")` |
-| iOS, iPadOS, macOS, tvOS, watchOS, visionOS | [appdimens-ios](https://github.com/bodenberg/appdimens-ios) | Swift Package Manager → `https://github.com/bodenberg/appdimens-ios` from `3.2.0` |
+| iOS, iPadOS, macOS, tvOS, watchOS, visionOS | [appdimens-ios](https://github.com/bodenberg/appdimens-ios) | Swift Package Manager → `https://github.com/bodenberg/appdimens-ios`, branch `main` (no version tag yet) |
 | Flutter | [appdimens-flutter](https://github.com/bodenberg/appdimens-flutter) | `flutter pub add appdimens_flutter` |
 | React Native | [appdimens-react-native](https://github.com/bodenberg/appdimens-react-native) | `npm install appdimens-react-native` |
 | Web (HTML/CSS, React, Vue, Svelte, Angular) | [appdimens-web](https://github.com/bodenberg/appdimens-web) | `npm install webdimens` |
 | .NET MAUI, WPF, WinForms, WinUI 3, .NET for Android | [appdimens-net-binding](https://github.com/bodenberg/appdimens-net-binding) | `dotnet add package Bodenberg.AppDimens.Maui.Sdps` (MAUI — see its docs for others) |
-| Android games (Kotlin, C/C++, OpenGL, Vulkan, Unity) | [appdimens-games](https://github.com/bodenberg/appdimens-games) | `implementation("io.github.bodenberg:appdimens-games:3.2.0")` |
+| Qt 5 / 6 (Widgets, QML) | [appdimens-qt](https://github.com/bodenberg/appdimens-qt) | CMake or qmake, from the repository |
+| GTK 3 / 4, or any C/C++ toolkit | [appdimens-gtk](https://github.com/bodenberg/appdimens-gtk) | Meson or CMake, from the repository |
+| LVGL 8.3 / 9 (microcontrollers, embedded Linux) | [appdimens-lvgl](https://github.com/bodenberg/appdimens-lvgl) | from the repository |
+| Roku | [appdimens-roku](https://github.com/bodenberg/appdimens-roku) | copy `source/AppDimens*.brs` |
+| Python (Tkinter, PySide, Kivy, pygame…) and Blender | [appdimens-py](https://github.com/bodenberg/appdimens-py) | `pip install git+https://github.com/bodenberg/appdimens-py` (not on PyPI yet) |
+| PHP (Laravel, Symfony, WordPress) | [appdimens-php](https://github.com/bodenberg/appdimens-php) | from the repository (not on Packagist yet) |
+| Rust (egui, iced, Slint, Bevy, `no_std`) | [appdimens-rust](https://github.com/bodenberg/appdimens-rust) | from the repository (not on crates.io yet) |
+| HarmonyOS (ArkTS, ArkUI) | [appdimens-harmonyos](https://github.com/bodenberg/appdimens-harmonyos) | from the repository (not on ohpm yet) |
+| Go (Fyne, Gio, Ebitengine) | [appdimens-go](https://github.com/bodenberg/appdimens-go) | `go get github.com/bodenberg/appdimens-go@main` |
+| Games — Unity, Unreal, Godot, C/C++, .NET, Android | [appdimens-games](https://github.com/bodenberg/appdimens-games) | Unity UPM, UE5 plugin, Godot addon, CMake; Android: `implementation("io.github.bodenberg:appdimens-games:3.2.0")` |
 
 **Android: XML or Compose?** If your screens are XML layouts, use `appdimens-sdps` + `appdimens-ssps` (ready-made `@dimen/_16sdp` resources). If you use Jetpack Compose or set sizes in code, use `appdimens-dynamic`. Using both in the same app is fine.
 
-Each library has its own beginner guide: [Android](https://github.com/bodenberg/appdimens-dynamic/blob/main/GUIDE-FOR-BEGINNERS.md) · [KMP](https://github.com/bodenberg/appdimens-kmp/blob/main/GUIDE-FOR-BEGINNERS.md) · [iOS](https://github.com/bodenberg/appdimens-ios/blob/main/GUIDE-FOR-BEGINNERS.md) · [Flutter](https://github.com/bodenberg/appdimens-flutter/blob/main/GUIDE-FOR-BEGINNERS.md) · [Games](https://github.com/bodenberg/appdimens-games/blob/main/DOCUMENTATION/GUIDE-FOR-BEGINNERS.md) · [React Native docs](https://github.com/bodenberg/appdimens-react-native/blob/main/docs/README.md) · [Web getting started](https://github.com/bodenberg/appdimens-web/blob/main/docs/getting-started.md) · [.NET docs](https://github.com/bodenberg/appdimens-net-binding/blob/main/docs/README.md)
+Each library has its own beginner guide: [Android](https://github.com/bodenberg/appdimens-dynamic/blob/main/GUIDE-FOR-BEGINNERS.md) · [KMP](https://github.com/bodenberg/appdimens-kmp/blob/main/GUIDE-FOR-BEGINNERS.md) · [iOS](https://github.com/bodenberg/appdimens-ios/blob/main/GUIDE-FOR-BEGINNERS.md) · [Flutter](https://github.com/bodenberg/appdimens-flutter/blob/main/GUIDE-FOR-BEGINNERS.md) · [Games](https://github.com/bodenberg/appdimens-games/blob/main/DOCUMENTATION/GUIDE-FOR-BEGINNERS.md) · [React Native docs](https://github.com/bodenberg/appdimens-react-native/blob/main/docs/README.md) · [Web getting started](https://github.com/bodenberg/appdimens-web/blob/main/docs/getting-started.md) · [.NET docs](https://github.com/bodenberg/appdimens-net-binding/blob/main/docs/README.md). The others start in their README.
 
 ---
 
@@ -78,7 +87,7 @@ Every name is built from small pieces. Once you know them, you can read any AppD
 | Ending | Meaning | Example |
 |--------|---------|---------|
 | `a` | also correct for the screen **shape** (very long or very wide screens) | `16.sdpa` |
-| `i` | **ignore split-screen** / multi-window — keep the full-screen size | `16.sdpi` |
+| `i` | in **split screen** / multi-window, use the plain number (16), without scaling | `16.sdpi` |
 | `ia` | both of the above | `16.sdpia` |
 | `Px` | return **pixels** instead of dp/points | `16.sdpPx` |
 | `Ph`, `Pw`, `Lh`, `Lw` | change which side is measured when the device **rotates** (see [ORIENTATION.md](ORIENTATION.md)) | `32.sdpPh` |
@@ -122,7 +131,7 @@ A game or a canvas?                     → fit / fill (ftsdp / flsdp)
 |----------|------------------|----------------|----------|
 | **scaled** | `sdp`, `ssp` | Grows in proportion to the screen. | Phone apps, most UIs |
 | **auto** ⭐ | `asdp`, `assp` | Proportional up to 480, then grows slowly. | Phone + tablet + TV in one app |
-| **percent** | `psdp`, `spaceW` | A true percentage of the screen. | Grids, full-width layouts |
+| **percent** | `spaceW`, `spaceH`, `psdp` | `10.spaceW` is a true percentage (10%) of the screen. `16.psdp` is a design size that grows like `sdp`. | Grids, full-width layouts |
 | **power** | `pwsdp`, `pwssp` | Grows, but a bit less than proportional. | Softer growth on big screens |
 | **fluid** | `fsdp`, `fssp` | Grows only between a minimum and a maximum (like CSS `clamp()`). | Typography |
 | **interpolated** | `isdp`, `issp` | Halfway between "fixed" and "proportional". | Moderate growth |
@@ -141,7 +150,7 @@ The **scaled** strategy is always included. The others are **optional modules** 
 
 ### None of them fits? Write your own
 
-The **custom** module (new in every code library; not in the Android XML resource libraries) lets you write the rule yourself, in one line, with autocomplete:
+The **custom** module (new, on the `main` branch of every code library and in the registries with the next release; not in the Android XML resource libraries) lets you write the rule yourself, in one line, with autocomplete:
 
 ```kotlin
 val Product = CustomScaleStrategy { (width / 360f).coerceIn(0.85f, 1.80f) }   // a factor
@@ -149,7 +158,7 @@ val Hud = scalingFormula { base * pow(sw / 360f, 0.8f) }                      //
 Modifier.padding(16.cdp(Product))
 ```
 
-You can also keep the formula as text in a JSON file shared by all your apps, and add rules per device (tablet, TV, watch). Same names and same numbers on Android, iOS, Flutter, React Native, the Web, KMP, .NET and games. Everything is explained in **[CUSTOM.md](CUSTOM.md)**.
+You can also keep the formula as text in a JSON file shared by all your apps, and add rules per device (tablet, TV, watch). Same names and same numbers on every platform. Everything is explained in **[CUSTOM.md](CUSTOM.md)**.
 
 ---
 
@@ -160,7 +169,7 @@ You can also keep the formula as text in a JSON file shared by all your apps, an
 - **Test on at least two sizes**: a phone and a tablet (or a resizable emulator/browser window).
 - **Fixed things stay fixed:** hairline dividers (`1.dp`) or system-mandated sizes don't need AppDimens.
 - **The screen is detected for you.** Where the library has a window, it reads the size and the density by itself and follows every change: rotation, split screen, folding, resizing, another monitor. The font size of the user comes along where the system tells it to the app (phones, the web, GTK); in Python, Go, Rust and C/C++ you can pass it as the font scale. You only pass a size where there is no window: images, PDFs, servers, tests and microcontrollers without a display driver. [How it starts on each platform](../skills/SKILL.md#step-2--one-time-setup).
-- **Split screen:** values update automatically. If something must keep its full-screen size (a game HUD, for example), add `i`: `48.sdpi`.
+- **Split screen:** values update automatically. If something must not follow the smaller window, add `i`: in split screen `48.sdpi` is exactly 48. (In `appdimens-games` for Android and Unity, `i` keeps the last full-screen size, for HUDs.)
 - **Rotation:** the smallest side does not change when you rotate, so `sdp` stays stable. If you want a value to follow the long side in landscape, use the inverters in [ORIENTATION.md](ORIENTATION.md).
 - **Need a different value on TV or large tablets?** Every platform has *facilitators* such as `sdpMode(…)`, `sdpQualifier(…)` and `sdpScreen(…)`, and a builder `scaledDp(16).screen(…)`. See your library's README.
 
@@ -197,7 +206,7 @@ You can also point your assistant to:
 
 **My text is too small on TVs.** Use `ssp`/`assp` instead of plain `sp`, or set a TV-specific value with `sspMode(…)`.
 
-**My layout breaks in split screen.** That's usually expected (the window is smaller). Use the `i` ending on values that must not change.
+**My layout breaks in split screen.** That's usually expected (the window is smaller). Use the `i` ending on values that must stay at their plain number there.
 
 **Can designers use these names?** Yes. "16 sdp" means the same on every platform, so it works as a design-system token.
 

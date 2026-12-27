@@ -2,7 +2,7 @@
 
 Welcome! This folder explains AppDimens for **every platform at once**. Code for a specific platform lives in that platform's own repository — the pages here tell you where to go.
 
-> All AppDimens libraries are **in production** — version **3.2.0** (Web **3.2.1**, .NET **3.6.1**).
+> Current version: **3.2.0** (Web **3.2.1**, .NET **3.6.1**; Games, PHP, Rust and HarmonyOS **3.3.0**). The [platform table](../README.md#-pick-your-platform) says how to install each one.
 
 ---
 
@@ -48,7 +48,7 @@ flowchart LR
 | **wdp / hdp** | Sizes that follow the screen **width** / **height**. |
 | **Strategy** | The rule used to grow a size: `scaled` (proportional), `auto` (proportional, then calmer), `fluid`, `percent`… See [GUIDE.md](GUIDE.md#5-which-strategy-should-i-choose). |
 | **Prefix** | Letters before the name that pick the strategy: `a`sdp = auto, `f`sdp = fluid, `log`sdp = logarithmic… |
-| **Suffix / ending** | Letters after the name that tweak it: `a` (screen shape), `i` (ignore split screen), `Px` (pixels), `Ph`/`Lw` (rotation). |
+| **Suffix / ending** | Letters after the name that tweak it: `a` (screen shape), `i` (plain number in split screen), `Px` (pixels), `Ph`/`Lw` (rotation). |
 | **Inverter** | An ending (`Ph`, `Lw`, …) that changes which side of the screen is measured when the device rotates. See [ORIENTATION.md](ORIENTATION.md). |
 | **Reference screen** | The 300 × 533 design canvas all calculations start from. |
 | **auto turning point** | 480: up to this width `auto` grows like `scaled`, then slows down. |
