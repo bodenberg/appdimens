@@ -48,16 +48,28 @@ double cf_space(const double *s, int qualifier, double percent) {
          : qualifier == AD_Q_WIDTH ? ad_space_w(&m, (ad_real)percent) : ad_space_sw(&m, (ad_real)percent);
 }
 
-double cf_unit(const double *s, double ppi, int unit, double value) { /* dp */
+double cf_unit(const double *s, double ppi, int unit, int to, double value) { /* unit: mm cm inch · to: dp px sp */
+    typedef ad_real (*convert)(const ad_metrics *, ad_real);
+    static const convert table[3][3] = {{ad_mm, ad_mm_px, ad_mm_sp}, {ad_cm, ad_cm_px, ad_cm_sp}, {ad_inch, ad_inch_px, ad_inch_sp}};
     ad_metrics m;
     metrics(&m, s, ppi);
-    return unit == 0 ? ad_mm(&m, (ad_real)value) : unit == 1 ? ad_cm(&m, (ad_real)value) : ad_inch(&m, (ad_real)value);
+    return table[unit][to](&m, (ad_real)value);
+}
+double cf_radius(double value, int circumference) {
+    return circumference ? ad_radius_from_circumference((ad_real)value) : ad_radius_from_diameter((ad_real)value);
 }
 
 static int fits(ad_real v, void *limit) { return v <= *(ad_real *)limit; }
 double cf_resize(double lo, double hi, double step, double limit) {
-    ad_real l = (ad_real)limit;
-    return ad_resize_fit((ad_real)lo, (ad_real)hi, (ad_real)step, fits, &l);
+    ad_real l = (ad_real)limit, out;
+    ad_resize_search((ad_real)lo, (ad_real)hi, (ad_real)step, fits, &l, &out);
+    return out;
+}
+int cf_resize_steps(double lo, double hi, double step, double *ends) {
+    const ad_resize_range r = ad_resize_steps((ad_real)lo, (ad_real)hi, (ad_real)step);
+    ends[0] = ad_resize_at(&r, 0);
+    ends[1] = ad_resize_at(&r, r.count - 1);
+    return r.count;
 }
 
 int cf_load(const char *json) {

@@ -1,0 +1,134 @@
+name: Publish to Maven Central
+
+# Publishes the Android and Kotlin libraries of the family. The keys live only here, so they are stored once
+# instead of once per library. See docs/PUBLISHING.md.
+#
+#   check    builds, signs with a throwaway key and lists every artifact; needs no secret, uploads nothing
+#   upload   sends the signed artifacts to central.sonatype.com, where a person presses "Publish"
+#   release  uploads and publishes; Maven Central never lets a version be removed or replaced
+on:
+  workflow_dispatch:
+    inputs:
+      library:
+        description: Library
+        type: choice
+        options: [dynamic, sdps, ssps, kmp, games]
+      ref:
+        description: Tag of the library, for example v3.3.0 (check also accepts a branch)
+        required: true
+      action:
+        description: check, upload (publish by hand in the portal) or release (cannot be undone)
+        type: choice
+        options: [check, upload, release]
+        default: check
+  # A change to this file is tried on every library, without publishing.
+  pull_request:
+    paths: [.github/workflows/publish-maven.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-maven-${{ inputs.library || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  maven:
+    name: ${{ inputs.action || 'check' }} ${{ matrix.library }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        library: ${{ fromJSON(inputs.library && format('["{0}"]', inputs.library) || '["dynamic","sdps","ssps","kmp","games"]') }}
+    env:
+      ACTION: ${{ inputs.action || 'check' }}
+      LIBRARY: ${{ matrix.library }}
+      REF: ${{ inputs.ref || 'main' }}
+      # The Gradle files skip the Maven Central setup when CI is true, for the ordinary builds.
+      CI: 'false'
+    defaults:
+      run:
+        working-directory: ${{ matrix.library == 'games' && 'android' || '.' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: bodenberg/appdimens-${{ matrix.library }}
+          ref: ${{ inputs.ref || 'main' }}
+          persist-credentials: false
+
+      - name: Version
+        run: |
+          version="$(sed -n 's/^appdimens.version=//p' gradle.properties)"
+          echo "$LIBRARY $version, from $REF"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          [ "$ACTION" = check ] && exit 0
+          if [ "${REF#v}" != "$version" ]; then
+            echo "::error::Tag $REF does not match version $version in gradle.properties"; exit 1
+          fi
+          if ! git show-ref --verify --quiet "refs/tags/$REF"; then
+            echo "::error::$REF is not a tag"; exit 1
+          fi
+          pom="https://repo1.maven.org/maven2/io/github/bodenberg/appdimens-$LIBRARY/$version/appdimens-$LIBRARY-$version.pom"
+          if curl -sfI --retry 5 --retry-all-errors --retry-max-time 60 -o /dev/null "$pom"; then
+            echo "::error::$LIBRARY $version is already on Maven Central"; exit 1
+          fi
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: |
+            25
+            17
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          # Nothing from a run that holds the signing key goes into a cache.
+          cache-disabled: true
+
+      - name: Throwaway signing key
+        if: env.ACTION == 'check'
+        run: |
+          export GNUPGHOME="$(mktemp -d)"
+          gpg --batch --quiet --passphrase check --quick-generate-key 'AppDimens check <check@example.invalid>' rsa3072 sign 1d
+          {
+            echo 'ORG_GRADLE_PROJECT_signingInMemoryKey<<END_OF_KEY'
+            gpg --batch --pinentry-mode loopback --passphrase check --armor --export-secret-keys
+            echo END_OF_KEY
+            echo ORG_GRADLE_PROJECT_signingInMemoryKeyPassword=check
+          } >> "$GITHUB_ENV"
+
+      - name: Build, sign and list
+        if: env.ACTION == 'check'
+        run: |
+          ./gradlew publishToMavenLocal --no-daemon --no-configuration-cache --stacktrace \
+            -Dorg.gradle.jvmargs="-Xmx6g -XX:+UseParallelGC -Dfile.encoding=UTF-8" -Dorg.gradle.workers.max=2
+          cd ~/.m2/repository/io/github/bodenberg
+          find . -name '*.pom' | sort
+          unsigned="$(find . -type f \( -name '*.pom' -o -name '*.aar' -o -name '*.jar' -o -name '*.klib' -o -name '*.module' \) \
+            -exec sh -c '[ -f "$1.asc" ] || echo "$1"' _ {} \;)"
+          if [ -n "$unsigned" ]; then echo "::error::Not signed: $unsigned"; exit 1; fi
+          if [ "$LIBRARY" = kmp ]; then
+            for target in android jvm js wasm-js iosarm64 iossimulatorarm64 macosarm64 linuxx64 linuxarm64 mingwx64; do
+              [ -d "appdimens-kmp-$target" ] || { echo "::error::No artifact for $target"; exit 1; }
+            done
+          fi
+
+      - name: Upload to Maven Central
+        if: env.ACTION != 'check'
+        env:
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.MAVEN_SIGNING_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.MAVEN_SIGNING_PASSWORD }}
+        run: |
+          for name in mavenCentralUsername mavenCentralPassword signingInMemoryKey signingInMemoryKeyPassword; do
+            variable="ORG_GRADLE_PROJECT_$name"
+            [ -n "${!variable}" ] || { echo "::error::The secret for $name is not set (docs/PUBLISHING.md)"; exit 1; }
+          done
+          task=publishToMavenCentral
+          [ "$ACTION" = release ] && task=publishAndReleaseToMavenCentral
+          ./gradlew "$task" --no-daemon --no-configuration-cache \
+            -Dorg.gradle.jvmargs="-Xmx6g -XX:+UseParallelGC -Dfile.encoding=UTF-8" -Dorg.gradle.workers.max=2

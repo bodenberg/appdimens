@@ -15,6 +15,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - ➕ **New submodule [`appdimens-go`](https://github.com/bodenberg/appdimens-go)** — Go 1.22+ with no dependencies and no cgo: every strategy and name, custom strategies from code, formulas and JSON, resize, physical units, a gallery with Fyne and examples for Gio and Ebitengine. Passes the 15 347 conformance cases on amd64, arm64 and 386, and joins the workflow. No released version yet.
 
+### Example apps — 2026-12-26
+
+- 🖼️ `appdimens-gtk`, `appdimens-qt` and `appdimens-lvgl` have a complete example app that shows every feature; the LVGL one also runs on the computer. The submodules of GTK, Qt, LVGL, .NET and Web point to their current `main`.
+- 🧪 The C adapter of the conformance kit is the one the libraries use: all 15 347 cases, with nothing declared as not supported.
+
 ### HarmonyOS — 2026-12-26
 
 - ➕ **New submodule [`appdimens-harmonyos`](https://github.com/bodenberg/appdimens-harmonyos) 3.3.0** — ArkTS and ArkUI for HarmonyOS 5.0.0 (API 12) or later, with no dependencies: every strategy and name, custom strategies in code and JSON, resize, physical units, refresh when the window changes and an example app. Passes the 15 347 conformance cases and joins the workflow. Not on ohpm yet, and not yet built with Huawei's tools or run on a device.
@@ -29,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### CI — 2026-12-26
 
+- 📦 One workflow publishes every Android and Kotlin library to Maven Central, so the signing keys are stored once. [`DOCS/PUBLISHING.md`](DOCS/PUBLISHING.md) lists what every registry of the family needs.
 - ⬆️ Every submodule points to its current `main`. The conformance vectors regenerate without a change.
 - 🧪 The conformance workflow also runs GTK, Qt, LVGL, Flutter and .NET with their own adapters, and tolerates no known failure any more.
 
