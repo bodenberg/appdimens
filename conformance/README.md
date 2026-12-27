@@ -25,6 +25,7 @@ python3 conformance/run.py -- dotnet run --project conformance/adapters/dotnet -
 python3 conformance/run.py -- php appdimens-php/conformance/adapter.php
 python3 conformance/run.py -- cargo run -q --release --manifest-path appdimens-rust/conformance/Cargo.toml
 python3 conformance/run.py -- node appdimens-harmonyos/conformance/adapter.cjs                             # after npm ci there
+python3 conformance/run.py -- appdimens-go/bin/conformance   # after `go build -o bin/conformance ./conformance` there
 ```
 
 `--suite names` runs one suite, `--show 20` prints more failures. The exit code is 0 only when every case passes;
@@ -78,7 +79,7 @@ Run on 2026-12-26 with the `main` branch of each library.
 
 | Implementation | Passed | Failed | Not supported |
 |---|---|---|---|
-| Independent oracle, `appdimens-py`, `appdimens-web`, `appdimens-php`, `appdimens-rust`, `appdimens-harmonyos`, `appdimens-flutter`, `appdimens-net-binding`, C core (`appdimens-gtk`, `-qt`, `-lvgl`, native games) | 15 347 | 0 | 0 |
+| Independent oracle, `appdimens-py`, `appdimens-web`, `appdimens-php`, `appdimens-rust`, `appdimens-harmonyos`, `appdimens-go`, `appdimens-flutter`, `appdimens-net-binding`, C core (`appdimens-gtk`, `-qt`, `-lvgl`, native games) | 15 347 | 0 | 0 |
 | `appdimens-react-native` | 14 417 | 0 | 930: smallest width is always the shorter side of the window |
 
 `appdimens-kmp` and `appdimens-roku` have no adapter yet; their own tests cover part of the same ground. `appdimens-ios` and

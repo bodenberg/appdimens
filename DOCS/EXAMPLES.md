@@ -2,10 +2,10 @@
 
 Every example on this page does the **same thing**: 16 of spacing, a 48-tall box and 16-size text. AppDimens then makes them look right on phones, tablets, foldables and TVs — automatically.
 
-> **Versions:** every library is **3.2.0**, except Web (**3.2.1**) and .NET (**3.6.1**). All of them are in production. PHP, Rust and HarmonyOS (**3.3.0**) are new and not on Packagist, crates.io and ohpm yet.
+> **Versions:** every library is **3.2.0**, except Web (**3.2.1**) and .NET (**3.6.1**). All of them are in production. PHP, Rust and HarmonyOS (**3.3.0**) are new and not on Packagist, crates.io and ohpm yet. Go is new and has no released version yet.
 > **Not sure which strategy to use?** Start with `sdp` / `ssp`. If your app also runs on tablets or TVs, try the `auto` versions (`asdp` / `assp`). See the [Guide](GUIDE.md).
 
-**Jump to:** [Android Compose](#android--jetpack-compose-appdimens-dynamic) · [Android Views](#android--kotlin--java-views-appdimens-dynamic) · [Android XML](#android--xml-appdimens-sdps--appdimens-ssps) · [KMP](#kotlin-multiplatform-appdimens-kmp) · [iOS](#apple--ios--macos-appdimens-ios) · [Flutter](#flutter-appdimens-flutter) · [React Native](#react-native-appdimens-react-native) · [Web](#web-appdimens-web--npm-webdimens) · [.NET](#net-appdimens-net-binding) · [PHP](#php-appdimens-php) · [Rust](#rust-appdimens-rust) · [HarmonyOS](#harmonyos-appdimens-harmonyos) · [Games](#games-appdimens-games) · [Comparison](#the-same-token-on-every-platform)
+**Jump to:** [Android Compose](#android--jetpack-compose-appdimens-dynamic) · [Android Views](#android--kotlin--java-views-appdimens-dynamic) · [Android XML](#android--xml-appdimens-sdps--appdimens-ssps) · [KMP](#kotlin-multiplatform-appdimens-kmp) · [iOS](#apple--ios--macos-appdimens-ios) · [Flutter](#flutter-appdimens-flutter) · [React Native](#react-native-appdimens-react-native) · [Web](#web-appdimens-web--npm-webdimens) · [.NET](#net-appdimens-net-binding) · [PHP](#php-appdimens-php) · [Rust](#rust-appdimens-rust) · [HarmonyOS](#harmonyos-appdimens-harmonyos) · [Go](#go-appdimens-go) · [Games](#games-appdimens-games) · [Comparison](#the-same-token-on-every-platform)
 
 ---
 
@@ -503,6 +503,25 @@ Column() {
 ```
 
 📘 [README](https://github.com/bodenberg/appdimens-harmonyos/blob/main/README.md) · [API](https://github.com/bodenberg/appdimens-harmonyos/blob/main/docs/API.md) · [Example app](https://github.com/bodenberg/appdimens-harmonyos/tree/main/example)
+
+---
+
+## Go (`appdimens-go`)
+
+Go 1.22+ — Fyne, Gio, Ebitengine and any other toolkit. You give the size of the window and get numbers back.
+
+```go
+d := appdimens.New(appdimens.Metrics{Width: 411, Height: 914, Density: 2.625})
+d.Sdp(16)   // 21.92
+d.SspPx(14) // text, in physical pixels
+d.Resolve(200, appdimens.MustToken("hdpaLw")) // flags and inverters
+
+m := d.Metrics() // the window changed
+m.Width, m.Height = 914, 411
+d.Update(m)
+```
+
+📘 [README](https://github.com/bodenberg/appdimens-go/blob/main/README.md) · [Integrations](https://github.com/bodenberg/appdimens-go/blob/main/docs/INTEGRATIONS.md) · [Example application](https://github.com/bodenberg/appdimens-go/tree/main/examples/gallery)
 
 ---
 
