@@ -336,7 +336,7 @@ This hub includes every library as a **Git submodule** (a link to another reposi
 ```text
 appdimens/                   ← you are here (the hub: docs + shared ideas)
 ├── DOCS/                    ← guides, examples, theory, migration
-├── conformance/             ← the exact rules and 15 347 neutral test cases for every library
+├── conformance/             ← the exact rules and 15 360 neutral test cases for every library
 ├── skills/                  ← hub AI skill (routes to the right library)
 ├── appdimens-dynamic/       ← Android Compose / Kotlin / Java
 ├── appdimens-sdps/          ← Android XML sizes

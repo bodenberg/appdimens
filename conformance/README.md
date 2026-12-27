@@ -25,6 +25,8 @@ python3 conformance/run.py -- dotnet run --project conformance/adapters/dotnet -
 python3 conformance/run.py -- php appdimens-php/conformance/adapter.php
 python3 conformance/run.py -- cargo run -q --release --manifest-path appdimens-rust/conformance/Cargo.toml
 python3 conformance/run.py -- node appdimens-harmonyos/conformance/adapter.cjs                             # after npm ci there
+python3 conformance/run.py -- node appdimens-roku/tests/conformance.mjs                                    # after npm ci there
+APPDIMENS_HUB=$PWD appdimens-kmp/conformance/run.sh                                                        # JDK 17 and Node
 ```
 
 `--suite names` runs one suite, `--show 20` prints more failures. The exit code is 0 only when every case passes;
@@ -44,11 +46,11 @@ python3 conformance/run.py -- node appdimens-harmonyos/conformance/adapter.cjs  
 | `radius` | 16 | radius from diameter or circumference | 7 |
 | `resize` | 55 | largest step that fits | 8 |
 | `resize-steps` | 11 | the candidates of a range | 8 |
-| `expressions` | 252 | text formulas | 10 |
-| `documents` | 70 | which JSON documents are accepted | 9.1 |
+| `expressions` | 263 | text formulas | 10 |
+| `documents` | 72 | which JSON documents are accepted | 9.1 |
 | `custom` | 540 | the shared custom-strategy fixture | 9 |
 | `custom-edge` | 665 | rule borders, inheritance, presets, bounds, font policies | 9 |
-| **Total** | **15 347** | | |
+| **Total** | **15 360** | | |
 
 ## Write an adapter
 
@@ -74,15 +76,14 @@ library's public function, or the check proves nothing. A target that cannot sta
 
 ## Status
 
-Run on 2026-12-26 with the `main` branch of each library.
+Run on 2026-12-27.
 
 | Implementation | Passed | Failed | Not supported |
 |---|---|---|---|
-| Independent oracle, `appdimens-py`, `appdimens-web`, `appdimens-php`, `appdimens-rust`, `appdimens-harmonyos`, `appdimens-flutter`, `appdimens-net-binding`, C core (`appdimens-gtk`, `-qt`, `-lvgl`, native games) | 15 347 | 0 | 0 |
-| `appdimens-react-native` | 14 417 | 0 | 930: smallest width is always the shorter side of the window |
+| Independent oracle, `appdimens-py`, `appdimens-web`, `appdimens-react-native`, `appdimens-php`, `appdimens-rust`, `appdimens-harmonyos`, `appdimens-flutter`, `appdimens-net-binding`, `appdimens-kmp` (JVM and JavaScript), `appdimens-roku`, C core (`appdimens-gtk`, `-qt`, `-lvgl`, native games) | 15 360 | 0 | 0 |
 
-`appdimens-kmp` and `appdimens-roku` have no adapter yet; their own tests cover part of the same ground. `appdimens-ios` and
-`appdimens-games` run these cases in their own workflows.
+`appdimens-ios` and `appdimens-games` (.NET, Unity, Godot) run the cases in their own workflows. `appdimens-dynamic` is the
+reference: the vectors come from its source.
 [The workflow](../.github/workflows/conformance.yml) runs the implementations that pass today and must keep passing.
 
 ## Regenerate the vectors

@@ -172,6 +172,12 @@ def expressions():
             screens = [PHONE, TABLET, TV, WATCH, SPLIT_PHONE]
         out += [{"formula": src, "base": 16.0, "screen": sc} for sc in screens]
     out += [{"formula": src, "base": 16.0, "screen": PHONE} for src in INVALID_EXPRESSIONS]
+    # Within the limits of section 10, then far beyond them: an error, never a stack overflow.
+    for levels in (50, 1000):
+        out += [{"formula": src, "base": 16.0, "screen": PHONE} for src in (
+            "(" * levels + "base" + ")" * levels, "-" * levels + "base", "abs(" * levels + "base" + ")" * levels,
+            "1 ? " * levels + "base" + " : 0" * levels, "1 ^ " * levels + "base")]
+    out.append({"formula": "base" + " + 1" * 200, "base": 16.0, "screen": PHONE})
     return out
 
 
@@ -223,6 +229,7 @@ def documents():
     ]
     raw = [("not-json", "{"), ("trailing-comma", '{"version":1,"strategies":[{"id":"s"},]}'), ("trailing-text", '{"id":"s"} x'),
            ("number-root", "5"), ("nan-number", '{"id":"s","multiplier":NaN}'), ("overflow-number", '{"id":"s","multiplier":1e999}'),
+           ("nested-40", '{"id":"s","notes":' + "[" * 40 + "]" * 40 + "}"), ("nested-1000", '{"id":"s","notes":' + "[" * 1000 + "]" * 1000 + "}"),
            ("escaped-id", '{"id":"\\u0073"}')]
     return [{"name": n, "document": json.dumps(o)} for n, o in objs] + [{"name": n, "document": t} for n, t in raw]
 
