@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### CI — 2026-12-26
 
+- 📦 One workflow publishes every Android and Kotlin library to Maven Central, so the signing keys are stored once. [`DOCS/PUBLISHING.md`](DOCS/PUBLISHING.md) lists what every registry of the family needs.
 - ⬆️ Every submodule points to its current `main`. The conformance vectors regenerate without a change.
 - 🧪 The conformance workflow also runs GTK, Qt, LVGL, Flutter and .NET with their own adapters, and tolerates no known failure any more.
 
