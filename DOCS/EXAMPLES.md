@@ -370,7 +370,7 @@ Rectangle { width: AppDimens.asdp(280); radius: AppDimens.sdp(12)
             Text { font.pixelSize: AppDimens.ssp(14) } }
 ```
 
-📘 [README](https://github.com/bodenberg/appdimens-qt/blob/main/README.md)
+📘 [README](https://github.com/bodenberg/appdimens-qt/blob/main/README.md) · 🖼️ [Complete example app](https://github.com/bodenberg/appdimens-qt/tree/main/examples/showcase), in Widgets and in QML
 
 ---
 
@@ -384,7 +384,7 @@ appdimens_scope_add_css(ad, ".card { padding: 16sdp; border-radius: 12sdp; } .ti
 gtk_widget_set_margin_top(box, appdimens_scope_px(ad, "8sdp"));
 ```
 
-📘 [README](https://github.com/bodenberg/appdimens-gtk/blob/main/README.md) — the portable C99 core `appdimens.h` works in any C/C++ toolkit.
+📘 [README](https://github.com/bodenberg/appdimens-gtk/blob/main/README.md) · 🖼️ [Complete example app](https://github.com/bodenberg/appdimens-gtk/tree/main/examples/showcase) — the portable C99 core `appdimens.h` works in any C/C++ toolkit.
 
 ---
 
@@ -398,7 +398,7 @@ lv_obj_set_size(btn, lv_ad_sdp(120), lv_ad_asdp(44));
 lv_ad_style_bind(&style, LV_STYLE_RADIUS, AD_SCALED, AD_SLOT(AD_VAR_S, 0), 10);   // re-applied on change
 ```
 
-📘 [README](https://github.com/bodenberg/appdimens-lvgl/blob/main/README.md)
+📘 [README](https://github.com/bodenberg/appdimens-lvgl/blob/main/README.md) · 🖼️ [Complete example app](https://github.com/bodenberg/appdimens-lvgl/tree/main/examples/showcase), with a simulator for the computer
 
 ---
 
