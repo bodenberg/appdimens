@@ -42,6 +42,7 @@ jobs:
           - { library: appdimens-php, command: php appdimens-php/conformance/adapter.php }
           - { library: appdimens-rust, cargo: true, command: appdimens-rust/target/release/appdimens-conformance }
           - { library: appdimens-harmonyos, npm: true, command: node appdimens-harmonyos/conformance/adapter.cjs }
+          - { library: appdimens-go, go: true, command: appdimens-go/bin/conformance }
           # One core, the same file in the three and in appdimens-games.
           - { library: appdimens-gtk, command: python3 appdimens-gtk/tests/conformance/c_adapter.py appdimens-gtk/include/appdimens }
           - { library: appdimens-qt, command: python3 appdimens-qt/tests/conformance/c_adapter.py appdimens-qt/include/appdimens }
@@ -76,6 +77,12 @@ jobs:
         working-directory: appdimens-net-binding/appdimens-net
       - run: cargo build --locked --release -p appdimens-conformance
         if: matrix.cargo
+        working-directory: ${{ matrix.library }}
+      - uses: actions/setup-go@v7
+        if: matrix.go
+        with: { go-version: '1.27.5', cache: false }
+      - run: go build -o bin/conformance ./conformance
+        if: matrix.go
         working-directory: ${{ matrix.library }}
       - uses: actions/setup-java@v6
         if: matrix.java

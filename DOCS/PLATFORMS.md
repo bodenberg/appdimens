@@ -8,7 +8,7 @@
 
 ## 1. All libraries at a glance
 
-Every library is **in production**, except HarmonyOS, which is new and was not tested on a device yet.
+Every library is **in production**, except HarmonyOS, which is new and was not tested on a device yet, and Go, which is new and has no released version yet.
 
 | Library | Platform | Version | Install | Docs | AI skill |
 |---------|----------|:-------:|---------|------|----------|
@@ -29,11 +29,12 @@ Every library is **in production**, except HarmonyOS, which is new and was not t
 | [appdimens-php](https://github.com/bodenberg/appdimens-php) | PHP 8.1+ — Laravel, Symfony, Twig, WordPress, plain PHP | 3.3.0 | from the repository (not on Packagist yet) | [README](https://github.com/bodenberg/appdimens-php/blob/main/README.md) · [Integrations](https://github.com/bodenberg/appdimens-php/blob/main/docs/INTEGRATIONS.md) | [skills/](https://github.com/bodenberg/appdimens-php/tree/main/skills) |
 | [appdimens-rust](https://github.com/bodenberg/appdimens-rust) | Rust 1.82+ — egui, iced, Slint, Bevy, winit, `no_std` microcontrollers | 3.3.0 | from the repository (not on crates.io yet) | [README](https://github.com/bodenberg/appdimens-rust/blob/main/README.md) · [Integrations](https://github.com/bodenberg/appdimens-rust/blob/main/docs/INTEGRATIONS.md) | [skills/](https://github.com/bodenberg/appdimens-rust/tree/main/skills) |
 | [appdimens-harmonyos](https://github.com/bodenberg/appdimens-harmonyos) | HarmonyOS 5.0.0 (API 12)+ — ArkTS, ArkUI | 3.3.0 | from the repository (not on ohpm yet) | [README](https://github.com/bodenberg/appdimens-harmonyos/blob/main/README.md) · [API](https://github.com/bodenberg/appdimens-harmonyos/blob/main/docs/API.md) | [skills/](https://github.com/bodenberg/appdimens-harmonyos/tree/main/skills) |
+| [appdimens-go](https://github.com/bodenberg/appdimens-go) | Go 1.22+ — Fyne, Gio, Ebitengine, servers | none yet | `go get github.com/bodenberg/appdimens-go@main` | [README](https://github.com/bodenberg/appdimens-go/blob/main/README.md) · [Integrations](https://github.com/bodenberg/appdimens-go/blob/main/docs/INTEGRATIONS.md) | [skills/](https://github.com/bodenberg/appdimens-go/tree/main/skills) |
 | [appdimens-games](https://github.com/bodenberg/appdimens-games) | Games — Unity, Unreal Engine 5, Godot 4, C/C++ engines, .NET engines, Android; Windows, Linux, Steam Deck, Proton, macOS, iOS, Web, consoles; OpenGL, Vulkan, D3D11/12, Metal, WebGPU; FSR/DLSS/XeSS | 3.3.0 | Unity UPM · UE5 plugin · Godot addon · CMake `native/` · Maven `io.github.bodenberg:appdimens-games:3.3.0` | [Engines](https://github.com/bodenberg/appdimens-games/blob/main/DOCUMENTATION/ENGINES.md) · [Docs](https://github.com/bodenberg/appdimens-games/blob/main/DOCUMENTATION/README.md) | [skills/](https://github.com/bodenberg/appdimens-games/tree/main/skills) |
 
 **appdimens-games layout:** one folder per platform — `android/` (Gradle: Kotlin, Compose, Java, NDK), `native/` (C/C++ SDK), `engines/unity`, `engines/unreal`, `engines/godot`, `dotnet/` (.NET package and C# drop-in).
 
-**Where they are published:** Maven Central (Android, KMP, Games for Android) · Swift Package Manager (iOS) · pub.dev (Flutter) · npm (React Native, Web) · NuGet (.NET) · PyPI (Python) · ESP-IDF / PlatformIO / Arduino registries (LVGL) · source builds for Qt, GTK, Roku, PHP, Rust, HarmonyOS and the game-engine packages (Unity UPM, Unreal, Godot).
+**Where they are published:** Maven Central (Android, KMP, Games for Android) · Swift Package Manager (iOS) · pub.dev (Flutter) · npm (React Native, Web) · NuGet (.NET) · PyPI (Python) · ESP-IDF / PlatformIO / Arduino registries (LVGL) · source builds for Qt, GTK, Roku, PHP, Rust, HarmonyOS, Go and the game-engine packages (Unity UPM, Unreal, Godot).
 
 ### .NET packages — which one?
 
@@ -76,6 +77,7 @@ Notes:
 - **PHP:** `$d->sdp(16)`, `$d->dimen('16sdp')` for a known screen; classes `p:16sdp` and `var(--sdp)` in pages, as on the Web.
 - **Rust:** `d.sdp(16.0)`, `d.sdp_px(16.0)` for physical pixels, `token!(hdpaLw)` for flags and inverters, `d.dimen("16sdp")` from text.
 - **HarmonyOS:** `sdp(16)` in vp, `ssp(16)` for `fontSize`, `sdpPx(16)` for physical pixels, `cdp(16, 'brand')` for a custom strategy.
+- **Go:** `d.Sdp(16)`, `d.SdpPx(16)` for physical pixels, `appdimens.MustToken("hdpaLw")` for flags and inverters, `d.Dimen("16sdp")` from text.
 - **C / C++ (any toolkit):** `ad_sdp(&m, 16)`, `ad_dp(&m, AD_AUTO, AD_SLOT(AD_VAR_S_PH, AD_FLAG_A), 16)`, `ad_dimen(&m, "16sdp", &out)`.
 - `—` means "not offered by that library" or "use the library's own API" — check its README.
 

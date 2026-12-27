@@ -1,6 +1,6 @@
 # 🧪 Custom strategies — your own scaling, on every platform
 
-> **Status:** new module in every code library (Android, KMP, iOS, Flutter, React Native, Web, .NET, games) and in the Python, PHP, Rust, HarmonyOS, Qt, GTK, LVGL and Roku ports, on each repository's `main` branch. Package registries can be behind `main`: if your package manager does not find the custom module, it has not been released there yet. The Android XML resource libraries (`appdimens-sdps` / `appdimens-ssps`) offer only the scaled strategy and have no custom module.
+> **Status:** new module in every code library (Android, KMP, iOS, Flutter, React Native, Web, .NET, games) and in the Python, PHP, Rust, HarmonyOS, Go, Qt, GTK, LVGL and Roku ports, on each repository's `main` branch. Package registries can be behind `main`: if your package manager does not find the custom module, it has not been released there yet. The Android XML resource libraries (`appdimens-sdps` / `appdimens-ssps`) offer only the scaled strategy and have no custom module.
 
 The 14 built-in strategies (`sdp`, `asdp`, `psdp`…) cover most apps. When yours needs **its own growth law** — a different design frame, a formula of your own, different behavior on tablets, TVs or watches — the **custom** module lets you define it once and use it like any other token. The math and the JSON format are identical on every platform, and a shared 540-case fixture checks that every library gives the same numbers.
 
@@ -40,6 +40,7 @@ Inside the braces of the code forms, your IDE autocompletes every name you can u
 | PHP (`AppDimens\Custom`) | `ScalingStrategy::factorFrom('product', fn ($m) => min(max($m->width / 360, 0.85), 1.8))` | `ScalingStrategy::formula('base * pow(sw / 360, 0.8)')` | `$d->cdp(16, $s)` · `$d->cdp(16, 'brand')` |
 | Rust (`appdimens::custom`) | `ScalingStrategy::from_factor("product", \|m\| (m.width() / 360.0).clamp(0.85, 1.8))` | `ScalingStrategy::formula("base * pow(sw / 360, 0.8)")` | `d.cdp(16.0, &s)` · `d.csp(14.0, &s)` |
 | HarmonyOS (`appdimens`) | `customScaleStrategy((s: ScreenInfo) => clamp(s.width / 360, 0.85, 1.8))` | `scalingFormula('base * pow(sw / 360, 0.8)')` | `cdp(16, s)` · `csp(14, s)` |
+| Go (`appdimens-go/custom`) | `custom.New("product", custom.FactorFunc(func(_ float32, m appdimens.Metrics) float32 { return min(max(m.Width/360, 0.85), 1.8) }))` | `custom.New("hud", custom.Formula("base * pow(sw / 360, 0.8)"))` | `d.Cdp(16, s)` · `d.Csp(14, s)` |
 | C / C++ — GTK, Qt, LVGL, native games, Unreal (`appdimens_custom.h`) | `adc_custom_factor("product", fn, user)` | `adc_custom_formula("hud", fn, user)` · `adc_formula("base * …", err, n)` | `adc_dp(s, metrics, 16)` · `adc_sp` · `adc_px` |
 | Roku (`AppDimensCustom.brs`) | `AppDimens_CustomFactor("product", function(s) … end function)` | `AppDimens_CustomFormula("hud", function(base, s) … end function)` | `ad.cdp(16, s)` · `ad.cdp(16, "base * …")` · `ad.csp` |
 
@@ -97,6 +98,7 @@ value  = formula ? formula(base, scaled, factor) : scaled     // per value, only
 | PHP (`appdimens-php`) | [docs/CUSTOM.md](https://github.com/bodenberg/appdimens-php/blob/main/docs/CUSTOM.md) |
 | Rust (`appdimens-rust`) | [docs/CUSTOM.md](https://github.com/bodenberg/appdimens-rust/blob/main/docs/CUSTOM.md) |
 | HarmonyOS (`appdimens-harmonyos`) | [docs/CUSTOM.md](https://github.com/bodenberg/appdimens-harmonyos/blob/main/docs/CUSTOM.md) |
+| Go (`appdimens-go`) | [docs/CUSTOM.md](https://github.com/bodenberg/appdimens-go/blob/main/docs/CUSTOM.md) |
 | Qt / GTK / LVGL (`appdimens_custom.h`) | [Qt](https://github.com/bodenberg/appdimens-qt/blob/main/docs/CUSTOM.md) · [GTK](https://github.com/bodenberg/appdimens-gtk/blob/main/docs/CUSTOM.md) · [LVGL](https://github.com/bodenberg/appdimens-lvgl/blob/main/docs/CUSTOM.md) |
 | Roku (`appdimens-roku`) | [docs/CUSTOM.md](https://github.com/bodenberg/appdimens-roku/blob/main/docs/CUSTOM.md) |
 | AI agents (`appdimens-skills`) | [skills/appdimens-custom-strategies](https://github.com/bodenberg/appdimens-skills/tree/main/skills/appdimens-custom-strategies) |

@@ -27,6 +27,7 @@ python3 conformance/run.py -- cargo run -q --release --manifest-path appdimens-r
 python3 conformance/run.py -- node appdimens-harmonyos/conformance/adapter.cjs                             # after npm ci there
 python3 conformance/run.py -- node appdimens-roku/tests/conformance.mjs                                    # after npm ci there
 APPDIMENS_HUB=$PWD appdimens-kmp/conformance/run.sh                                                        # JDK 17 and Node
+python3 conformance/run.py -- appdimens-go/bin/conformance   # after `go build -o bin/conformance ./conformance` there
 ```
 
 `--suite names` runs one suite, `--show 20` prints more failures. The exit code is 0 only when every case passes;
@@ -80,7 +81,7 @@ Run on 2026-12-27.
 
 | Implementation | Passed | Failed | Not supported |
 |---|---|---|---|
-| Independent oracle, `appdimens-py`, `appdimens-web`, `appdimens-react-native`, `appdimens-php`, `appdimens-rust`, `appdimens-harmonyos`, `appdimens-flutter`, `appdimens-net-binding`, `appdimens-kmp` (JVM and JavaScript), `appdimens-roku`, C core (`appdimens-gtk`, `-qt`, `-lvgl`, native games) | 15 360 | 0 | 0 |
+| Independent oracle, `appdimens-py`, `appdimens-web`, `appdimens-react-native`, `appdimens-php`, `appdimens-rust`, `appdimens-harmonyos`, `appdimens-go`, `appdimens-flutter`, `appdimens-net-binding`, `appdimens-kmp` (JVM and JavaScript), `appdimens-roku`, C core (`appdimens-gtk`, `-qt`, `-lvgl`, native games) | 15 360 | 0 | 0 |
 
 `appdimens-ios` and `appdimens-games` (.NET, Unity, Godot) run the cases in their own workflows. `appdimens-dynamic` is the
 reference: the vectors come from its source.

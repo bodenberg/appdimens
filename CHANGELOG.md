@@ -18,6 +18,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 🛡️ **Formulas and JSON documents nested without end are refused** with the normal error (13 new cases, [section 10](conformance/SPEC.md#10-text-formulas)). They overflowed the stack in several libraries, which ended the app.
 - 📝 The specification now says how text fitting treats limits in sp, dp and percent.
 
+### Go — 2026-12-26
+
+- ➕ **New submodule [`appdimens-go`](https://github.com/bodenberg/appdimens-go)** — Go 1.22+ with no dependencies and no cgo: every strategy and name, custom strategies from code, formulas and JSON, resize, physical units, packages that follow the window by themselves in Fyne, Gio and Ebitengine, and an example application. Passes the 15 347 conformance cases on amd64, arm64 and 386, and joins the workflow. No released version yet.
+
 ### Example apps — 2026-12-26
 
 - 🖼️ `appdimens-gtk`, `appdimens-qt` and `appdimens-lvgl` have a complete example app that shows every feature; the LVGL one also runs on the computer. The submodules of GTK, Qt, LVGL, .NET and Web point to their current `main`.
