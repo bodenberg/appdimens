@@ -508,7 +508,7 @@ Column() {
 
 ## Go (`appdimens-go`)
 
-Go 1.22+ — Fyne, Gio, Ebitengine and any other toolkit. You give the size of the window and get numbers back.
+Go 1.22+. In Fyne, Gio and Ebitengine the sizes [follow the window by themselves](https://github.com/bodenberg/appdimens-go#follow-the-window). In any other toolkit you give the size of the window:
 
 ```go
 d := appdimens.New(appdimens.Metrics{Width: 411, Height: 914, Density: 2.625})
