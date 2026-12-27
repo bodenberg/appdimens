@@ -1,6 +1,6 @@
 # AppDimens — Documentation Hub
 
-> AppDimens is a family of responsive sizing libraries: you write a design size once (`16.sdp`, `sdp(16)`, `16sdp`, `@dimen/_16sdp`, `{sdp:16}`) and it scales to the current screen — phones, tablets, foldables, TVs, desktops and the web. The same token names and the same math are used on Android (Jetpack Compose, Kotlin, Java, XML), Kotlin Multiplatform, Apple platforms (SwiftUI, UIKit), Flutter, React Native, the Web, .NET (MAUI, WPF, WinForms, WinUI, .NET for Android), Qt, GTK, LVGL, Python (incl. Blender), PHP (Laravel, Symfony, WordPress), Rust (egui, iced, Slint, Bevy, no_std), HarmonyOS (ArkTS, ArkUI), Go (Fyne, Gio, Ebitengine) and games on every engine and platform. This repository is the hub: it includes every library as a Git submodule and explains the shared ideas. All libraries are in production at version 3.2.0 (Web 3.2.1, .NET 3.6.1, Games 3.3.0), except PHP, Rust and HarmonyOS 3.3.0, which are new and not on Packagist, crates.io and ohpm yet (HarmonyOS not tested on a device yet), and Go, which is new and has no released version yet.
+> AppDimens is a family of responsive sizing libraries: you write a design size once (`16.sdp`, `sdp(16)`, `16sdp`, `@dimen/_16sdp`, `{sdp:16}`) and it scales to the current screen — phones, tablets, foldables, TVs, desktops and the web. The same token names and the same math are used on Android (Jetpack Compose, Kotlin, Java, XML), Kotlin Multiplatform, Apple platforms (SwiftUI, UIKit), Flutter, React Native, the Web, .NET (MAUI, WPF, WinForms, WinUI, .NET for Android), Qt, GTK, LVGL, Python (incl. Blender), PHP (Laravel, Symfony, WordPress), Rust (egui, iced, Slint, Bevy, no_std), HarmonyOS (ArkTS, ArkUI), Go (Fyne, Gio, Ebitengine) and games on every engine and platform. This repository is the hub: it includes every library as a Git submodule and explains the shared ideas. Versions: 3.2.0 (Web 3.2.1, .NET 3.6.1, Games, PHP, Rust and HarmonyOS 3.3.0; Go has none yet). In a registry today: Android, KMP and Games for Android 3.2.0 (Maven Central), Flutter (pub.dev), React Native and Web (npm), .NET (NuGet). The others install from the repository (HarmonyOS not tested on a device yet).
 
 ## Start here
 
@@ -17,13 +17,13 @@
 - [appdimens-skills — installable skill pack for every AI agent (`npx appdimens-skills`)](https://github.com/bodenberg/appdimens-skills)
 - [Changelog](CHANGELOG.md)
 
-## Libraries (all Production)
+## Libraries
 
 - [appdimens-dynamic](https://github.com/bodenberg/appdimens-dynamic) — Android Compose / Kotlin / Java, 3.2.0, Maven `io.github.bodenberg:appdimens-dynamic` (+ `-bom`, `-<strategy>`) — [LLMS.txt](https://github.com/bodenberg/appdimens-dynamic/blob/main/LLMS.txt)
 - [appdimens-sdps](https://github.com/bodenberg/appdimens-sdps) — Android XML `@dimen/_16sdp`, 3.2.0, Maven `io.github.bodenberg:appdimens-sdps` — [LLMS.txt](https://github.com/bodenberg/appdimens-sdps/blob/main/LLMS.txt)
 - [appdimens-ssps](https://github.com/bodenberg/appdimens-ssps) — Android XML text `@dimen/_14ssp`, 3.2.0, Maven `io.github.bodenberg:appdimens-ssps` — [LLMS.txt](https://github.com/bodenberg/appdimens-ssps/blob/main/LLMS.txt)
 - [appdimens-kmp](https://github.com/bodenberg/appdimens-kmp) — Kotlin Multiplatform (Android, iOS, JVM, macOS, Linux, Windows, JS, Wasm), 3.2.0, Maven `io.github.bodenberg:appdimens-kmp` — [LLMS.txt](https://github.com/bodenberg/appdimens-kmp/blob/main/LLMS.txt)
-- [appdimens-ios](https://github.com/bodenberg/appdimens-ios) — iOS, iPadOS, macOS, tvOS, watchOS, visionOS (SwiftUI, UIKit, AppKit, Metal), 3.2.0, Swift Package Manager product `AppDimensDynamic`
+- [appdimens-ios](https://github.com/bodenberg/appdimens-ios) — iOS, iPadOS, macOS, tvOS, watchOS, visionOS (SwiftUI, UIKit, AppKit, Metal), 3.2.0, Swift Package Manager product `AppDimensDynamic`, branch `main` (no version tag yet)
 - [appdimens-flutter](https://github.com/bodenberg/appdimens-flutter) — Flutter, 3.2.0, pub.dev `appdimens_flutter` (+ `appdimens_<strategy>`, `appdimens_bom`) — [LLMS.txt](https://github.com/bodenberg/appdimens-flutter/blob/main/LLMS.txt)
 - [appdimens-react-native](https://github.com/bodenberg/appdimens-react-native) — React Native, 3.2.0, npm `appdimens-react-native` — [LLMS.txt](https://github.com/bodenberg/appdimens-react-native/blob/main/LLMS.txt)
 - [appdimens-web](https://github.com/bodenberg/appdimens-web) — Web (HTML/CSS, React, Vue, Svelte, Angular), 3.2.1, npm `webdimens` — [LLMS.txt](https://github.com/bodenberg/appdimens-web/blob/main/LLMS.txt)
@@ -32,13 +32,13 @@
 - [appdimens-gtk](https://github.com/bodenberg/appdimens-gtk) — GTK 3/4 (C, PyGObject, GJS, Vala, Rust) with responsive CSS (`padding: 16sdp`) + portable C99 single-header core `appdimens.h`, 3.2.0 — [LLMS.txt](https://github.com/bodenberg/appdimens-gtk/blob/main/LLMS.txt)
 - [appdimens-lvgl](https://github.com/bodenberg/appdimens-lvgl) — LVGL 8.3/9 (`lv_ad_sdp(16)`), integer-only hot path for MCUs, ESP-IDF/PlatformIO/Arduino/Zephyr/CMake, 3.2.0 — [LLMS.txt](https://github.com/bodenberg/appdimens-lvgl/blob/main/LLMS.txt)
 - [appdimens-roku](https://github.com/bodenberg/appdimens-roku) — Roku BrightScript / SceneGraph (`sdp(720)`, `asdp(24)`, custom `cdp(16, "brand")`, `ad.fontSize(32)`, `ad.safeRect("title")`), coordinate space from `ui_resolutions`, reference / tv modes, custom strategies, 3.2.0 — [LLMS.txt](https://github.com/bodenberg/appdimens-roku/blob/main/LLMS.txt)
-- [appdimens-py](https://github.com/bodenberg/appdimens-py) — Python 3.7+ (Tkinter, Qt for Python, Kivy, pygame, pyglet, wx, Dear PyGui, Panda3D) and a Blender 2.80→4.x add-on, 3.2.0, PyPI `appdimens` — [LLMS.txt](https://github.com/bodenberg/appdimens-py/blob/main/LLMS.txt)
+- [appdimens-py](https://github.com/bodenberg/appdimens-py) — Python 3.7+ (Tkinter, Qt for Python, Kivy, pygame, pyglet, wx, Dear PyGui, Panda3D) and a Blender 2.80→4.x add-on, 3.2.0, not on PyPI yet: `pip install git+https://github.com/bodenberg/appdimens-py` — [LLMS.txt](https://github.com/bodenberg/appdimens-py/blob/main/LLMS.txt)
 - [appdimens-php](https://github.com/bodenberg/appdimens-php) — PHP 8.1+ (Laravel, Symfony, Twig, WordPress plugin, plain PHP): responsive CSS with the Web library's names and no JavaScript (`Page::inject()`, `class="p:16sdp"`), and exact numbers for known screens (`$d->sdp(16)`); custom strategies, 3.3.0, not on Packagist yet — [LLMS.txt](https://github.com/bodenberg/appdimens-php/blob/main/LLMS.txt)
 - [appdimens-rust](https://github.com/bodenberg/appdimens-rust) — Rust 1.82+ (egui, iced, Slint, Bevy, winit, `no_std`): `Dimens::new(Metrics::new(w, h)).sdp(16.0)`, `token!(hdpaLw)`, custom strategies, 3.3.0, not on crates.io yet — [LLMS.txt](https://github.com/bodenberg/appdimens-rust/blob/main/LLMS.txt)
 - [appdimens-harmonyos](https://github.com/bodenberg/appdimens-harmonyos) — HarmonyOS 5.0.0 (API 12)+, ArkTS and ArkUI: `attachWindow(window)` once, then `sdp(16)`, `ssp(16)`, `asdp(16)`; custom strategies, 3.3.0, not on ohpm yet — [LLMS.txt](https://github.com/bodenberg/appdimens-harmonyos/blob/main/LLMS.txt)
 - [appdimens-go](https://github.com/bodenberg/appdimens-go) — Go 1.22+ (Fyne, Gio, Ebitengine, servers), no dependencies: `appdimens.New(appdimens.Metrics{Width: w, Height: h}).Sdp(16)`, `appdimens.MustToken("hdpaLw")`, custom strategies, no released version yet: `go get github.com/bodenberg/appdimens-go@main` — [LLMS.txt](https://github.com/bodenberg/appdimens-go/blob/main/LLMS.txt)
 - [appdimens-games](https://github.com/bodenberg/appdimens-games) — Games on every platform: Unity (UPM), Unreal Engine 5 (plugin, UMG DPI rule), Godot 4 (addon), C/C++ SDK + C ABI, .NET, Android (Kotlin/Java/Compose/NDK); Windows, Linux, Steam Deck, Proton/Wine, macOS, iOS, Web, consoles; OpenGL, Vulkan, D3D11/12, Metal, WebGPU; FSR/DLSS/XeSS/MetalFX/TSR presets, FOV per aspect, safe areas, LOD; 3.3.0 — [LLMS.txt](https://github.com/bodenberg/appdimens-games/blob/main/LLMS.txt)
-- [appdimens-skills](https://github.com/bodenberg/appdimens-skills) — skill pack for AI coding agents (Claude Code, Codex, Gemini CLI, OpenClaw, Hermes, Cursor, Copilot, Windsurf) covering every library above, 0.2.0, npm `appdimens-skills` (`npx appdimens-skills`); includes a `kit` CLI (`detect`, `normalize`, `compare`, `lint`)
+- [appdimens-skills](https://github.com/bodenberg/appdimens-skills) — skill pack for AI coding agents (Claude Code, Codex, Gemini CLI, OpenClaw, Hermes, Cursor, Copilot, Windsurf) covering every library above, npm `appdimens-skills` (`npx appdimens-skills`); includes a `kit` CLI (`detect`, `normalize`, `compare`, `lint`)
 - [appdimens-mcp](https://github.com/bodenberg/appdimens-mcp) — MCP server (stdio and HTTP) for any compatible agent: `calculate_sizes`, `convert_design_sizes`, `convert_design_tokens`, `check_code`, `check_custom_strategies`, `read_doc` and more; read-only, 0.1.0, not on npm yet
 
 ## Token grammar (identical on every platform)
@@ -47,14 +47,14 @@
 - axis: `s` smallest side, `h` height, `w` width → `sdp`, `hdp`, `wdp`
 - kind: `dp` layout, `sp` text respecting font scale, `em` text ignoring font scale
 - inverters: `Ph`, `Lh`, `Pw`, `Lw` (orientation-dependent axis)
-- flags: `a` aspect-ratio correction, `i` ignore multi-window, `ia` both; `Px` returns pixels
+- flags: `a` aspect-ratio correction, `i` plain unscaled value in multi-window, `ia` both; `Px` returns pixels
 - Reference canvas 300 × 533: `16.sdp` = 16 × smallestSide / 300
 
 ## Strategies (prefixes)
 
 - scaled (default): `sdp`, `ssp`
 - auto (recommended for phone + tablet + TV; formerly BALANCED): `asdp`, `assp` — linear up to 480, then `1.6 + 0.4·ln(1 + (d−480)/300)`
-- percent (formerly PERCENTAGE / DYNAMIC): `psdp`, `spaceW`
+- percent (formerly PERCENTAGE / DYNAMIC): `psdp` (grows like `sdp`), `10.spaceW` (literal 10% of the width)
 - power: `pwsdp` · fluid: `fsdp` · interpolated: `isdp` · logarithmic: `logsdp`
 - diagonal: `dgsdp` · perimeter: `prsdp` · fit: `ftsdp` · fill: `flsdp` · density: `dsdp`
 - resize: `autoResizeTextSp`, `AutoResizeText` · units: `mm`, `cm`, `inch`

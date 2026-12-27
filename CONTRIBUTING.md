@@ -4,15 +4,15 @@ Thank you for your interest in contributing to AppDimens! This document provides
 
 ## 📋 Table of Contents
 
-1. [Code of Conduct](#code-of-conduct)
-2. [Getting Started](#getting-started)
-3. [Development Setup](#development-setup)
-4. [Contributing Guidelines](#contributing-guidelines)
-5. [Pull Request Process](#pull-request-process)
-6. [Issue Guidelines](#issue-guidelines)
-7. [Documentation](#documentation)
-8. [Testing](#testing)
-9. [Release Process](#release-process)
+1. [Code of Conduct](#-code-of-conduct)
+2. [Getting Started](#-getting-started)
+3. [Development Setup](#-development-setup)
+4. [Contributing Guidelines](#-contributing-guidelines)
+5. [Pull Request Process](#-pull-request-process)
+6. [Issue Guidelines](#-issue-guidelines)
+7. [Documentation](#-documentation)
+8. [Testing](#-testing)
+9. [Release Process](#-release-process)
 
 ## 📜 Code of Conduct
 

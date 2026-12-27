@@ -9,7 +9,7 @@
 - Values **update automatically** when the screen changes. You don't write any code for that.
 - `sdp` follows the **smallest side** of the screen. When you rotate a phone, the smallest side stays the same → **`sdp` sizes don't jump** on rotation. 👍
 - `wdp` follows the **width** and `hdp` the **height**, so those *do* change on rotation (that's usually what you want for widths and heights).
-- In **split screen**, the window is smaller, so sizes become smaller. Add **`i`** (`16.sdpi`) to keep the full-screen size.
+- In **split screen**, the window is smaller, so sizes become smaller. Add **`i`** (`16.sdpi`) and the value stays at the plain number, 16, while the screen is split.
 
 ---
 
@@ -71,10 +71,10 @@ The same family of helpers exists for TV/car/watch modes (`sdpMode`), screen-siz
 | You want… | Use | Example |
 |-----------|-----|---------|
 | sizes to follow the real window (default) | normal tokens | `16.sdp` |
-| sizes to stay as if the app were full-screen | the `i` ending | `16.sdpi` |
-| both aspect-ratio correction and full-screen size | `ia` | `16.sdpia` |
+| the plain number, without scaling, while the screen is split | the `i` ending | `16.sdpi` |
+| the same, plus the aspect-ratio correction when the app is full-screen | `ia` | `16.sdpia` |
 
-Games often use `i` for the HUD so it doesn't shrink when the window is resized.
+`appdimens-games` for Android and Unity differs on purpose: there `i` keeps the last **full-screen** size, so a HUD doesn't shrink when the window is resized.
 
 ---
 

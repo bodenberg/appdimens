@@ -2,7 +2,7 @@
 
 **What is this page for?** If your project uses an older AppDimens version, this page tells you **what changed** and **what to type now**. If you are starting fresh, you don't need it — go to the [Guide](GUIDE.md).
 
-> Today every library is **3.2.0** (Web **3.2.1**, .NET **3.6.1**) and all of them are **in production**.
+> Current version: **3.2.0** (Web **3.2.1**, .NET **3.6.1**; Games **3.3.0** outside Android).
 
 ---
 
@@ -72,7 +72,7 @@ Details: [CHANGELOG](https://github.com/bodenberg/appdimens-kmp/blob/main/CHANGE
 ### Apple (`appdimens-ios`) — 3.1.x → 3.2.0
 
 ```swift
-.package(url: "https://github.com/bodenberg/appdimens-ios", from: "3.2.0")
+.package(url: "https://github.com/bodenberg/appdimens-ios", branch: "main")   // 3.2.0; no version tag yet
 ```
 
 - New: zero-argument accessors (`16.sdp`, `16.ssp`) — no configuration object needed in most code.

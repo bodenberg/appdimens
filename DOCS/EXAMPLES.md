@@ -2,7 +2,7 @@
 
 Every example on this page does the **same thing**: 16 of spacing, a 48-tall box and 16-size text. AppDimens then makes them look right on phones, tablets, foldables and TVs — automatically.
 
-> **Versions:** every library is **3.2.0**, except Web (**3.2.1**) and .NET (**3.6.1**). All of them are in production. PHP, Rust and HarmonyOS (**3.3.0**) are new and not on Packagist, crates.io and ohpm yet. Go is new and has no released version yet.
+> **Versions:** **3.2.0**, except Web (**3.2.1**), .NET (**3.6.1**) and Games, PHP, Rust and HarmonyOS (**3.3.0**). iOS, Python, LVGL, PHP, Rust, HarmonyOS and Go install from the repository for now ([how](../README.md#-pick-your-platform)).
 > **Not sure which strategy to use?** Start with `sdp` / `ssp`. If your app also runs on tablets or TVs, try the `auto` versions (`asdp` / `assp`). See the [Guide](GUIDE.md).
 
 **Jump to:** [Android Compose](#android--jetpack-compose-appdimens-dynamic) · [Android Views](#android--kotlin--java-views-appdimens-dynamic) · [Android XML](#android--xml-appdimens-sdps--appdimens-ssps) · [KMP](#kotlin-multiplatform-appdimens-kmp) · [iOS](#apple--ios--macos-appdimens-ios) · [Flutter](#flutter-appdimens-flutter) · [React Native](#react-native-appdimens-react-native) · [Web](#web-appdimens-web--npm-webdimens) · [.NET](#net-appdimens-net-binding) · [PHP](#php-appdimens-php) · [Rust](#rust-appdimens-rust) · [HarmonyOS](#harmonyos-appdimens-harmonyos) · [Go](#go-appdimens-go) · [Games](#games-appdimens-games) · [Comparison](#the-same-token-on-every-platform)
@@ -138,7 +138,7 @@ iOS 13+, iPadOS, macOS 10.15+, tvOS 13+, watchOS 7+, visionOS 1+.
 **1. Install** — Xcode › *File › Add Package Dependencies…* → `https://github.com/bodenberg/appdimens-ios`, or in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/bodenberg/appdimens-ios", from: "3.2.0")
+.package(url: "https://github.com/bodenberg/appdimens-ios", branch: "main")   // 3.2.0; no version tag yet
 // target dependency:
 .product(name: "AppDimensDynamic", package: "appdimens-ios")   // core + all common strategies
 ```
@@ -568,6 +568,7 @@ adg_render_size r = adg_upscale_render_size(ADG_UPSCALER_FSR3, ADG_Q_QUALITY, w,
 **Android** (Compose · Kotlin · Java · NDK)
 
 ```kotlin
+// 3.3.0 is not on Maven Central yet (3.2.0 is): build it with CI=true ./gradlew publishToMavenLocal in android/
 implementation(platform("io.github.bodenberg:appdimens-games-bom:3.3.0"))
 implementation("io.github.bodenberg:appdimens-games")
 GameScreen.follow(activity)   // once, in onCreate: rotation, split screen, folding and resizing

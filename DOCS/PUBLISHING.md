@@ -58,6 +58,17 @@ the next version, add the trusted publisher: user `bodenberg`, repository `appdi
 environment, allow `npm publish`. The steps are in
 [`CONTRIBUTING.md`](https://github.com/bodenberg/appdimens-mcp/blob/main/CONTRIBUTING.md); the workflow has not run yet.
 
+## After a release: documents that say "not published yet"
+
+Until the first release, the documents say how to install from the repository. Once a version is really in its registry,
+search for these texts in this hub, in the library and in `appdimens-skills`, and put the normal install line back:
+
+```bash
+grep -rnE "not on (PyPI|Packagist|crates\.io|ohpm|npm|Maven Central)|no version tag yet|next release|not published yet|3\.3\.0 (is )?not (on|there)" --include=*.md --include=*.txt .
+```
+
+The README is part of most packages, so in the library itself do it in the commit that raises the version.
+
 ## How to publish
 
 1. Raise the version of the library and update its changelog; merge with the CI green; create the tag `v<version>`.
