@@ -79,7 +79,7 @@ Work in the corresponding submodule directory (`appdimens-flutter`, `appdimens-r
 
 ### Hub documentation
 
-Hub docs live in `README.md`, `DOCS/`, `LLMS.txt` and `skills/SKILL.md`. Keep them **simple and beginner-friendly**, and keep versions in sync with the libraries (currently **3.2.0**, .NET **3.6.1**) whenever submodules are bumped.
+Hub docs live in `README.md`, `DOCS/`, `LLMS.txt` and `skills/SKILL.md`. Keep them **simple and beginner-friendly**, and keep versions in sync with the libraries (currently **3.3.0**, .NET **3.7.0**, Go **1.0.0**) whenever submodules are bumped.
 
 ## 📝 Contributing Guidelines
 

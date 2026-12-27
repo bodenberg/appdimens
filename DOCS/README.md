@@ -2,7 +2,7 @@
 
 Welcome! This folder explains AppDimens for **every platform at once**. Code for a specific platform lives in that platform's own repository — the pages here tell you where to go.
 
-> Current version: **3.2.0** (Web **3.2.1**, .NET **3.6.1**; Games, PHP, Rust and HarmonyOS **3.3.0**). The [platform table](../README.md#-pick-your-platform) says how to install each one.
+> Current version: **3.3.0** (.NET **3.7.0**, Go **1.0.0**). The [platform table](../README.md#-pick-your-platform) says how to install each one.
 
 ---
 

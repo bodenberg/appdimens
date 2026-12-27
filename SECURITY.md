@@ -6,19 +6,19 @@ This **hub repository** mainly holds documentation. **Security-sensitive code sh
 
 | Library | Supported |
 | ------- | --------- |
-| `appdimens-dynamic` 3.2.x (Android) | :white_check_mark: |
-| `appdimens-sdps` / `appdimens-ssps` 3.2.x (Android XML) | :white_check_mark: |
-| `appdimens-kmp` 3.2.x (Kotlin Multiplatform) | :white_check_mark: |
-| `appdimens-ios` 3.2.x (Apple platforms) | :white_check_mark: |
-| `appdimens-flutter` 3.2.x (`appdimens_flutter`) | :white_check_mark: |
-| `appdimens-react-native` 3.2.x | :white_check_mark: |
-| `appdimens-web` 3.2.x (`webdimens`, latest 3.2.1) | :white_check_mark: |
-| `appdimens-games` 3.2.x, 3.3.x | :white_check_mark: |
-| `appdimens-net-binding` 3.6.x (NuGet) | :white_check_mark: |
-| `appdimens-qt`, `appdimens-gtk`, `appdimens-lvgl`, `appdimens-roku`, `appdimens-py` 3.2.x | :white_check_mark: |
-| `appdimens-php`, `appdimens-rust`, `appdimens-harmonyos` 3.3.x · `appdimens-go` (`main`) | :white_check_mark: |
+| `appdimens-dynamic` 3.3.x (Android) | :white_check_mark: |
+| `appdimens-sdps` / `appdimens-ssps` 3.3.x (Android XML) | :white_check_mark: |
+| `appdimens-kmp` 3.3.x (Kotlin Multiplatform) | :white_check_mark: |
+| `appdimens-ios` 3.3.x (Apple platforms) | :white_check_mark: |
+| `appdimens-flutter` 3.3.x (`appdimens_flutter`) | :white_check_mark: |
+| `appdimens-react-native` 3.3.x | :white_check_mark: |
+| `appdimens-web` 3.3.x (`webdimens`) | :white_check_mark: |
+| `appdimens-games` 3.3.x | :white_check_mark: |
+| `appdimens-net-binding` 3.7.x (NuGet) | :white_check_mark: |
+| `appdimens-qt`, `appdimens-gtk`, `appdimens-lvgl`, `appdimens-roku`, `appdimens-py` 3.3.x | :white_check_mark: |
+| `appdimens-php`, `appdimens-rust`, `appdimens-harmonyos` 3.3.x · `appdimens-go` 1.x | :white_check_mark: |
 | `appdimens-skills` latest 0.x (npm, AI agent skills + CLI) · `appdimens-mcp` 0.1.x | :white_check_mark: |
-| Older lines (1.x, 2.x, 3.0.x, 3.1.x) | :x: Please upgrade — see [DOCS/MIGRATION.md](DOCS/MIGRATION.md) |
+| Older lines (1.x, 2.x, 3.0.x to 3.2.x) | :x: Please upgrade — see [DOCS/MIGRATION.md](DOCS/MIGRATION.md) |
 
 ## Reporting a Vulnerability
 

@@ -2,7 +2,7 @@
 
 **What is this page for?** It explains AppDimens in plain words: what problem it solves, which library to install, which "strategy" to choose, and the few rules you need to know. No math required. (If you like math, see [THEORY.md](THEORY.md).)
 
-> Current version: **3.2.0** (Web **3.2.1**, .NET **3.6.1**; Games, PHP, Rust and HarmonyOS **3.3.0**). The [platform table](../README.md#-pick-your-platform) says which ones are already in a package registry.
+> Current version: **3.3.0** (.NET **3.7.0**, Go **1.0.0**). The [platform table](../README.md#-pick-your-platform) says how to install each one.
 
 ---
 
@@ -36,25 +36,25 @@ Copy-paste code for every platform: **[EXAMPLES.md](EXAMPLES.md)**.
 
 | I'm building with… | Library | Install |
 |--------------------|---------|---------|
-| Android — Jetpack Compose, Kotlin, Java | [appdimens-dynamic](https://github.com/bodenberg/appdimens-dynamic) | `implementation("io.github.bodenberg:appdimens-dynamic:3.2.0")` |
-| Android — XML layouts | [appdimens-sdps](https://github.com/bodenberg/appdimens-sdps) | `implementation("io.github.bodenberg:appdimens-sdps:3.2.0")` |
-| Android — XML text sizes | [appdimens-ssps](https://github.com/bodenberg/appdimens-ssps) | `implementation("io.github.bodenberg:appdimens-ssps:3.2.0")` |
-| Kotlin Multiplatform | [appdimens-kmp](https://github.com/bodenberg/appdimens-kmp) | `implementation("io.github.bodenberg:appdimens-kmp:3.2.0")` |
-| iOS, iPadOS, macOS, tvOS, watchOS, visionOS | [appdimens-ios](https://github.com/bodenberg/appdimens-ios) | Swift Package Manager → `https://github.com/bodenberg/appdimens-ios`, branch `main` (no version tag yet) |
+| Android — Jetpack Compose, Kotlin, Java | [appdimens-dynamic](https://github.com/bodenberg/appdimens-dynamic) | `implementation("io.github.bodenberg:appdimens-dynamic:3.3.0")` |
+| Android — XML layouts | [appdimens-sdps](https://github.com/bodenberg/appdimens-sdps) | `implementation("io.github.bodenberg:appdimens-sdps:3.3.0")` |
+| Android — XML text sizes | [appdimens-ssps](https://github.com/bodenberg/appdimens-ssps) | `implementation("io.github.bodenberg:appdimens-ssps:3.3.0")` |
+| Kotlin Multiplatform | [appdimens-kmp](https://github.com/bodenberg/appdimens-kmp) | `implementation("io.github.bodenberg:appdimens-kmp:3.3.0")` |
+| iOS, iPadOS, macOS, tvOS, watchOS, visionOS | [appdimens-ios](https://github.com/bodenberg/appdimens-ios) | Swift Package Manager → `https://github.com/bodenberg/appdimens-ios`, from `3.3.0` |
 | Flutter | [appdimens-flutter](https://github.com/bodenberg/appdimens-flutter) | `flutter pub add appdimens_flutter` |
 | React Native | [appdimens-react-native](https://github.com/bodenberg/appdimens-react-native) | `npm install appdimens-react-native` |
 | Web (HTML/CSS, React, Vue, Svelte, Angular) | [appdimens-web](https://github.com/bodenberg/appdimens-web) | `npm install webdimens` |
 | .NET MAUI, WPF, WinForms, WinUI 3, .NET for Android | [appdimens-net-binding](https://github.com/bodenberg/appdimens-net-binding) | `dotnet add package Bodenberg.AppDimens.Maui.Sdps` (MAUI — see its docs for others) |
 | Qt 5 / 6 (Widgets, QML) | [appdimens-qt](https://github.com/bodenberg/appdimens-qt) | CMake or qmake, from the repository |
 | GTK 3 / 4, or any C/C++ toolkit | [appdimens-gtk](https://github.com/bodenberg/appdimens-gtk) | Meson or CMake, from the repository |
-| LVGL 8.3 / 9 (microcontrollers, embedded Linux) | [appdimens-lvgl](https://github.com/bodenberg/appdimens-lvgl) | from the repository |
+| LVGL 8.3 / 9 (microcontrollers, embedded Linux) | [appdimens-lvgl](https://github.com/bodenberg/appdimens-lvgl) | ESP-IDF, PlatformIO, or from the repository |
 | Roku | [appdimens-roku](https://github.com/bodenberg/appdimens-roku) | copy `source/AppDimens*.brs` |
-| Python (Tkinter, PySide, Kivy, pygame…) and Blender | [appdimens-py](https://github.com/bodenberg/appdimens-py) | `pip install git+https://github.com/bodenberg/appdimens-py` (not on PyPI yet) |
-| PHP (Laravel, Symfony, WordPress) | [appdimens-php](https://github.com/bodenberg/appdimens-php) | from the repository (not on Packagist yet) |
-| Rust (egui, iced, Slint, Bevy, `no_std`) | [appdimens-rust](https://github.com/bodenberg/appdimens-rust) | from the repository (not on crates.io yet) |
-| HarmonyOS (ArkTS, ArkUI) | [appdimens-harmonyos](https://github.com/bodenberg/appdimens-harmonyos) | from the repository (not on ohpm yet) |
-| Go (Fyne, Gio, Ebitengine) | [appdimens-go](https://github.com/bodenberg/appdimens-go) | `go get github.com/bodenberg/appdimens-go@main` |
-| Games — Unity, Unreal, Godot, C/C++, .NET, Android | [appdimens-games](https://github.com/bodenberg/appdimens-games) | Unity UPM, UE5 plugin, Godot addon, CMake; Android: `implementation("io.github.bodenberg:appdimens-games:3.2.0")` |
+| Python (Tkinter, PySide, Kivy, pygame…) and Blender | [appdimens-py](https://github.com/bodenberg/appdimens-py) | `pip install appdimens` |
+| PHP (Laravel, Symfony, WordPress) | [appdimens-php](https://github.com/bodenberg/appdimens-php) | `composer require bodenberg/appdimens` |
+| Rust (egui, iced, Slint, Bevy, `no_std`) | [appdimens-rust](https://github.com/bodenberg/appdimens-rust) | `cargo add appdimens` |
+| HarmonyOS (ArkTS, ArkUI) | [appdimens-harmonyos](https://github.com/bodenberg/appdimens-harmonyos) | `ohpm install appdimens` |
+| Go (Fyne, Gio, Ebitengine) | [appdimens-go](https://github.com/bodenberg/appdimens-go) | `go get github.com/bodenberg/appdimens-go@latest` |
+| Games — Unity, Unreal, Godot, C/C++, .NET, Android | [appdimens-games](https://github.com/bodenberg/appdimens-games) | Unity UPM, UE5 plugin, Godot addon, CMake; Android: `implementation("io.github.bodenberg:appdimens-games:3.3.0")` |
 
 **Android: XML or Compose?** If your screens are XML layouts, use `appdimens-sdps` + `appdimens-ssps` (ready-made `@dimen/_16sdp` resources). If you use Jetpack Compose or set sizes in code, use `appdimens-dynamic`. Using both in the same app is fine.
 
@@ -150,7 +150,7 @@ The **scaled** strategy is always included. The others are **optional modules** 
 
 ### None of them fits? Write your own
 
-The **custom** module (new, on the `main` branch of every code library and in the registries with the next release; not in the Android XML resource libraries) lets you write the rule yourself, in one line, with autocomplete:
+The **custom** module (in every code library since 3.3.0, .NET 3.7.0 and Go 1.0.0; not in the Android XML resource libraries) lets you write the rule yourself, in one line, with autocomplete:
 
 ```kotlin
 val Product = CustomScaleStrategy { (width / 360f).coerceIn(0.85f, 1.80f) }   // a factor
