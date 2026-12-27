@@ -427,9 +427,9 @@ Python 3.7+ — Tkinter, PySide/PyQt, Kivy, pygame, pyglet, wx, Dear PyGui, Pand
 
 ```python
 import appdimens as ad
-from appdimens.integrations import bind_tk
-scope = ad.Dimens(); bind_tk(root, scope)
-label.configure(padx=round(scope.sdpPx(16)), font=("Helvetica", -round(scope.asspPx(18))))
+from appdimens.integrations import follow
+follow(root)              # the window of Tk, Qt, wx, Kivy, pyglet, Panda3D…: size, monitor and scale
+label.configure(padx=round(ad.sdpPx(16)), font=("Helvetica", -round(ad.asspPx(18))))
 
 # Blender add-on API
 from appdimens_blender import region_dimens, render_dimens
@@ -467,7 +467,8 @@ WordPress: install the plugin and add the class `p:16sdp` to a block.
 
 ## Rust (`appdimens-rust`)
 
-Rust 1.82+ — egui, iced, Slint, Bevy, winit and microcontrollers. You give the size of the window and get numbers back.
+Rust 1.82+ — egui, iced, Slint, Bevy, winit and microcontrollers. In egui, iced, Bevy and winit the sizes
+[follow the window by themselves](https://github.com/bodenberg/appdimens-rust/blob/main/docs/INTEGRATIONS.md). Anywhere else you give the size:
 
 ```rust
 use appdimens::{token, Dimens, Metrics};
@@ -558,6 +559,7 @@ AppDimensGames.configure_3d_scaling(get_viewport(), AppDimensGames.Upscaler.FSR2
 ```c
 adg_surface s; adg_surface_default(&s, w, h); ad_metrics m; adg_metrics_from_surface(&m, &s);
 float bar = adg_ref_px(&m, AD_AUTO, 320);
+// With GLFW, SDL 2/3 or raylib, appdimens/window.h reads the window for you, once per frame.
 adg_viewport vp = adg_viewport_compute(ADG_VIEW_INTEGER, w, h, 320, 180);      // pixel art
 adg_viewport_f vk = adg_native_viewport(&vp, 1);                               // VkViewport (Y flipped)
 adg_render_size r = adg_upscale_render_size(ADG_UPSCALER_FSR3, ADG_Q_QUALITY, w, h);
@@ -568,6 +570,7 @@ adg_render_size r = adg_upscale_render_size(ADG_UPSCALER_FSR3, ADG_Q_QUALITY, w,
 ```kotlin
 implementation(platform("io.github.bodenberg:appdimens-games-bom:3.3.0"))
 implementation("io.github.bodenberg:appdimens-games")
+GameScreen.follow(activity)   // once, in onCreate: rotation, split screen, folding and resizing
 val hud = 48.sdp(context); val locked = 48.sdpi(context); val text = 16.ssp(context)
 ```
 
