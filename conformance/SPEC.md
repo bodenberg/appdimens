@@ -153,6 +153,11 @@ The candidates of a range `(min, max, step)` are `min, min + step, min + 2 × st
 The search returns the largest candidate that is ≤ the limit, or 0 when none is. A public wrapper may return `min` instead
 when nothing fits, if it documents that.
 
+When the range is for **text**, a bound given in sp includes the font scale and a bound given in dp or as a percentage does
+not: such a limit is a size on the screen, and the text must not be drawn beyond it when the user asks for larger text. Where
+the toolkit multiplies by the font scale itself, the library divides the result by it once. No vector covers this, because it
+depends on how each library takes its bounds.
+
 ## 9. Custom strategies
 
 A custom strategy is data: defaults, then rules, then one calculation. The same JSON must load everywhere.
@@ -186,7 +191,7 @@ Version 2 or higher is rejected.
   maximum (also after a rule is applied), or a formula does not parse. A boolean is not a number.
   Exception: when `reference`, `axis`, `extends`, `orientation`, `version`, `default` or a rule's `name` has the wrong JSON type,
   the reference ignores the field instead of rejecting the document. No vector covers those cases, and a library may reject them.
-- The exact borders, including what is tolerated, are the 70 cases of [`documents.json`](vectors/documents.json).
+- The exact borders, including what is tolerated, are the 72 cases of [`documents.json`](vectors/documents.json).
 
 ### 9.2 Rules
 
@@ -260,6 +265,12 @@ Names, case-sensitive: `sw` `width` `height` `shortSide` `longSide` `diagonal` `
 An unknown name, a wrong number of arguments or bad syntax must be reported when the text is loaded. A division by zero or a
 logarithm of a negative number is not an error in the formula: the result is not finite. The language has no loops,
 assignments or access to the host, so a document from the network cannot run code.
+
+**Limits.** A formula or a document may come from the network, so the recursion must be bounded: a stack overflow ends the
+process on several platforms. A library accepts at least 50 nested levels (parentheses, function calls, signs, `^` and `? :`)
+and 200 operators, and reports 1,000 levels as an error, like bad syntax. In between it is free; 64 levels and 300 operators
+are the usual limits. A longer chain of operators may be refused or calculated. The same holds for JSON: 40 nested arrays or
+objects load, even in an unknown field, and 1,000 are an error.
 
 ## 11. Precision
 

@@ -11,6 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Latest — in production (`main`)
 
+### Conformance — 2026-12-27
+
+- 🧪 **15 360 shared cases, with none failing and none unsupported in any library.** New: Kotlin Multiplatform (JVM and JavaScript) and Roku join the workflow, and React Native answers the 930 cases about the smallest width.
+- 🐛 The new runs found and fixed: inches 25.4 times too small in Kotlin Multiplatform; a negative sensitivity, breakpoints with the same position and invalid documents in Roku.
+- 🛡️ **Formulas and JSON documents nested without end are refused** with the normal error (13 new cases, [section 10](conformance/SPEC.md#10-text-formulas)). They overflowed the stack in several libraries, which ended the app.
+- 📝 The specification now says how text fitting treats limits in sp, dp and percent.
+
 ### Go — 2026-12-26
 
 - ➕ **New submodule [`appdimens-go`](https://github.com/bodenberg/appdimens-go)** — Go 1.22+ with no dependencies and no cgo: every strategy and name, custom strategies from code, formulas and JSON, resize, physical units, packages that follow the window by themselves in Fyne, Gio and Ebitengine, and an example application. Passes the 15 347 conformance cases on amd64, arm64 and 386, and joins the workflow. No released version yet.
@@ -26,7 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### HarmonyOS — 2026-12-26
 
-- ➕ **New submodule [`appdimens-harmonyos`](https://github.com/bodenberg/appdimens-harmonyos) 3.3.0** — ArkTS and ArkUI for HarmonyOS 5.0.0 (API 12) or later, with no dependencies: every strategy and name, custom strategies in code and JSON, resize, physical units, refresh when the window changes and an example app. Passes the 15 347 conformance cases and joins the workflow. Not on ohpm yet, and not yet built with Huawei's tools or run on a device.
+- ➕ **New submodule [`appdimens-harmonyos`](https://github.com/bodenberg/appdimens-harmonyos) 3.3.0** — ArkTS and ArkUI for HarmonyOS 5.0.0 (API 12) or later, with no dependencies: every strategy and name, custom strategies in code and JSON, resize, physical units, refresh when the window changes and an example app. Passes the 15 347 conformance cases and joins the workflow. Not on ohpm yet, and not yet run on a device.
 
 ### Rust — 2026-12-26
 
