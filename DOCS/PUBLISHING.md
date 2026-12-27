@@ -33,6 +33,7 @@ The Maven keys serve the five Android and Kotlin repositories, because all of th
 ## Only a tag
 
 - **iOS** (Swift Package Manager) and **GTK**, **Qt**, **Roku**: the version tag is the release.
+- **Go**: the version tag is the release. The first one is `v1.0.0`, and not 3.x ([why](https://github.com/bodenberg/appdimens-go/blob/main/docs/PUBLISHING.md#why-v1-and-not-v3)).
 - **PHP**: submit the repository once at [packagist.org](https://packagist.org/packages/submit), then tags are enough.
 - **LVGL in the Arduino IDE**: one request at [arduino/library-registry](https://github.com/arduino/library-registry), then tags are enough.
 

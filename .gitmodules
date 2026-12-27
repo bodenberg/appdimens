@@ -82,3 +82,7 @@
 	path = appdimens-harmonyos
 	url = https://github.com/bodenberg/appdimens-harmonyos
 	branch = main
+[submodule "appdimens-go"]
+	path = appdimens-go
+	url = https://github.com/bodenberg/appdimens-go
+	branch = main

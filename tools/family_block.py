@@ -29,6 +29,7 @@ ROWS = [
     ("PHP — Laravel, Symfony, WordPress", "appdimens-php", "`$d->sdp(16)` · `16sdp`"),
     ("Rust — egui, iced, Slint, Bevy, embedded", "appdimens-rust", "`d.sdp(16.0)`"),
     ("HarmonyOS — ArkTS, ArkUI", "appdimens-harmonyos", "`sdp(16)`"),
+    ("Go — Fyne, Gio, Ebitengine", "appdimens-go", "`d.Sdp(16)`"),
     ("Games — Unity, Unreal, Godot, C/C++, .NET, Android", "appdimens-games",
      "`64f.ASdp()` · `AppDimens.asdp(64)` · `appdimens::asdp(64)`"),
 ]
