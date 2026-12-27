@@ -25,7 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### HarmonyOS — 2026-12-26
 
-- ➕ **New submodule [`appdimens-harmonyos`](https://github.com/bodenberg/appdimens-harmonyos) 3.3.0** — ArkTS and ArkUI for HarmonyOS 5.0.0 (API 12) or later, with no dependencies: every strategy and name, custom strategies in code and JSON, resize, physical units, refresh when the window changes and an example app. Passes the 15 347 conformance cases and joins the workflow. Not on ohpm yet, and not yet built with Huawei's tools or run on a device.
+- ➕ **New submodule [`appdimens-harmonyos`](https://github.com/bodenberg/appdimens-harmonyos) 3.3.0** — ArkTS and ArkUI for HarmonyOS 5.0.0 (API 12) or later, with no dependencies: every strategy and name, custom strategies in code and JSON, resize, physical units, refresh when the window changes and an example app. Passes the 15 347 conformance cases and joins the workflow. Not on ohpm yet, and not yet run on a device.
 
 ### Rust — 2026-12-26
 
