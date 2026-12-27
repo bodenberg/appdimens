@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""The shared C core (appdimens-gtk, -qt, -lvgl and the native part of -games).
+"""The shared C core (appdimens-gtk, -qt, -lvgl and the native part of -games) for the AppDimens conformance kit.
 
-    python3 conformance/run.py --allow-unsupported -- python3 conformance/adapters/c_adapter.py <folder with appdimens.h>
+    python3 <hub>/conformance/run.py -- python3 <this file> <folder with appdimens.h>
 
-Needs a C compiler (CC, default cc). The core has no public step table, so resize-steps is not supported.
+<hub> is a checkout of https://github.com/bodenberg/appdimens. Needs a C compiler (CC, default cc);
+CFLAGS selects a build of the core, e.g. CFLAGS=-DAD_USE_DOUBLE.
 """
 import ctypes
 import json
@@ -24,10 +25,10 @@ loaded = None
 def build(include, folder):
     lib = os.path.join(folder, "core.so")
     here = os.path.dirname(os.path.abspath(__file__))
-    subprocess.run([os.environ.get("CC", "cc"), "-O2", "-shared", "-fPIC", "-I", include, os.path.join(here, "c_adapter.c"), "-o", lib, "-lm"],
+    subprocess.run([os.environ.get("CC", "cc"), "-O2", "-shared", "-fPIC", *os.environ.get("CFLAGS", "").split(), "-I", include, os.path.join(here, "c_adapter.c"), "-o", lib, "-lm"],
                    check=True)
     c = ctypes.CDLL(lib)
-    for f in (c.cf_factor, c.cf_name, c.cf_size, c.cf_space, c.cf_unit, c.cf_resize):
+    for f in (c.cf_factor, c.cf_name, c.cf_size, c.cf_space, c.cf_unit, c.cf_radius, c.cf_resize):
         f.restype = D
     c.cf_custom.restype = ctypes.c_long
     c.cf_rule.restype = ctypes.c_char_p
@@ -36,6 +37,11 @@ def build(include, folder):
 
 def screen(s):
     return (D * 7)(s["width"], s["height"], s["smallestWidth"], s["density"], s["fontScale"], s["landscape"], s["multiWindow"])
+
+
+def physical(lib, c, to):
+    scr = (D * 7)(300, 533, 300, c["density"], c["fontScale"], 0, 0)
+    return lib.cf_unit(scr, D(c["ppi"]), ["mm", "cm", "inch"].index(c["unit"]), ["dp", "px", "sp"].index(to), D(c["value"]))
 
 
 def answer(lib, op, c):
@@ -51,18 +57,16 @@ def answer(lib, op, c):
         return {"value": lib.cf_size(screen(s), STRATEGIES.index(c["strategy"]), ["dp", "sp", "em"].index(c["kind"]), c["px"], D(c["base"]))}
     if op == "space":
         return {"value": lib.cf_space(screen(s), QUALIFIERS.index(c["axis"]), D(c["percent"]))}
-    if op == "unit" and c["to"] != "sp":
-        scr = (D * 7)(300, 533, 300, c["density"], c["fontScale"], 0, 0)
-        dp = lib.cf_unit(scr, D(c["ppi"]), ["mm", "cm", "inch"].index(c["unit"]), D(c["value"]))
-        return {"value": dp * (c["density"] if c["to"] == "px" else 1)}
-    if op in ("unit", "radius"):
-        return {"unsupported": "the C core has no text size from a physical unit and no radius helpers"}
-    if op == "resize" and c["limit"] < min(c["min"], c["max"]):
-        return {"unsupported": "ad_resize_fit is documented to return the smallest step when nothing fits, not 0"}
+    if op == "unit":
+        return {"value": physical(lib, c, c["to"])}
+    if op == "radius":
+        return {"value": lib.cf_radius(D(c["value"] if c["unit"] == "dp" else physical(lib, c, "dp")), c["from"] == "circumference")}
     if op == "resize":
         return {"value": lib.cf_resize(D(c["min"]), D(c["max"]), D(c["step"]), D(c["limit"]))}
     if op == "resizeSteps":
-        return {"unsupported": "the C core returns only the fitted size, not the step table"}
+        ends = (D * 2)()
+        count = lib.cf_resize_steps(D(c["min"]), D(c["max"]), D(c["step"]), ends)
+        return {"count": count, "first": ends[0], "last": ends[1]}
     if op == "document":
         lib.cf_reset()
         loaded = None
