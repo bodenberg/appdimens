@@ -53,7 +53,7 @@ If the library's own skill is available (in this hub it lives in the submodule f
 | GTK | `appdimens_scope_new_for_widget(window)` |
 | LVGL | `lv_appdimens_init(NULL)` after registering the display |
 | Roku | include `source/AppDimens.brs` + `AppDimensTokens.brs`, then `sdp(720)` (global, like the Web) or `ad = AppDimens()` → `ad.sdp(720)` |
-| Python | `from appdimens.integrations import follow; follow(window)`: Tk, Qt, wx, pyglet, Kivy, Panda3D, Dear PyGui; in pygame `follow()` returns a function to call once per frame. Up to 3.2.0 only `bind_tk(root, scope)`, `bind_kivy(scope)` and `metrics_from_qt(widget)` on resize |
+| Python | `from appdimens.integrations import follow; follow(window)`: Tk, Qt, wx, pyglet, Kivy, Panda3D (pass `base`). Without an argument: `follow()` after `create_viewport` in Dear PyGui, and in pygame, where it returns a function to call once per frame. Up to 3.2.0 only `bind_tk(root, scope)`, `bind_kivy(scope)` and `metrics_from_qt(widget)` on resize |
 | PHP | web page: the Laravel middleware, the Symfony bundle, the WordPress plugin or `(new Page())->inject($html)`; known screen: `new Dimens(new DimenMetrics($w, $h, $density))` |
 | Rust | the crate of the toolkit (`appdimens-egui`, `-iced`, `-bevy`, `-winit`) follows the window; anything else: `Dimens::new(Metrics::new(w, h).with_density(scale_factor))`, one per window, `set_metrics` on resize |
 | HarmonyOS | `attachWindow(stage.getMainWindowSync())` in the `UIAbility`; `refresh()` after `loadContent`, `detach()` at the end |
