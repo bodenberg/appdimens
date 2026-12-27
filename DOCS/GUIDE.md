@@ -159,6 +159,7 @@ You can also keep the formula as text in a JSON file shared by all your apps, an
 - **Keep the same strategy** across a screen; switch only when you have a reason.
 - **Test on at least two sizes**: a phone and a tablet (or a resizable emulator/browser window).
 - **Fixed things stay fixed:** hairline dividers (`1.dp`) or system-mandated sizes don't need AppDimens.
+- **The screen is detected for you.** Where the library has a window, it reads the size and the density by itself and follows every change: rotation, split screen, folding, resizing, another monitor. The font size of the user comes along where the system tells it to the app (phones, the web, GTK); in Python, Go, Rust and C/C++ you can pass it as the font scale. You only pass a size where there is no window: images, PDFs, servers, tests and microcontrollers without a display driver. [How it starts on each platform](../skills/SKILL.md#step-2--one-time-setup).
 - **Split screen:** values update automatically. If something must keep its full-screen size (a game HUD, for example), add `i`: `48.sdpi`.
 - **Rotation:** the smallest side does not change when you rotate, so `sdp` stays stable. If you want a value to follow the long side in landscape, use the inverters in [ORIENTATION.md](ORIENTATION.md).
 - **Need a different value on TV or large tablets?** Every platform has *facilitators* such as `sdpMode(…)`, `sdpQualifier(…)` and `sdpScreen(…)`, and a builder `scaledDp(16).screen(…)`. See your library's README.

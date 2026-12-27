@@ -45,18 +45,19 @@ If the library's own skill is available (in this hub it lives in the submodule f
 | Flutter | `AppDimensApp(child: MaterialApp(...))` |
 | Web | `import { install } from 'webdimens'; install();` (the CDN script installs itself) |
 | .NET MAUI | `builder.UseAppDimensSdps();` in `MauiProgram.cs` |
-| Games (Android) | `GameScreen.updateFromContext(context)` on resize |
+| Games (Android) | `GameScreen.follow(activity)` once, in `onCreate` (3.3.0 without it: `GameScreen.updateFromContext(context)` on resize) |
 | Games (Unity / Unreal / Godot) | automatic (`AppDimensScreen` / engine subsystem / autoload); UE5: DPI Scale Rule = `AppDimensDPIScalingRule` |
-| Games (C/C++) | `adg_metrics_from_surface()` on swapchain resize (or `adg_publish_px()` with the C ABI) |
+| Games (C/C++) | GLFW, SDL 2/3, raylib: `appdimens/window.h`, `adg_window_follow_glfw/_sdl/_raylib` once per frame; another window: `adg_metrics_from_surface()` on swapchain resize (or `adg_publish_px()` with the C ABI) |
+| Games (.NET outside Unity) | `FollowedWindow`, updated once per frame |
 | Qt | `AppDimens::Scope::registerQmlTypes()` before loading QML; Widgets: `new AppDimens::Scope(&window, &window)` |
 | GTK | `appdimens_scope_new_for_widget(window)` |
 | LVGL | `lv_appdimens_init(NULL)` after registering the display |
 | Roku | include `source/AppDimens.brs` + `AppDimensTokens.brs`, then `sdp(720)` (global, like the Web) or `ad = AppDimens()` → `ad.sdp(720)` |
-| Python | an adapter: `bind_tk(root, scope)`, `metrics_from_qt(widget)`, `bind_kivy(scope)`, `metrics_from_pygame(surface)` |
+| Python | `from appdimens.integrations import follow; follow(window)`: Tk, Qt, wx, pyglet, Kivy, Panda3D (pass `base`). Without an argument: `follow()` after `create_viewport` in Dear PyGui, and in pygame, where it returns a function to call once per frame. Up to 3.2.0 only `bind_tk(root, scope)`, `bind_kivy(scope)` and `metrics_from_qt(widget)` on resize |
 | PHP | web page: the Laravel middleware, the Symfony bundle, the WordPress plugin or `(new Page())->inject($html)`; known screen: `new Dimens(new DimenMetrics($w, $h, $density))` |
-| Rust | `Dimens::new(Metrics::new(w, h).with_density(scale_factor))`, one per window; `set_metrics` on resize |
+| Rust | the crate of the toolkit (`appdimens-egui`, `-iced`, `-bevy`, `-winit`) follows the window; anything else: `Dimens::new(Metrics::new(w, h).with_density(scale_factor))`, one per window, `set_metrics` on resize |
 | HarmonyOS | `attachWindow(stage.getMainWindowSync())` in the `UIAbility`; `refresh()` after `loadContent`, `detach()` at the end |
-| Go | `appdimens.New(appdimens.Metrics{Width: w, Height: h, Density: scale})`, one per window; `Update` on resize |
+| Go | the package `fynedimens`, `giodimens` or `ebitendimens` follows the window; anything else: `appdimens.New(appdimens.Metrics{Width: w, Height: h, Density: scale})`, one per window, `Update` on resize |
 
 ## Step 3 — write the tokens
 

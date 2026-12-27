@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Latest — in production (`main`)
 
+### The screen is detected by itself, everywhere — 2026-12-27
+
+- 🪟 **Python, Go, Rust and games** outside the big engines no longer need the size of the window: `follow(window)` in Python, the packages `fynedimens`, `giodimens` and `ebitendimens` in Go, the crates `appdimens-egui`, `-iced`, `-bevy` and `-winit` in Rust, `GameScreen.follow(activity)` on Android games, `appdimens/window.h` in C and C++ (GLFW, SDL 2/3, raylib) and `FollowedWindow` in .NET games. They follow resizing, rotation and the scale of the monitor. The other libraries already did.
+- 🖥️ **.NET MAUI** uses the density of the monitor where the window is, not of the main one.
+- Passing a size still works, and stays the way where there is no window. The math did not change. Not in the published versions yet.
+
 ### Conformance — 2026-12-27
 
 - 🧪 **15 360 shared cases, with none failing and none unsupported in any library.** New: Kotlin Multiplatform (JVM and JavaScript) and Roku join the workflow, and React Native answers the 930 cases about the smallest width.
