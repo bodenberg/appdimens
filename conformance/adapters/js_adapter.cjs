@@ -3,7 +3,6 @@
  *
  *   python3 conformance/run.py -- node conformance/adapters/js_adapter.cjs web <appdimens-web>
  *   python3 conformance/run.py -- node conformance/adapters/js_adapter.cjs react-native <appdimens-react-native>
- *   (React Native needs --allow-unsupported)
  *
  * Run `npm ci` in the library first: its own `typescript` compiles the sources, in memory.
  */
@@ -98,7 +97,8 @@ function native() {
   const units = from('units/index.ts').DimenPhysicalUnits;
   const space = from('core/percentSpace.ts');
   const input = (s) => ({
-    width: s.width, height: s.height, density: s.density, fontScale: s.fontScale, isInMultiWindowMode: s.multiWindow,
+    width: s.width, height: s.height, smallestWidth: s.smallestWidth, density: s.density, fontScale: s.fontScale,
+    isInMultiWindowMode: s.multiWindow,
   });
   return {
     factor: (c) => new DimenMetrics(input(c.screen)).factor(types.ScalingStrategy[c.strategy.toUpperCase()],
@@ -145,10 +145,6 @@ const rejected = (e) => {
 const documents = new Map();
 
 function answer(op, c) {
-  const s = c.screen;
-  if (kind === 'react-native' && ['factor', 'name', 'size', 'space'].includes(op) && s.smallestWidth !== Math.min(s.width, s.height)) {
-    return { unsupported: 'React Native only knows the window: smallestWidth is always min(width, height)' };
-  }
   switch (op) {
     case 'factor':
     case 'name':

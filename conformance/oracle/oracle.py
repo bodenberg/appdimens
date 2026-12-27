@@ -150,7 +150,7 @@ class Formula:
             self.tokens.append((m.lastindex, m.group(m.lastindex)))
             i = m.end()
         self.tokens.append((0, ""))
-        self.pos = 0
+        self.pos = self.depth = self.operators = 0
         self.run = self.ternary()
         if self.tokens[self.pos][0]:
             raise ValueError("unexpected %r" % self.tokens[self.pos][1])
@@ -166,13 +166,22 @@ class Formula:
         if not self.take(option):
             raise ValueError("expected %r" % option)
 
+    def nested(self, rule):
+        """At most 64 levels: a formula may come from the network, and must not overflow the stack."""
+        self.depth += 1
+        if self.depth > 64:
+            raise ValueError("nested too deeply")
+        result = rule()
+        self.depth -= 1
+        return result
+
     def ternary(self):
         test = self.level(0)
         if not self.take("?"):
             return test
-        yes = self.ternary()
+        yes = self.nested(self.ternary)
         self.need(":")
-        no = self.ternary()
+        no = self.nested(self.ternary)
         return lambda v: yes(v) if test(v) != 0 else no(v)
 
     def level(self, n):
@@ -183,6 +192,9 @@ class Formula:
             op = self.take(*LEVELS[n])
             if not op:
                 return left
+            self.operators += 1
+            if self.operators > 300:
+                raise ValueError("too many operators")
             left = (lambda f, a, b: lambda v: f(a(v), b(v)))(OPERATORS[op], left, self.level(n + 1))
             if n == 2:  # comparisons do not chain
                 return left
@@ -190,17 +202,17 @@ class Formula:
     def unary(self):
         op = self.take("-", "+", "!")
         if op:
-            a = self.unary()
+            a = self.nested(self.unary)
             return {"-": lambda v: -a(v), "+": a, "!": lambda v: float(a(v) == 0)}[op]
         a = self.primary()
         if self.take("^"):  # binds tighter than unary minus, right associative
-            b = self.unary()
+            b = self.nested(self.unary)
             return lambda v: power(a(v), b(v))
         return a
 
     def primary(self):
         if self.take("("):
-            inner = self.ternary()
+            inner = self.nested(self.ternary)
             self.need(")")
             return inner
         kind, text = self.tokens[self.pos]
@@ -213,9 +225,9 @@ class Formula:
         if self.take("("):
             args = []
             if not self.take(")"):
-                args.append(self.ternary())
+                args.append(self.nested(self.ternary))
                 while self.take(","):
-                    args.append(self.ternary())
+                    args.append(self.nested(self.ternary))
                 self.need(")")
             lo, hi, fn = FUNCTIONS.get(text) or (1, 0, None)
             if not lo <= len(args) <= hi:
@@ -380,6 +392,10 @@ def read_strategy(o, parent):
 def load(text):
     def refuse(name):
         raise ValueError(name)
+    depth = 0
+    for token in re.findall(r'"(?:[^"\\]|\\.)*"|[][{}]', text):
+        depth += {"[": 1, "{": 1, "]": -1, "}": -1}.get(token, 0)
+        check(depth <= 64, "nested too deeply")
     root = json.loads(text, parse_constant=refuse)
     items, default = root, None
     if isinstance(root, dict):
