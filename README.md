@@ -259,6 +259,10 @@ The installer finds the AI tools on your computer and the platforms in your proj
 
 It covers every AppDimens library and four workflows: from **Figma**, from **Claude Design**, **converting existing screens**, and **creating new screens**. Claude Code users can also install it as a plugin: `/plugin marketplace add bodenberg/appdimens-skills`.
 
+### 🔌 Prefer a server? — [appdimens-mcp](https://github.com/bodenberg/appdimens-mcp)
+
+Any agent that speaks [MCP](https://modelcontextprotocol.io) can discover and use AppDimens without installing the skills: it calculates sizes on any screen, turns design sizes and token files into code, checks code and custom strategies, and reads the guides and skills. Not on npm yet; [how to connect it](https://github.com/bodenberg/appdimens-mcp#install).
+
 ### Per-library skills
 
 Each library also ships its own skill with the detailed API:
@@ -394,6 +398,7 @@ Only need one platform? Just use that library's repository directly.
 - **Nenhuma estratégia serve?** O novo módulo *custom* deixa você escrever a sua própria regra em uma linha, com autocomplete (`CustomScaleStrategy { (width / 360f).coerceIn(0.85f, 1.8f) }`), ou em texto num JSON compartilhado entre apps e plataformas — veja [DOCS/CUSTOM.md](DOCS/CUSTOM.md).
 - **Mesmos nomes em todas as plataformas:** `sdp`, `ssp`, `asdp`… significam a mesma coisa no Android, iOS, Flutter, React Native, Web e .NET.
 - **Assistentes de IA:** rode `npx appdimens-skills` para instalar as skills de todas as bibliotecas no seu Claude Code, Codex, Cursor, Copilot etc. ([appdimens-skills](https://github.com/bodenberg/appdimens-skills)). Cada biblioteca também traz a sua *skill*; a skill do hub está em [`skills/SKILL.md`](skills/SKILL.md).
+- **Servidor MCP:** o [appdimens-mcp](https://github.com/bodenberg/appdimens-mcp/blob/main/README.pt-BR.md) deixa qualquer agente compatível calcular tamanhos, converter designs e conferir código sem instalar as skills (ainda fora do npm).
 
 ---
 
