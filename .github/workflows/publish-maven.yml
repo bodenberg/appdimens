@@ -126,7 +126,7 @@ jobs:
         run: |
           for name in mavenCentralUsername mavenCentralPassword signingInMemoryKey signingInMemoryKeyPassword; do
             variable="ORG_GRADLE_PROJECT_$name"
-            [ -n "${!variable}" ] || { echo "::error::The secret for $name is not set (docs/PUBLISHING.md)"; exit 1; }
+            [ -n "${!variable}" ] || { echo "::error::The secret for $name is not set (DOCS/PUBLISHING.md)"; exit 1; }
           done
           task=publishToMavenCentral
           [ "$ACTION" = release ] && task=publishAndReleaseToMavenCentral

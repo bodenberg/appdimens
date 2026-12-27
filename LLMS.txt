@@ -38,6 +38,7 @@
 - [appdimens-harmonyos](https://github.com/bodenberg/appdimens-harmonyos) — HarmonyOS 5.0.0 (API 12)+, ArkTS and ArkUI: `attachWindow(window)` once, then `sdp(16)`, `ssp(16)`, `asdp(16)`; custom strategies, 3.3.0, not on ohpm yet — [LLMS.txt](https://github.com/bodenberg/appdimens-harmonyos/blob/main/LLMS.txt)
 - [appdimens-games](https://github.com/bodenberg/appdimens-games) — Games on every platform: Unity (UPM), Unreal Engine 5 (plugin, UMG DPI rule), Godot 4 (addon), C/C++ SDK + C ABI, .NET, Android (Kotlin/Java/Compose/NDK); Windows, Linux, Steam Deck, Proton/Wine, macOS, iOS, Web, consoles; OpenGL, Vulkan, D3D11/12, Metal, WebGPU; FSR/DLSS/XeSS/MetalFX/TSR presets, FOV per aspect, safe areas, LOD; 3.3.0 — [LLMS.txt](https://github.com/bodenberg/appdimens-games/blob/main/LLMS.txt)
 - [appdimens-skills](https://github.com/bodenberg/appdimens-skills) — skill pack for AI coding agents (Claude Code, Codex, Gemini CLI, OpenClaw, Hermes, Cursor, Copilot, Windsurf) covering every library above, 0.2.0, npm `appdimens-skills` (`npx appdimens-skills`); includes a `kit` CLI (`detect`, `normalize`, `compare`, `lint`)
+- [appdimens-mcp](https://github.com/bodenberg/appdimens-mcp) — MCP server (stdio and HTTP) for any compatible agent: `calculate_sizes`, `convert_design_sizes`, `convert_design_tokens`, `check_code`, `check_custom_strategies`, `read_doc` and more; read-only, 0.1.0, not on npm yet
 
 ## Token grammar (identical on every platform)
 
