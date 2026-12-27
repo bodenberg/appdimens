@@ -14,7 +14,7 @@ Publishing starts by hand or with a version tag, never with a merge. A published
 | `MAVEN_SIGNING_KEY`, `MAVEN_SIGNING_PASSWORD` | [`appdimens`](https://github.com/bodenberg/appdimens/settings/secrets/actions) | The GPG key that signed the earlier versions: the output of `gpg --armor --export-secret-keys <key id>`, and its passphrase. |
 | `PUB_CREDENTIALS` | [`appdimens-flutter`](https://github.com/bodenberg/appdimens-flutter/settings/secrets/actions) | The content of `pub-credentials.json` after `dart pub login`: `~/.config/dart/` on Linux, `~/Library/Application Support/dart/` on macOS, `%APPDATA%\dart\` on Windows. It gives access to every package of the account, so delete the secret after the release. |
 | `PLATFORMIO_AUTH_TOKEN` | [`appdimens-lvgl`](https://github.com/bodenberg/appdimens-lvgl/settings/secrets/actions) | Printed by `pio account token`, after `pio account login`. |
-| `CARGO_REGISTRY_TOKEN` | [`appdimens-rust`](https://github.com/bodenberg/appdimens-rust/settings/secrets/actions) | Only for the first version. A token from [crates.io/settings/tokens](https://crates.io/settings/tokens) with the scope `publish-new`, the crate `appdimens` and a short expiration. The e-mail of the crates.io account must be confirmed. |
+| `CARGO_REGISTRY_TOKEN` | [`appdimens-rust`](https://github.com/bodenberg/appdimens-rust/settings/secrets/actions) and [`appdimens-upscaler`](https://github.com/bodenberg/appdimens-upscaler/settings/secrets/actions) | Only for the first version. One token for each repository, from [crates.io/settings/tokens](https://crates.io/settings/tokens), with the scope `publish-new` and a short expiration: crate `appdimens` for the first, crate pattern `appdimens-upscaler*` for the second. The e-mail of the crates.io account must be confirmed. |
 
 The Maven keys serve the five Android and Kotlin repositories, because all of them are published by
 [`publish-maven.yml`](../.github/workflows/publish-maven.yml) in this repository.
@@ -27,7 +27,7 @@ The Maven keys serve the five Android and Kotlin repositories, because all of th
 | NuGet: every package of `appdimens-net-binding` | [nuget.org](https://www.nuget.org), user menu, "Trusted Publishing" | Owner `bodenberg`, repository `appdimens-net-binding`, workflow `release.yml`, no environment. |
 | PyPI: `appdimens` | [Publishing](https://pypi.org/manage/account/publishing/), "Add a new pending publisher" | Project `appdimens`, owner `bodenberg`, repository `appdimens-py`, workflow `publish.yml`, no environment. It does not reserve the name until the first release. |
 | ESP Component Registry: `appdimens-lvgl` | [components.espressif.com](https://components.espressif.com), "Permissions" | Create the component, then add a trusted uploader: repository `bodenberg/appdimens-lvgl`, workflow `publish.yml`. |
-| crates.io: `appdimens`, after its first version | Settings of the crate, "Trusted Publishing" | Owner `bodenberg`, repository `appdimens-rust`, workflow `release.yml`, no environment. Then delete the secret and revoke the token. |
+| crates.io, after the first version: `appdimens`, `appdimens-upscaler`, `appdimens-upscaler-codecs`, `appdimens-upscaler-cli` | Settings of each crate, "Trusted Publishing" | Owner `bodenberg`, no environment; repository `appdimens-rust` with workflow `release.yml`, or repository `appdimens-upscaler` with workflow `publish.yml`. Then delete the secret and revoke the token. |
 
 ## Only a tag
 
@@ -59,4 +59,5 @@ The Maven keys serve the five Android and Kotlin repositories, because all of th
 | dynamic, sdps, ssps, kmp, games (Android) | [`appdimens` › Publish to Maven Central](https://github.com/bodenberg/appdimens/actions/workflows/publish-maven.yml): first `check`, then `upload`, and press "Publish" at [central.sonatype.com](https://central.sonatype.com/publishing/deployments) |
 | web, React Native, skills, Python, Flutter, Rust | starts with the tag |
 | .NET | [`appdimens-net-binding` › Release](https://github.com/bodenberg/appdimens-net-binding/actions/workflows/release.yml) with `push_nuget` = `true` |
+| Upscaler | [`appdimens-upscaler` › publish](https://github.com/bodenberg/appdimens-upscaler/actions/workflows/publish.yml) on the tag, with "publish" on |
 | LVGL | [`appdimens-lvgl` › publish](https://github.com/bodenberg/appdimens-lvgl/actions/workflows/publish.yml) on the tag, with "Publish" on |
