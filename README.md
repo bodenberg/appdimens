@@ -5,7 +5,7 @@
 
 **Write `16` once. AppDimens makes it look the right size on phones, tablets, foldables, TVs, desktops, the web, embedded displays — and in games on every platform.**
 
-[![Release](https://img.shields.io/badge/release-3.2.0-1d4ed8.svg)](#-pick-your-platform)
+[![Release](https://img.shields.io/badge/release-3.3.0-1d4ed8.svg)](#-pick-your-platform)
 [![Status](https://img.shields.io/badge/status-in%20production-15803d.svg)](#-pick-your-platform)
 [![License](https://img.shields.io/badge/license-Apache%202.0-15803d.svg)](LICENSE)
 [![Platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20KMP%20%7C%20Flutter%20%7C%20React%20Native%20%7C%20Web%20%7C%20.NET%20%7C%20Qt%20%7C%20GTK%20%7C%20LVGL%20%7C%20Roku%20%7C%20Python%20%7C%20PHP%20%7C%20Rust%20%7C%20HarmonyOS%20%7C%20Go%20%7C%20Games-f59e0b.svg)](#-pick-your-platform)
@@ -34,7 +34,7 @@ TV      →    58 dp   ✅ still readable
 ```
 
 - ✅ **Same names on every platform** — `sdp`, `ssp`, `asdp`… mean the same thing on Android, iOS, Flutter, React Native, Web, .NET, Qt, GTK, LVGL, Roku, Python, PHP, Rust, HarmonyOS, Go and in games.
-- ✅ **Production-ready** — every library passes the same 15 976 calculation tests. The table below says how to install each one: most are in their package registry, and the newest ones install from the repository for now.
+- ✅ **Production-ready** — every library passes the same 15 976 calculation tests. The table below says how to install each one: most are in their package registry.
 - ✅ **Tiny and fast** — a calculation takes a few nanoseconds.
 - ✅ **Free and open source** — Apache 2.0.
 
@@ -65,28 +65,28 @@ Every platform has its **own repository** (linked below). This repository is the
 
 | I'm building with… | Library | Version | Install | Start here |
 |--------------------|---------|:-------:|---------|------------|
-| **Android** — Jetpack Compose, Kotlin, Java | [appdimens-dynamic](https://github.com/bodenberg/appdimens-dynamic) | **3.2.0** | `implementation("io.github.bodenberg:appdimens-dynamic:3.2.0")` | [Beginner guide](https://github.com/bodenberg/appdimens-dynamic/blob/main/GUIDE-FOR-BEGINNERS.md) |
-| **Android** — XML layouts (`@dimen/_16sdp`) | [appdimens-sdps](https://github.com/bodenberg/appdimens-sdps) | **3.2.0** | `implementation("io.github.bodenberg:appdimens-sdps:3.2.0")` | [README](https://github.com/bodenberg/appdimens-sdps/blob/main/README.md) |
-| **Android** — XML text sizes (`@dimen/_14ssp`) | [appdimens-ssps](https://github.com/bodenberg/appdimens-ssps) | **3.2.0** | `implementation("io.github.bodenberg:appdimens-ssps:3.2.0")` | [README](https://github.com/bodenberg/appdimens-ssps/blob/main/README.md) |
-| **Kotlin Multiplatform** — Android, iOS, desktop, web | [appdimens-kmp](https://github.com/bodenberg/appdimens-kmp) | **3.2.0** | `implementation("io.github.bodenberg:appdimens-kmp:3.2.0")` | [Beginner guide](https://github.com/bodenberg/appdimens-kmp/blob/main/GUIDE-FOR-BEGINNERS.md) |
-| **Apple** — iOS, iPadOS, macOS, tvOS, watchOS, visionOS (SwiftUI, UIKit) | [appdimens-ios](https://github.com/bodenberg/appdimens-ios) | **3.2.0** | Swift Package Manager: `https://github.com/bodenberg/appdimens-ios`, branch `main` (no version tag yet) | [Beginner guide](https://github.com/bodenberg/appdimens-ios/blob/main/GUIDE-FOR-BEGINNERS.md) |
-| **Flutter** — Android, iOS, web, desktop | [appdimens-flutter](https://github.com/bodenberg/appdimens-flutter) | **3.2.0** | `flutter pub add appdimens_flutter` | [Beginner guide](https://github.com/bodenberg/appdimens-flutter/blob/main/GUIDE-FOR-BEGINNERS.md) |
-| **React Native** — iOS & Android | [appdimens-react-native](https://github.com/bodenberg/appdimens-react-native) | **3.2.0** | `npm install appdimens-react-native` | [Docs](https://github.com/bodenberg/appdimens-react-native/blob/main/docs/README.md) |
-| **Web** — HTML/CSS, React, Vue, Svelte, Angular | [appdimens-web](https://github.com/bodenberg/appdimens-web) (npm `webdimens`) | **3.2.1** | `npm install webdimens` | [Getting started](https://github.com/bodenberg/appdimens-web/blob/main/docs/getting-started.md) · [PT-BR](https://github.com/bodenberg/appdimens-web/blob/main/docs/pt-BR/getting-started.md) |
-| **.NET** — MAUI, WPF, WinForms, WinUI 3, .NET for Android | [appdimens-net-binding](https://github.com/bodenberg/appdimens-net-binding) | **3.6.1** | `dotnet add package Bodenberg.AppDimens.Maui.Sdps` | [Docs](https://github.com/bodenberg/appdimens-net-binding/blob/main/docs/README.md) |
-| **Qt** — Widgets & QML, Qt 5.12+ / Qt 6 (Windows, macOS, Linux, Android, iOS, embedded) | [appdimens-qt](https://github.com/bodenberg/appdimens-qt) | **3.2.0** | CMake `add_subdirectory(appdimens-qt)` → `AppDimens::Qt` · qmake `appdimens-qt.pri` | [README](https://github.com/bodenberg/appdimens-qt/blob/main/README.md) |
-| **GTK** — GTK 3 / GTK 4 (C, PyGObject, GJS, Vala, Rust) + portable C99 core | [appdimens-gtk](https://github.com/bodenberg/appdimens-gtk) | **3.2.0** | `meson setup build -Dgtk=4` · pkg-config `appdimens-gtk4` | [README](https://github.com/bodenberg/appdimens-gtk/blob/main/README.md) |
-| **LVGL** — v8.3 / v9 on MCUs and embedded Linux (ESP32, STM32, RP2040, Zephyr…) | [appdimens-lvgl](https://github.com/bodenberg/appdimens-lvgl) | **3.2.0** | from the repository: [ESP-IDF, PlatformIO, Arduino, Zephyr or CMake](https://github.com/bodenberg/appdimens-lvgl/blob/main/README.md) | [README](https://github.com/bodenberg/appdimens-lvgl/blob/main/README.md) |
-| **Roku** — BrightScript / SceneGraph channels (FHD, HD, SD coordinate spaces, 10-foot UI) | [appdimens-roku](https://github.com/bodenberg/appdimens-roku) | **3.2.0** | copy `source/AppDimens*.brs` into the channel | [README](https://github.com/bodenberg/appdimens-roku/blob/main/README.md) |
-| **Python** — Tkinter, PySide/PyQt, Kivy, pygame, pyglet, wx, Dear PyGui, Panda3D, **Blender** | [appdimens-py](https://github.com/bodenberg/appdimens-py) | **3.2.0** (not on PyPI yet) | `pip install git+https://github.com/bodenberg/appdimens-py` · Blender add-on zip | [README](https://github.com/bodenberg/appdimens-py/blob/main/README.md) |
-| **PHP** — Laravel, Symfony, **WordPress**, plain PHP; responsive CSS for pages, numbers for images, PDFs and e-mail | [appdimens-php](https://github.com/bodenberg/appdimens-php) | **3.3.0** (not on Packagist yet) | [from the repository](https://github.com/bodenberg/appdimens-php/blob/main/docs/PUBLISHING.md#before-the-package-is-published) · WordPress plugin zip | [README](https://github.com/bodenberg/appdimens-php/blob/main/README.md) |
-| **Rust** — egui, iced, Slint, Bevy, winit, **microcontrollers** (`no_std`) | [appdimens-rust](https://github.com/bodenberg/appdimens-rust) | **3.3.0** (not on crates.io yet) | `appdimens = { git = "https://github.com/bodenberg/appdimens-rust" }` | [README](https://github.com/bodenberg/appdimens-rust/blob/main/README.md) |
-| **HarmonyOS** — ArkTS, ArkUI; phones, foldables, tablets, computers | [appdimens-harmonyos](https://github.com/bodenberg/appdimens-harmonyos) | **3.3.0** (not on ohpm yet) | [from the repository](https://github.com/bodenberg/appdimens-harmonyos#install) | [README](https://github.com/bodenberg/appdimens-harmonyos/blob/main/README.md) |
-| **Go** — Fyne, Gio, Ebitengine, servers that draw images or PDFs | [appdimens-go](https://github.com/bodenberg/appdimens-go) | no released version yet | `go get github.com/bodenberg/appdimens-go@main` | [README](https://github.com/bodenberg/appdimens-go/blob/main/README.md) |
-| **Games** — Unity, Unreal Engine 5, Godot 4, custom C/C++ engines, .NET engines, Android; Windows, Linux, Steam Deck, Proton, macOS, iOS, Web, consoles; OpenGL, Vulkan, Direct3D 11/12, Metal, WebGPU; FSR, DLSS, XeSS | [appdimens-games](https://github.com/bodenberg/appdimens-games) | **3.3.0** | Unity UPM · UE5 plugin · Godot addon · CMake `native/` · Android `implementation("io.github.bodenberg:appdimens-games:3.2.0")` (3.3.0 is not on Maven Central yet) | [Engines](https://github.com/bodenberg/appdimens-games/blob/main/DOCUMENTATION/ENGINES.md) · [Beginner guide](https://github.com/bodenberg/appdimens-games/blob/main/DOCUMENTATION/GUIDE-FOR-BEGINNERS.md) |
+| **Android** — Jetpack Compose, Kotlin, Java | [appdimens-dynamic](https://github.com/bodenberg/appdimens-dynamic) | **3.3.0** | `implementation("io.github.bodenberg:appdimens-dynamic:3.3.0")` | [Beginner guide](https://github.com/bodenberg/appdimens-dynamic/blob/main/GUIDE-FOR-BEGINNERS.md) |
+| **Android** — XML layouts (`@dimen/_16sdp`) | [appdimens-sdps](https://github.com/bodenberg/appdimens-sdps) | **3.3.0** | `implementation("io.github.bodenberg:appdimens-sdps:3.3.0")` | [README](https://github.com/bodenberg/appdimens-sdps/blob/main/README.md) |
+| **Android** — XML text sizes (`@dimen/_14ssp`) | [appdimens-ssps](https://github.com/bodenberg/appdimens-ssps) | **3.3.0** | `implementation("io.github.bodenberg:appdimens-ssps:3.3.0")` | [README](https://github.com/bodenberg/appdimens-ssps/blob/main/README.md) |
+| **Kotlin Multiplatform** — Android, iOS, desktop, web | [appdimens-kmp](https://github.com/bodenberg/appdimens-kmp) | **3.3.0** | `implementation("io.github.bodenberg:appdimens-kmp:3.3.0")` | [Beginner guide](https://github.com/bodenberg/appdimens-kmp/blob/main/GUIDE-FOR-BEGINNERS.md) |
+| **Apple** — iOS, iPadOS, macOS, tvOS, watchOS, visionOS (SwiftUI, UIKit) | [appdimens-ios](https://github.com/bodenberg/appdimens-ios) | **3.3.0** | Swift Package Manager: `https://github.com/bodenberg/appdimens-ios`, from `3.3.0` | [Beginner guide](https://github.com/bodenberg/appdimens-ios/blob/main/GUIDE-FOR-BEGINNERS.md) |
+| **Flutter** — Android, iOS, web, desktop | [appdimens-flutter](https://github.com/bodenberg/appdimens-flutter) | **3.3.0** | `flutter pub add appdimens_flutter` | [Beginner guide](https://github.com/bodenberg/appdimens-flutter/blob/main/GUIDE-FOR-BEGINNERS.md) |
+| **React Native** — iOS & Android | [appdimens-react-native](https://github.com/bodenberg/appdimens-react-native) | **3.3.0** | `npm install appdimens-react-native` | [Docs](https://github.com/bodenberg/appdimens-react-native/blob/main/docs/README.md) |
+| **Web** — HTML/CSS, React, Vue, Svelte, Angular | [appdimens-web](https://github.com/bodenberg/appdimens-web) (npm `webdimens`) | **3.3.0** | `npm install webdimens` | [Getting started](https://github.com/bodenberg/appdimens-web/blob/main/docs/getting-started.md) · [PT-BR](https://github.com/bodenberg/appdimens-web/blob/main/docs/pt-BR/getting-started.md) |
+| **.NET** — MAUI, WPF, WinForms, WinUI 3, .NET for Android | [appdimens-net-binding](https://github.com/bodenberg/appdimens-net-binding) | **3.7.0** | `dotnet add package Bodenberg.AppDimens.Maui.Sdps` | [Docs](https://github.com/bodenberg/appdimens-net-binding/blob/main/docs/README.md) |
+| **Qt** — Widgets & QML, Qt 5.12+ / Qt 6 (Windows, macOS, Linux, Android, iOS, embedded) | [appdimens-qt](https://github.com/bodenberg/appdimens-qt) | **3.3.0** | CMake `add_subdirectory(appdimens-qt)` → `AppDimens::Qt` · qmake `appdimens-qt.pri` | [README](https://github.com/bodenberg/appdimens-qt/blob/main/README.md) |
+| **GTK** — GTK 3 / GTK 4 (C, PyGObject, GJS, Vala, Rust) + portable C99 core | [appdimens-gtk](https://github.com/bodenberg/appdimens-gtk) | **3.3.0** | `meson setup build -Dgtk=4` · pkg-config `appdimens-gtk4` | [README](https://github.com/bodenberg/appdimens-gtk/blob/main/README.md) |
+| **LVGL** — v8.3 / v9 on MCUs and embedded Linux (ESP32, STM32, RP2040, Zephyr…) | [appdimens-lvgl](https://github.com/bodenberg/appdimens-lvgl) | **3.3.0** | [ESP-IDF, PlatformIO, Arduino, Zephyr or CMake](https://github.com/bodenberg/appdimens-lvgl/blob/main/README.md) | [README](https://github.com/bodenberg/appdimens-lvgl/blob/main/README.md) |
+| **Roku** — BrightScript / SceneGraph channels (FHD, HD, SD coordinate spaces, 10-foot UI) | [appdimens-roku](https://github.com/bodenberg/appdimens-roku) | **3.3.0** | copy `source/AppDimens*.brs` into the channel | [README](https://github.com/bodenberg/appdimens-roku/blob/main/README.md) |
+| **Python** — Tkinter, PySide/PyQt, Kivy, pygame, pyglet, wx, Dear PyGui, Panda3D, **Blender** | [appdimens-py](https://github.com/bodenberg/appdimens-py) | **3.3.0** | `pip install appdimens` · Blender add-on zip | [README](https://github.com/bodenberg/appdimens-py/blob/main/README.md) |
+| **PHP** — Laravel, Symfony, **WordPress**, plain PHP; responsive CSS for pages, numbers for images, PDFs and e-mail | [appdimens-php](https://github.com/bodenberg/appdimens-php) | **3.3.0** | `composer require bodenberg/appdimens` · WordPress plugin zip | [README](https://github.com/bodenberg/appdimens-php/blob/main/README.md) |
+| **Rust** — egui, iced, Slint, Bevy, winit, **microcontrollers** (`no_std`) | [appdimens-rust](https://github.com/bodenberg/appdimens-rust) | **3.3.0** | `cargo add appdimens` | [README](https://github.com/bodenberg/appdimens-rust/blob/main/README.md) |
+| **HarmonyOS** — ArkTS, ArkUI; phones, foldables, tablets, computers | [appdimens-harmonyos](https://github.com/bodenberg/appdimens-harmonyos) | **3.3.0** | `ohpm install appdimens` | [README](https://github.com/bodenberg/appdimens-harmonyos/blob/main/README.md) |
+| **Go** — Fyne, Gio, Ebitengine, servers that draw images or PDFs | [appdimens-go](https://github.com/bodenberg/appdimens-go) | **1.0.0** | `go get github.com/bodenberg/appdimens-go@latest` | [README](https://github.com/bodenberg/appdimens-go/blob/main/README.md) |
+| **Games** — Unity, Unreal Engine 5, Godot 4, custom C/C++ engines, .NET engines, Android; Windows, Linux, Steam Deck, Proton, macOS, iOS, Web, consoles; OpenGL, Vulkan, Direct3D 11/12, Metal, WebGPU; FSR, DLSS, XeSS | [appdimens-games](https://github.com/bodenberg/appdimens-games) | **3.3.0** | Unity UPM · UE5 plugin · Godot addon · CMake `native/` · Android `implementation("io.github.bodenberg:appdimens-games:3.3.0")` | [Engines](https://github.com/bodenberg/appdimens-games/blob/main/DOCUMENTATION/ENGINES.md) · [Beginner guide](https://github.com/bodenberg/appdimens-games/blob/main/DOCUMENTATION/GUIDE-FOR-BEGINNERS.md) |
 
 > [!NOTE]
-> In a registry today: Android, KMP and Games for Android (3.2.0) on **Maven Central**, Flutter on **pub.dev**, React Native and Web on **npm**, .NET on **NuGet**. From the repository for now: iOS (Swift Package Manager, branch `main`), Python, PHP, Rust, HarmonyOS, Go (`go get …@main`), LVGL and Games 3.3.0. Qt, GTK, Roku and the game-engine packages always build from source (CMake, Meson, Unity UPM, Unreal and Godot plugins). Each repository's README is the final word on its install line.
+> In a package registry: Android, KMP and Games for Android on **Maven Central**, Flutter on **pub.dev**, React Native and Web on **npm**, .NET on **NuGet**, Python on **PyPI**, Rust on **crates.io**, PHP on **Packagist**, HarmonyOS on **ohpm**, LVGL in the **ESP** and **PlatformIO** registries. iOS and Go install from the version tag of the repository. Qt, GTK, Roku and the game-engine packages build from source (CMake, Meson, Unity UPM, Unreal and Godot plugins). Each repository's README is the final word on its install line.
 
 ---
 
@@ -134,7 +134,7 @@ import { sdp, ssp } from 'appdimens-react-native';
 **Web**
 ```html
 <!-- No build step: the CDN script installs itself -->
-<script src="https://cdn.jsdelivr.net/npm/webdimens@3.2.1/dist/webdimens.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/webdimens@3.3.0/dist/webdimens.global.js"></script>
 <p class="p:16sdp fs:18ssp">Hello</p>
 <!-- With npm: import { install } from 'webdimens'; install(); -->
 ```
@@ -235,7 +235,7 @@ There are 14 strategies in total (also `power`, `interpolated`, `diagonal`, `per
 
 ### 🧪 None of them fits? Write your own
 
-Every code library has a new **custom** module (on each repository's `main`; it reaches the package registries with the next release): write the rule yourself, in one line, with autocomplete — or keep it as text in a JSON file shared by all your apps and platforms.
+Every code library has a **custom** module: write the rule yourself, in one line, with autocomplete — or keep it as text in a JSON file shared by all your apps and platforms.
 
 ```kotlin
 val Product = CustomScaleStrategy { (width / 360f).coerceIn(0.85f, 1.80f) }   // factor × every value
@@ -268,7 +268,7 @@ It covers every AppDimens library and four workflows: from **Figma**, from **Cla
 
 ### 🔌 Prefer a server? — [appdimens-mcp](https://github.com/bodenberg/appdimens-mcp)
 
-Any agent that speaks [MCP](https://modelcontextprotocol.io) can discover and use AppDimens without installing the skills: it calculates sizes on any screen, turns design sizes and token files into code, checks code and custom strategies, and reads the guides and skills. Not on npm yet; [how to connect it](https://github.com/bodenberg/appdimens-mcp#install).
+Any agent that speaks [MCP](https://modelcontextprotocol.io) can discover and use AppDimens without installing the skills: it calculates sizes on any screen, turns design sizes and token files into code, checks code and custom strategies, and reads the guides and skills. [How to connect it](https://github.com/bodenberg/appdimens-mcp#install).
 
 ### Per-library skills
 
@@ -400,14 +400,14 @@ Only need one platform? Just use that library's repository directly.
 
 - **Como usar:** troque `16.dp` por `16.sdp` e `16.sp` por `16.ssp`. A biblioteca ajusta o valor sozinha para a tela atual.
 - **Celular + tablet/TV no mesmo app?** Use `16.asdp` / `16.assp` (estratégia *auto*): cresce normalmente no celular e desacelera em telas grandes.
-- **Versões:** **3.2.0** na maioria (Web **3.2.1**, .NET **3.6.1**; Games, PHP, Rust e HarmonyOS **3.3.0**). Android, KMP, Flutter, React Native, Web e .NET já estão nos registros de pacotes. As demais instalam pelo repositório por enquanto; a tabela mostra como.
-- **Novas plataformas:** **Qt** (Widgets/QML, Qt 5 e 6), **GTK** (3 e 4), **LVGL** (microcontroladores, sem FPU), **Roku** (BrightScript/SceneGraph), **Python** (Tkinter, PySide, Kivy, pygame e **Blender**; ainda fora do PyPI), **PHP** (Laravel, Symfony e WordPress; ainda fora do Packagist), **Rust** (egui, iced, Slint, Bevy e microcontroladores; ainda fora do crates.io), **HarmonyOS** (ArkTS e ArkUI; ainda fora do ohpm), **Go** (Fyne, Gio e Ebitengine; ainda sem versão publicada).
+- **Versões:** **3.3.0** (.NET **3.7.0**, Go **1.0.0**). A tabela mostra como instalar cada uma.
+- **Novas plataformas:** **Qt** (Widgets/QML, Qt 5 e 6), **GTK** (3 e 4), **LVGL** (microcontroladores, sem FPU), **Roku** (BrightScript/SceneGraph), **Python** (Tkinter, PySide, Kivy, pygame e **Blender**), **PHP** (Laravel, Symfony e WordPress), **Rust** (egui, iced, Slint, Bevy e microcontroladores), **HarmonyOS** (ArkTS e ArkUI), **Go** (Fyne, Gio e Ebitengine).
 - **Jogos em todas as plataformas:** `appdimens-games` 3.3 atende Unity, Unreal Engine 5, Godot 4, engines próprias em C/C++ e .NET — Windows, Linux, Steam Deck, Proton, macOS, iOS, Android, Web e consoles; OpenGL, Vulkan, DirectX 11/12, Metal e WebGPU; presets de FSR, DLSS, XeSS, MetalFX e TSR; FOV para ultrawide; jogos 2D, pixel art, 3D, FPS, mundo aberto e AAA.
 - **Escolha sua plataforma** na tabela [📦 Pick your platform](#-pick-your-platform) — cada uma tem guia para iniciantes.
 - **Nenhuma estratégia serve?** O novo módulo *custom* deixa você escrever a sua própria regra em uma linha, com autocomplete (`CustomScaleStrategy { (width / 360f).coerceIn(0.85f, 1.8f) }`), ou em texto num JSON compartilhado entre apps e plataformas — veja [DOCS/CUSTOM.md](DOCS/CUSTOM.md).
 - **Mesmos nomes em todas as plataformas:** `sdp`, `ssp`, `asdp`… significam a mesma coisa em todas.
 - **Assistentes de IA:** rode `npx appdimens-skills` para instalar as skills de todas as bibliotecas no seu Claude Code, Codex, Cursor, Copilot etc. ([appdimens-skills](https://github.com/bodenberg/appdimens-skills)). Cada biblioteca também traz a sua *skill*; a skill do hub está em [`skills/SKILL.md`](skills/SKILL.md).
-- **Servidor MCP:** o [appdimens-mcp](https://github.com/bodenberg/appdimens-mcp/blob/main/README.pt-BR.md) deixa qualquer agente compatível calcular tamanhos, converter designs e conferir código sem instalar as skills (ainda fora do npm).
+- **Servidor MCP:** o [appdimens-mcp](https://github.com/bodenberg/appdimens-mcp/blob/main/README.pt-BR.md) deixa qualquer agente compatível calcular tamanhos, converter designs e conferir código sem instalar as skills.
 
 ---
 

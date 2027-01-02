@@ -1,8 +1,27 @@
-# Migration — upgrading to AppDimens 3.2
+# Migration — upgrading to AppDimens 3.3
 
 **What is this page for?** If your project uses an older AppDimens version, this page tells you **what changed** and **what to type now**. If you are starting fresh, you don't need it — go to the [Guide](GUIDE.md).
 
-> Current version: **3.2.0** (Web **3.2.1**, .NET **3.6.1**; Games **3.3.0** outside Android).
+> Current version: **3.3.0** (.NET **3.7.0**, Go **1.0.0**).
+
+---
+
+## From 3.2 to 3.3
+
+Raise the version of **every** AppDimens package of the project together. No name was removed. A few calls that gave a different
+number from the other platforms were corrected, so look at these before you update:
+
+| Platform | What gives another number now |
+|---|---|
+| Games for Android | `asdp(context)`, `ftsdp(context)` and the other strategy tokens return **px**, like `sdp(context)`. They returned dp. Remove any multiplication by the density. `asdpPx(context)` did not change. |
+| .NET (`AppDimens.Net.*` 3.7.0) | `Ssp` grows with the font scale instead of shrinking; `ToFitDp`, inches, some orientation names and the height and width axes of three strategies. [Full table](https://github.com/bodenberg/appdimens-net-binding/blob/main/appdimens-net/CHANGELOG.md) |
+| Flutter | `psdpa` and the other percent names with `a`, `toSpFromMm`, `radiusFromCircumference`, and `AutoResizeText` when the system font is not at 100%. [Full table](https://github.com/bodenberg/appdimens-flutter/blob/main/CHANGELOG.md) |
+| Kotlin Multiplatform | inches, which were 25.4 times too small, and `defaultPlatformContext()` on the Web |
+| Kotlin Multiplatform outside Android, Flutter, .NET | a window of 411.43 dp is no longer read as 411 dp. Sizes move by up to 1/300 of the value in KMP (0.05 dp in `16.sdp`) and up to 1/600 in Flutter and .NET. `widthDp`, `heightDp` and `smallestWidthDp` have the exact size; the older integer fields did not change. |
+| iOS | `autoResizeText` with Dynamic Type, and the `i` names after a rotation |
+| Android | long ranges of automatic text size, by less than 0.1 px. The Compose builders of the strategy modules (`16.autoDp().asdp`) crashed in 3.2.0 and work now. |
+
+New everywhere: the [custom module](GUIDE.md), for your own scaling rule.
 
 ---
 
@@ -30,7 +49,7 @@ The other strategies (`power`, `interpolated`, `logarithmic`, `diagonal`, `perim
 
 ```kotlin
 dependencies {
-    implementation(platform("io.github.bodenberg:appdimens-dynamic-bom:3.2.0"))
+    implementation(platform("io.github.bodenberg:appdimens-dynamic-bom:3.3.0"))
     implementation("io.github.bodenberg:appdimens-dynamic")
     // add each strategy you import, e.g.:
     implementation("io.github.bodenberg:appdimens-dynamic-auto")
@@ -54,8 +73,8 @@ dependencies {
 Only the version changes; resource names (`@dimen/_16sdp`, `@dimen/_14ssp`) are the same.
 
 ```kotlin
-implementation("io.github.bodenberg:appdimens-sdps:3.2.0")
-implementation("io.github.bodenberg:appdimens-ssps:3.2.0")
+implementation("io.github.bodenberg:appdimens-sdps:3.3.0")
+implementation("io.github.bodenberg:appdimens-ssps:3.3.0")
 ```
 
 ### Kotlin Multiplatform (`appdimens-kmp`) — 1.0.x → 3.2.0
@@ -63,7 +82,7 @@ implementation("io.github.bodenberg:appdimens-ssps:3.2.0")
 The version number **jumped from 1.0.1 to 3.2.0** so that all AppDimens libraries share one version. The API is the same family API.
 
 ```kotlin
-implementation(platform("io.github.bodenberg:appdimens-kmp-bom:3.2.0"))
+implementation(platform("io.github.bodenberg:appdimens-kmp-bom:3.3.0"))
 implementation("io.github.bodenberg:appdimens-kmp")
 ```
 
@@ -72,7 +91,7 @@ Details: [CHANGELOG](https://github.com/bodenberg/appdimens-kmp/blob/main/CHANGE
 ### Apple (`appdimens-ios`) — 3.1.x → 3.2.0
 
 ```swift
-.package(url: "https://github.com/bodenberg/appdimens-ios", branch: "main")   // 3.2.0; no version tag yet
+.package(url: "https://github.com/bodenberg/appdimens-ios", from: "3.3.0")
 ```
 
 - New: zero-argument accessors (`16.sdp`, `16.ssp`) — no configuration object needed in most code.
@@ -124,7 +143,7 @@ Details: [CHANGELOG](https://github.com/bodenberg/appdimens-web/blob/main/CHANGE
 ### .NET (`appdimens-net-binding`) → 3.6.1
 
 ```bash
-dotnet add package Bodenberg.AppDimens.Maui.Sdps --version 3.6.1
+dotnet add package Bodenberg.AppDimens.Maui.Sdps --version 3.7.0
 ```
 
 - The Android bindings (`Bodenberg.AppDimens.Sdps`, `.Ssps`, `.Dynamic`) now wrap the native libraries **3.2.0**.
@@ -134,7 +153,7 @@ dotnet add package Bodenberg.AppDimens.Maui.Sdps --version 3.6.1
 ### Games (`appdimens-games`) — 2.0.1 / 3.0.0 → 3.2.0
 
 ```kotlin
-implementation(platform("io.github.bodenberg:appdimens-games-bom:3.2.0"))
+implementation(platform("io.github.bodenberg:appdimens-games-bom:3.3.0"))
 implementation("io.github.bodenberg:appdimens-games")
 ```
 

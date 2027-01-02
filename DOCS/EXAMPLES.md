@@ -2,7 +2,7 @@
 
 Every example on this page does the **same thing**: 16 of spacing, a 48-tall box and 16-size text. AppDimens then makes them look right on phones, tablets, foldables and TVs — automatically.
 
-> **Versions:** **3.2.0**, except Web (**3.2.1**), .NET (**3.6.1**) and Games, PHP, Rust and HarmonyOS (**3.3.0**). iOS, Python, LVGL, PHP, Rust, HarmonyOS and Go install from the repository for now ([how](../README.md#-pick-your-platform)).
+> **Versions:** **3.3.0** (.NET **3.7.0**, Go **1.0.0**). [How to install each one](../README.md#-pick-your-platform).
 > **Not sure which strategy to use?** Start with `sdp` / `ssp`. If your app also runs on tablets or TVs, try the `auto` versions (`asdp` / `assp`). See the [Guide](GUIDE.md).
 
 **Jump to:** [Android Compose](#android--jetpack-compose-appdimens-dynamic) · [Android Views](#android--kotlin--java-views-appdimens-dynamic) · [Android XML](#android--xml-appdimens-sdps--appdimens-ssps) · [KMP](#kotlin-multiplatform-appdimens-kmp) · [iOS](#apple--ios--macos-appdimens-ios) · [Flutter](#flutter-appdimens-flutter) · [React Native](#react-native-appdimens-react-native) · [Web](#web-appdimens-web--npm-webdimens) · [.NET](#net-appdimens-net-binding) · [PHP](#php-appdimens-php) · [Rust](#rust-appdimens-rust) · [HarmonyOS](#harmonyos-appdimens-harmonyos) · [Go](#go-appdimens-go) · [Games](#games-appdimens-games) · [Comparison](#the-same-token-on-every-platform)
@@ -15,7 +15,7 @@ Every example on this page does the **same thing**: 16 of spacing, a 48-tall box
 
 ```kotlin
 dependencies {
-    implementation(platform("io.github.bodenberg:appdimens-dynamic-bom:3.2.0"))
+    implementation(platform("io.github.bodenberg:appdimens-dynamic-bom:3.3.0"))
     implementation("io.github.bodenberg:appdimens-dynamic")        // sdp, hdp, wdp, ssp…
     implementation("io.github.bodenberg:appdimens-dynamic-auto")   // optional: asdp, assp…
 }
@@ -75,8 +75,8 @@ Ready-made `@dimen` resources. Nothing is calculated at runtime.
 
 ```kotlin
 dependencies {
-    implementation("io.github.bodenberg:appdimens-sdps:3.2.0")   // sizes: _16sdp, _48hdp, _100wdp
-    implementation("io.github.bodenberg:appdimens-ssps:3.2.0")   // text:  _16ssp
+    implementation("io.github.bodenberg:appdimens-sdps:3.3.0")   // sizes: _16sdp, _48hdp, _100wdp
+    implementation("io.github.bodenberg:appdimens-ssps:3.3.0")   // text:  _16ssp
 }
 ```
 
@@ -104,7 +104,7 @@ Runs unchanged on Android, iOS, desktop (JVM), macOS, Linux, Windows and the bro
 **1. Install** (`commonMain` dependencies)
 
 ```kotlin
-implementation(platform("io.github.bodenberg:appdimens-kmp-bom:3.2.0"))
+implementation(platform("io.github.bodenberg:appdimens-kmp-bom:3.3.0"))
 implementation("io.github.bodenberg:appdimens-kmp")
 implementation("io.github.bodenberg:appdimens-kmp-auto")   // optional
 ```
@@ -138,7 +138,7 @@ iOS 13+, iPadOS, macOS 10.15+, tvOS 13+, watchOS 7+, visionOS 1+.
 **1. Install** — Xcode › *File › Add Package Dependencies…* → `https://github.com/bodenberg/appdimens-ios`, or in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/bodenberg/appdimens-ios", branch: "main")   // 3.2.0; no version tag yet
+.package(url: "https://github.com/bodenberg/appdimens-ios", from: "3.3.0")
 // target dependency:
 .product(name: "AppDimensDynamic", package: "appdimens-ios")   // core + all common strategies
 ```
@@ -277,7 +277,7 @@ npm install webdimens
 or, without any build step:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/webdimens@3.2.1/dist/webdimens.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/webdimens@3.3.0/dist/webdimens.global.js"></script>
 ```
 
 **2. Start it once** (not needed with the CDN script)
@@ -568,7 +568,6 @@ adg_render_size r = adg_upscale_render_size(ADG_UPSCALER_FSR3, ADG_Q_QUALITY, w,
 **Android** (Compose · Kotlin · Java · NDK)
 
 ```kotlin
-// 3.3.0 is not on Maven Central yet (3.2.0 is): build it with CI=true ./gradlew publishToMavenLocal in android/
 implementation(platform("io.github.bodenberg:appdimens-games-bom:3.3.0"))
 implementation("io.github.bodenberg:appdimens-games")
 GameScreen.follow(activity)   // once, in onCreate: rotation, split screen, folding and resizing

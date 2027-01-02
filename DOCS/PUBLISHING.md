@@ -119,7 +119,7 @@ In every library, in this order:
 | 4 | PHP | [5](https://github.com/bodenberg/appdimens-php/pull/5) | `v3.3.0` | submit the repository once at Packagist |
 | 4 | HarmonyOS | [10](https://github.com/bodenberg/appdimens-harmonyos/pull/10) | `v3.3.0` | from your own computer |
 | 5 | Skills | [23](https://github.com/bodenberg/appdimens-skills/pull/23) | `v0.6.0` | the tag. Merge it only when `node scripts/verify-registries.mjs` finds every package. |
-| 6 | MCP server | none yet | `v0.1.0` | move the pins in `scripts/pins.mjs`, `npm run sync`, `npm run check`, `npm run conformance`; then as in the section above |
+| 6 | MCP server | [6](https://github.com/bodenberg/appdimens-mcp/pull/6) | `v0.1.0` | move the pins in `scripts/pins.mjs`, `npm run sync`, `npm run check`, `npm run conformance`; then as in the section above |
 
 - **.NET** carries the Android libraries inside. After step 1 is public, in its pull request: run
   `scripts/sync-aar-from-maven.sh <sdps|ssps|dynamic> 3.3.0` for each one, then `scripts/generate-docs.sh`, and wait for
@@ -130,4 +130,4 @@ In every library, in this order:
   that version of the core in a second commit, and tag it `fynedimens/v1.0.0`, `giodimens/v1.0.0` and
   `ebitendimens/v1.0.0`.
 - **Games** needs its GitHub release from the same tag; its `release.yml` makes it.
-- This hub comes with step 5: its own pull request changes the install lines, and moves the submodules to the tags.
+- This hub comes with step 5: its own pull request, [52](https://github.com/bodenberg/appdimens/pull/52), changes the install lines, and moves the submodules to the tags.
