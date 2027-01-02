@@ -11,20 +11,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Latest — in production (`main`)
 
-<<<<<<< HEAD
 ### Coordinated release: 3.3.0 — not published yet
 
 - 🚀 **Every library has the same version, 3.3.0** (.NET **3.7.0**, Go **1.0.0**), and all of them answer the 15 976 shared cases with the same numbers.
 - 🆕 In a package registry for the first time: Python (PyPI), Rust (crates.io), PHP (Packagist), HarmonyOS (ohpm), LVGL (ESP and PlatformIO), and the .NET package for games (NuGet). iOS and Go have version tags.
 - 🧩 The **custom** module, for your own scaling rule, is published for every code library.
 - ⚠️ A few calls give another number: see [From 3.2 to 3.3](DOCS/MIGRATION.md#from-32-to-33).
-=======
+
 ### The window keeps its fraction, everywhere — 2027-01-02
 
 - 📏 **One rule for windows whose size in dp is not whole** (411.43 dp): the fraction is used, never rounded or cut ([specification, section 1](conformance/SPEC.md#1-inputs)). Kotlin Multiplatform cut it, Flutter and .NET rounded it; now they follow the same rule as the other libraries.
 - 🔎 **What changes in an app:** sizes in those three libraries move by up to 1 / 300 of the value, for example 0.05 dp in `16.sdp`, and only in windows with a fraction. Android gives whole dp, so nothing changes there. The whole-number fields keep their type and value.
 - 🧪 **15 976 shared cases** (616 new, all with a fraction), answered by the formulas of the reference library.
->>>>>>> origin/main
 
 ### Documentation — 2026-12-27
 
