@@ -41,10 +41,10 @@ The Maven keys serve the five Android and Kotlin repositories, because all of th
 
 **HarmonyOS** (ohpm, package `appdimens`): no GitHub secret and no workflow that publishes. The steps are in
 [`docs/PUBLISHING.md`](https://github.com/bodenberg/appdimens-harmonyos/blob/main/docs/PUBLISHING.md) of
-`appdimens-harmonyos`. They come from third-party guides and have not been tried.
+`appdimens-harmonyos`.
 
 1. Create an account at [ohpm.openharmony.cn](https://ohpm.openharmony.cn). Do this first: the site may ask for an
-   identity check, and what it accepts from outside China is not known.
+   identity check.
 2. Create an RSA key in PEM format with a passphrase. Only the `.pub` half goes to the site; the private key stays on
    your computer. Treat it as valid for every package of the account.
 3. Copy the publish id from the account page.
@@ -55,7 +55,7 @@ version goes from a checkout of `main`, with no secret: `npm ci`, `npm login`, `
 tag `v0.1.0` starts its `release.yml`, which publishes to the MCP Registry through GitHub, also without a key. Before
 the next version, add the trusted publisher: user `bodenberg`, repository `appdimens-mcp`, workflow `release.yml`, no
 environment, allow `npm publish`. The steps are in
-[`CONTRIBUTING.md`](https://github.com/bodenberg/appdimens-mcp/blob/main/CONTRIBUTING.md); the workflow has not run yet.
+[`CONTRIBUTING.md`](https://github.com/bodenberg/appdimens-mcp/blob/main/CONTRIBUTING.md).
 
 ## After a release: documents that say "not published yet"
 

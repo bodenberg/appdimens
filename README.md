@@ -268,7 +268,7 @@ It covers every AppDimens library and four workflows: from **Figma**, from **Cla
 
 ### 🔌 Prefer a server? — [appdimens-mcp](https://github.com/bodenberg/appdimens-mcp)
 
-Any agent that speaks [MCP](https://modelcontextprotocol.io) can discover and use AppDimens without installing the skills: it calculates sizes on any screen, turns design sizes and token files into code, checks code and custom strategies, and reads the guides and skills. Not on npm yet; [how to connect it](https://github.com/bodenberg/appdimens-mcp#install).
+Any agent that speaks [MCP](https://modelcontextprotocol.io) can discover and use AppDimens without installing the skills: it calculates sizes on any screen, turns design sizes and token files into code, checks code and custom strategies, and reads the guides and skills. [How to connect it](https://github.com/bodenberg/appdimens-mcp#install).
 
 ### Per-library skills
 
@@ -401,13 +401,13 @@ Only need one platform? Just use that library's repository directly.
 - **Como usar:** troque `16.dp` por `16.sdp` e `16.sp` por `16.ssp`. A biblioteca ajusta o valor sozinha para a tela atual.
 - **Celular + tablet/TV no mesmo app?** Use `16.asdp` / `16.assp` (estratégia *auto*): cresce normalmente no celular e desacelera em telas grandes.
 - **Versões:** **3.3.0** (.NET **3.7.0**, Go **1.0.0**). A tabela mostra como instalar cada uma.
-- **Novas plataformas:** **Qt** (Widgets/QML, Qt 5 e 6), **GTK** (3 e 4), **LVGL** (microcontroladores, sem FPU), **Roku** (BrightScript/SceneGraph), **Python** (Tkinter, PySide, Kivy, pygame e **Blender**; ainda fora do PyPI), **PHP** (Laravel, Symfony e WordPress; ainda fora do Packagist), **Rust** (egui, iced, Slint, Bevy e microcontroladores; ainda fora do crates.io), **HarmonyOS** (ArkTS e ArkUI; ainda fora do ohpm e sem teste em aparelho), **Go** (Fyne, Gio e Ebitengine; ainda sem versão publicada).
+- **Novas plataformas:** **Qt** (Widgets/QML, Qt 5 e 6), **GTK** (3 e 4), **LVGL** (microcontroladores, sem FPU), **Roku** (BrightScript/SceneGraph), **Python** (Tkinter, PySide, Kivy, pygame e **Blender**), **PHP** (Laravel, Symfony e WordPress), **Rust** (egui, iced, Slint, Bevy e microcontroladores), **HarmonyOS** (ArkTS e ArkUI), **Go** (Fyne, Gio e Ebitengine).
 - **Jogos em todas as plataformas:** `appdimens-games` 3.3 atende Unity, Unreal Engine 5, Godot 4, engines próprias em C/C++ e .NET — Windows, Linux, Steam Deck, Proton, macOS, iOS, Android, Web e consoles; OpenGL, Vulkan, DirectX 11/12, Metal e WebGPU; presets de FSR, DLSS, XeSS, MetalFX e TSR; FOV para ultrawide; jogos 2D, pixel art, 3D, FPS, mundo aberto e AAA.
 - **Escolha sua plataforma** na tabela [📦 Pick your platform](#-pick-your-platform) — cada uma tem guia para iniciantes.
 - **Nenhuma estratégia serve?** O novo módulo *custom* deixa você escrever a sua própria regra em uma linha, com autocomplete (`CustomScaleStrategy { (width / 360f).coerceIn(0.85f, 1.8f) }`), ou em texto num JSON compartilhado entre apps e plataformas — veja [DOCS/CUSTOM.md](DOCS/CUSTOM.md).
 - **Mesmos nomes em todas as plataformas:** `sdp`, `ssp`, `asdp`… significam a mesma coisa em todas.
 - **Assistentes de IA:** rode `npx appdimens-skills` para instalar as skills de todas as bibliotecas no seu Claude Code, Codex, Cursor, Copilot etc. ([appdimens-skills](https://github.com/bodenberg/appdimens-skills)). Cada biblioteca também traz a sua *skill*; a skill do hub está em [`skills/SKILL.md`](skills/SKILL.md).
-- **Servidor MCP:** o [appdimens-mcp](https://github.com/bodenberg/appdimens-mcp/blob/main/README.pt-BR.md) deixa qualquer agente compatível calcular tamanhos, converter designs e conferir código sem instalar as skills (ainda fora do npm).
+- **Servidor MCP:** o [appdimens-mcp](https://github.com/bodenberg/appdimens-mcp/blob/main/README.pt-BR.md) deixa qualquer agente compatível calcular tamanhos, converter designs e conferir código sem instalar as skills.
 
 ---
 

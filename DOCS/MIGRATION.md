@@ -17,6 +17,7 @@ number from the other platforms were corrected, so look at these before you upda
 | .NET (`AppDimens.Net.*` 3.7.0) | `Ssp` grows with the font scale instead of shrinking; `ToFitDp`, inches, some orientation names and the height and width axes of three strategies. [Full table](https://github.com/bodenberg/appdimens-net-binding/blob/main/appdimens-net/CHANGELOG.md) |
 | Flutter | `psdpa` and the other percent names with `a`, `toSpFromMm`, `radiusFromCircumference`, and `AutoResizeText` when the system font is not at 100%. [Full table](https://github.com/bodenberg/appdimens-flutter/blob/main/CHANGELOG.md) |
 | Kotlin Multiplatform | inches, which were 25.4 times too small, and `defaultPlatformContext()` on the Web |
+| Kotlin Multiplatform outside Android, Flutter, .NET | a window of 411.43 dp is no longer read as 411 dp. Sizes move by up to 1/300 of the value in KMP (0.05 dp in `16.sdp`) and up to 1/600 in Flutter and .NET. `widthDp`, `heightDp` and `smallestWidthDp` have the exact size; the older integer fields did not change. |
 | iOS | `autoResizeText` with Dynamic Type, and the `i` names after a rotation |
 | Android | long ranges of automatic text size, by less than 0.1 px. The Compose builders of the strategy modules (`16.autoDp().asdp`) crashed in 3.2.0 and work now. |
 
