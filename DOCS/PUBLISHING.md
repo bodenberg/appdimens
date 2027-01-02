@@ -14,7 +14,7 @@ Publishing starts by hand or with a version tag, never with a merge. A published
 | `MAVEN_SIGNING_KEY`, `MAVEN_SIGNING_PASSWORD` | [`appdimens`](https://github.com/bodenberg/appdimens/settings/secrets/actions) | The GPG key that signed the earlier versions: the output of `gpg --armor --export-secret-keys <key id>`, and its passphrase. |
 | `PUB_CREDENTIALS` | [`appdimens-flutter`](https://github.com/bodenberg/appdimens-flutter/settings/secrets/actions) | The content of `pub-credentials.json` after `dart pub login`: `~/.config/dart/` on Linux, `~/Library/Application Support/dart/` on macOS, `%APPDATA%\dart\` on Windows. It gives access to every package of the account, so delete the secret after the release. |
 | `PLATFORMIO_AUTH_TOKEN` | [`appdimens-lvgl`](https://github.com/bodenberg/appdimens-lvgl/settings/secrets/actions) | Printed by `pio account token`, after `pio account login`. |
-| `CARGO_REGISTRY_TOKEN` | [`appdimens-rust`](https://github.com/bodenberg/appdimens-rust/settings/secrets/actions) and [`appdimens-upscaler`](https://github.com/bodenberg/appdimens-upscaler/settings/secrets/actions) | Only for the first version. One token for each repository, from [crates.io/settings/tokens](https://crates.io/settings/tokens), with the scope `publish-new` and a short expiration: crate `appdimens` for the first, crate pattern `appdimens-upscaler*` for the second. The e-mail of the crates.io account must be confirmed. |
+| `CARGO_REGISTRY_TOKEN` | [`appdimens-rust`](https://github.com/bodenberg/appdimens-rust/settings/secrets/actions) and [`appdimens-upscaler`](https://github.com/bodenberg/appdimens-upscaler/settings/secrets/actions) | Only for the first version. One token for each repository, from [crates.io/settings/tokens](https://crates.io/settings/tokens), with the scope `publish-new` and a short expiration: crate pattern `appdimens*` for the first (it also covers `appdimens-egui`, `-iced`, `-bevy` and `-winit`), crate pattern `appdimens-upscaler*` for the second. The e-mail of the crates.io account must be confirmed. |
 
 The Maven keys serve the five Android and Kotlin repositories, because all of them are published by
 [`publish-maven.yml`](../.github/workflows/publish-maven.yml) in this repository.
@@ -28,7 +28,7 @@ The Maven keys serve the five Android and Kotlin repositories, because all of th
 | NuGet: `AppDimens.Games` and `AppDimens.Games.Custom` | The same page, a second policy | Owner `bodenberg`, repository `appdimens-games`, workflow `nuget.yml`, no environment. |
 | PyPI: `appdimens` | [Publishing](https://pypi.org/manage/account/publishing/), "Add a new pending publisher" | Project `appdimens`, owner `bodenberg`, repository `appdimens-py`, workflow `publish.yml`, no environment. It does not reserve the name until the first release. |
 | ESP Component Registry: `appdimens-lvgl` | [components.espressif.com](https://components.espressif.com), "Permissions" | Create the component, then add a trusted uploader: repository `bodenberg/appdimens-lvgl`, workflow `publish.yml`. |
-| crates.io, after the first version: `appdimens`, `appdimens-upscaler`, `appdimens-upscaler-codecs`, `appdimens-upscaler-cli` | Settings of each crate, "Trusted Publishing" | Owner `bodenberg`, no environment; repository `appdimens-rust` with workflow `release.yml`, or repository `appdimens-upscaler` with workflow `publish.yml`. Then delete the secret and revoke the token. |
+| crates.io, after the first version: `appdimens`, `appdimens-egui`, `appdimens-iced`, `appdimens-bevy`, `appdimens-winit`, `appdimens-upscaler`, `appdimens-upscaler-codecs`, `appdimens-upscaler-cli` | Settings of each crate, "Trusted Publishing" | Owner `bodenberg`, no environment; repository `appdimens-rust` with workflow `release.yml`, or repository `appdimens-upscaler` with workflow `publish.yml`. Then delete the secret and revoke the token. |
 
 ## Only a tag
 
@@ -39,8 +39,7 @@ The Maven keys serve the five Android and Kotlin repositories, because all of th
 
 ## From your own computer
 
-**HarmonyOS** (ohpm, package `appdimens`): no GitHub secret and no workflow yet, because the CI does not build the
-`.har`. The steps are in
+**HarmonyOS** (ohpm, package `appdimens`): no GitHub secret and no workflow that publishes. The steps are in
 [`docs/PUBLISHING.md`](https://github.com/bodenberg/appdimens-harmonyos/blob/main/docs/PUBLISHING.md) of
 `appdimens-harmonyos`. They come from third-party guides and have not been tried.
 
@@ -64,7 +63,7 @@ Until the first release, the documents say how to install from the repository. O
 search for these texts in this hub, in the library and in `appdimens-skills`, and put the normal install line back:
 
 ```bash
-grep -rnE "not on (PyPI|Packagist|crates\.io|ohpm|npm|Maven Central)|no version tag yet|next release|not published yet|3\.3\.0 (is )?not (on|there)" --include=*.md --include=*.txt .
+grep -rnE "not on (PyPI|Packagist|crates\.io|ohpm|npm|Maven Central)|no version tag yet|next release|not published yet|3\.3\.0 (is )?not (on|there)|ainda não (está|foi|existe)" --include=*.md --include=*.txt .
 ```
 
 The README is part of most packages, so in the library itself do it in the commit that raises the version.
@@ -82,3 +81,53 @@ The README is part of most packages, so in the library itself do it in the commi
 | Games for .NET | [`appdimens-games` › NuGet](https://github.com/bodenberg/appdimens-games/actions/workflows/nuget.yml) on `main`, with `push` = `true` |
 | Upscaler | [`appdimens-upscaler` › publish](https://github.com/bodenberg/appdimens-upscaler/actions/workflows/publish.yml) on the tag, with "publish" on |
 | LVGL | [`appdimens-lvgl` › publish](https://github.com/bodenberg/appdimens-lvgl/actions/workflows/publish.yml) on the tag, with "Publish" on |
+
+## The 3.3.0 release
+
+Everything is written: one draft pull request in each repository has the version, the changelog and the texts as they
+must read once the package is public. **Merge each one only on the day**, because the documents then say that the package
+exists.
+
+In every library, in this order:
+
+1. In the pull request, put the date in the changelog, where there is one:
+   `grep -rl "— not published yet" --include=CHANGELOG.md . | xargs perl -pi -e "s/— not published yet/— $(date +%F)/"`
+2. Merge it with the CI green, and wait for the CI of `main`.
+3. Create the tag of the table on that commit. Where the workflow starts with the tag, the tag publishes.
+4. Open the page of the package and look at the version before going to the next step.
+
+| Step | Library | Pull request | Tag | What publishes |
+|---|---|---|---|---|
+| 1 | dynamic | [28](https://github.com/bodenberg/appdimens-dynamic/pull/28) | `3.3.0` | Publish to Maven Central, `ref` = the tag: `check`, `upload`, then "Publish" in the portal |
+| 1 | sdps | [9](https://github.com/bodenberg/appdimens-sdps/pull/9) | `3.3.0` | the same |
+| 1 | ssps | [10](https://github.com/bodenberg/appdimens-ssps/pull/10) | `3.3.0` | the same |
+| 1 | kmp | [14](https://github.com/bodenberg/appdimens-kmp/pull/14) | `3.3.0` | the same |
+| 1 | games | [73](https://github.com/bodenberg/appdimens-games/pull/73) | `3.3.0` | the same for Android; NuGet workflow with `push` = `true` for .NET |
+| 2 | .NET | [19](https://github.com/bodenberg/appdimens-net-binding/pull/19) | `v3.7.0` | Release, `push_nuget` = `true`. See the note below. |
+| 3 | web | [14](https://github.com/bodenberg/appdimens-web/pull/14) | `v3.3.0` | the tag |
+| 3 | React Native | [14](https://github.com/bodenberg/appdimens-react-native/pull/14) | `v3.3.0` | the tag |
+| 3 | Python | [10](https://github.com/bodenberg/appdimens-py/pull/10) | `v3.3.0` | the tag |
+| 3 | Flutter | [17](https://github.com/bodenberg/appdimens-flutter/pull/17) | `3.3.0` | the tag. First press "Enable workflow" at [publish](https://github.com/bodenberg/appdimens-flutter/actions/workflows/publish.yml): it is switched off. |
+| 3 | Rust | [7](https://github.com/bodenberg/appdimens-rust/pull/7) | `v3.3.0` | the tag |
+| 3 | Upscaler, after Rust | [3](https://github.com/bodenberg/appdimens-upscaler/pull/3) | `v0.1.0` | the workflow `publish` on the tag |
+| 4 | iOS | [21](https://github.com/bodenberg/appdimens-ios/pull/21) | `v3.3.0` | the tag is the release |
+| 4 | GTK | [9](https://github.com/bodenberg/appdimens-gtk/pull/9) | `v3.3.0` | the tag is the release |
+| 4 | Qt | [10](https://github.com/bodenberg/appdimens-qt/pull/10) | `v3.3.0` | the tag is the release |
+| 4 | Roku | [10](https://github.com/bodenberg/appdimens-roku/pull/10) | `v3.3.0` | the tag is the release |
+| 4 | LVGL | [10](https://github.com/bodenberg/appdimens-lvgl/pull/10) | `v3.3.0` | the workflow `publish` on the tag |
+| 4 | Go | [6](https://github.com/bodenberg/appdimens-go/pull/6) | `v1.0.0` | the tag is the release. See the note below. |
+| 4 | PHP | [5](https://github.com/bodenberg/appdimens-php/pull/5) | `v3.3.0` | submit the repository once at Packagist |
+| 4 | HarmonyOS | [10](https://github.com/bodenberg/appdimens-harmonyos/pull/10) | `v3.3.0` | from your own computer |
+| 5 | Skills | [23](https://github.com/bodenberg/appdimens-skills/pull/23) | `v0.6.0` | the tag. Merge it only when `node scripts/verify-registries.mjs` finds every package. |
+| 6 | MCP server | none yet | `v0.1.0` | move the pins in `scripts/pins.mjs`, `npm run sync`, `npm run check`, `npm run conformance`; then as in the section above |
+
+- **.NET** carries the Android libraries inside. After step 1 is public, in its pull request: run
+  `scripts/sync-aar-from-maven.sh <sdps|ssps|dynamic> 3.3.0` for each one, then `scripts/generate-docs.sh`, and wait for
+  the CI. Only then merge.
+- **crates.io** accepts about five new crates at once and then one every ten minutes. If a run stops for that, run it
+  again: it skips the crates that are already there.
+- **Go**: `fynedimens`, `giodimens` and `ebitendimens` are modules of their own. After the tag `v1.0.0`, make them ask for
+  that version of the core in a second commit, and tag it `fynedimens/v1.0.0`, `giodimens/v1.0.0` and
+  `ebitendimens/v1.0.0`.
+- **Games** needs its GitHub release from the same tag; its `release.yml` makes it.
+- This hub comes with step 5: its own pull request changes the install lines, and moves the submodules to the tags.
