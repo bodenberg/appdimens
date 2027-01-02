@@ -38,7 +38,8 @@ T Enumerate<T>(JsonNode? n) where T : struct => Enum.Parse<T>(S(n).Replace("_", 
 
 ScreenConfiguration Configuration(JsonNode s) => new((int)F(s["width"]), (int)F(s["height"]), (int)F(s["smallestWidth"]),
     (int)MathF.Round(F(s["density"]) * 160), F(s["fontScale"]),
-    B(s["landscape"]) ? ScreenConfiguration.OrientationLandscape : ScreenConfiguration.OrientationPortrait, 0);
+    B(s["landscape"]) ? ScreenConfiguration.OrientationLandscape : ScreenConfiguration.OrientationPortrait, 0)
+    { WidthDp = F(s["width"]), HeightDp = F(s["height"]), SmallestWidthDp = F(s["smallestWidth"]) };
 
 ScreenSnapshot Snapshot(JsonNode s) => new(F(s["width"]), F(s["height"]), F(s["smallestWidth"]), F(s["density"]), F(s["fontScale"]),
     B(s["landscape"]), B(s["multiWindow"]), Enumerate<DeviceClass>(s["device"]));

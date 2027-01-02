@@ -56,6 +56,30 @@ def factor_edge():
     return out
 
 
+# Windows whose size in dp is not whole, as desktop windows and most phones outside Android have. Rounding or cutting the
+# size moves these factors by up to 1 / 300.
+FRACTIONS = [screen(411.43, 867.43, density=2.625), screen(1280.5, 719.75, density=1.5), screen(300.4, 533.3),
+             screen(299.6, 480.4), screen(480.3, 1040.6), screen(767.6, 1024.5), screen(600.25, 600.75), screen(600.75, 600.25),
+             screen(360.5, 380.75, sw=411.43, density=2.625, multi=True)]
+
+
+def window_fraction():
+    out = []
+    for s in STRATEGIES:
+        for scr in FRACTIONS:
+            for q in (AXES if STRATEGIES.index(s) < 7 else AXES[:1]):
+                for a in (False, True):
+                    out.append({"strategy": s, "qualifier": q, "inverter": "DEFAULT", "aspectRatio": a,
+                                "ignoreMultiWindow": False, "sensitivity": None, "screen": scr})
+    for s in STRATEGIES[:7]:
+        for scr in FRACTIONS[:2]:
+            for q in AXES:
+                for i in VALID_INVERTERS[q]:
+                    out.append({"strategy": s, "qualifier": q, "inverter": i, "aspectRatio": False,
+                                "ignoreMultiWindow": False, "sensitivity": None, "screen": scr})
+    return out
+
+
 PREFIX = dict(zip(STRATEGIES, ["", "a", "p", "pw", "f", "i", "log", "dg", "pr", "ft", "fl", "d"]))
 TOKENS = {"s": ["", "Ph", "Lh", "Pw", "Lw"], "h": ["", "Lw", "Pw"], "w": ["", "Lh", "Ph"]}
 
@@ -86,7 +110,7 @@ def size():
 def space():
     return [{"percent": p, "axis": q, "screen": sc}
             for p in (0.0, 10.0, 33.3, 100.0, 150.0, -5.0) for q in AXES
-            for sc in (screen(411, 891, density=2.625), screen(800, 400, sw=800, multi=True))]
+            for sc in (screen(411, 891, density=2.625), screen(800, 400, sw=800, multi=True), FRACTIONS[0], FRACTIONS[1])]
 
 
 def units():

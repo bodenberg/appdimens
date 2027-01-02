@@ -18,7 +18,7 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SUITES = ["factors", "factors-edge", "names", "size", "space", "units", "radius", "resize", "resize-steps", "expressions", "documents", "custom", "custom-edge"]
+SUITES = ["factors", "factors-edge", "window-fraction", "names", "size", "space", "units", "radius", "resize", "resize-steps", "expressions", "documents", "custom", "custom-edge"]
 KERNEL = {"relative": 3e-6, "absolute": 1e-6}
 
 
