@@ -40,9 +40,10 @@ python3 conformance/run.py -- appdimens-go/bin/conformance   # after `go build -
 |---|---|---|---|
 | `factors` | 10 600 | 12 strategies × 11 axis and inverter variants × 4 flags × 20 screens, plus custom sensitivity | 2, 3 |
 | `factors-edge` | 1 038 | thresholds, extreme sizes, windows smaller than the device | 2, 3 |
+| `window-fraction` | 580 | windows whose size in dp is not whole | 1, 3 |
 | `names` | 1 584 | every public short name of the reference | 5 |
 | `size` | 360 | dp, sp and em, logical and in pixels | 4 |
-| `space` | 36 | percentage of the window | 6 |
+| `space` | 72 | percentage of the window | 6 |
 | `units` | 120 | mm, cm and inches | 7 |
 | `radius` | 16 | radius from diameter or circumference | 7 |
 | `resize` | 55 | largest step that fits | 8 |
@@ -51,7 +52,7 @@ python3 conformance/run.py -- appdimens-go/bin/conformance   # after `go build -
 | `documents` | 72 | which JSON documents are accepted | 9.1 |
 | `custom` | 540 | the shared custom-strategy fixture | 9 |
 | `custom-edge` | 665 | rule borders, inheritance, presets, bounds, font policies | 9 |
-| **Total** | **15 360** | | |
+| **Total** | **15 976** | | |
 
 ## Write an adapter
 
@@ -81,7 +82,7 @@ Run on 2026-12-27.
 
 | Implementation | Passed | Failed | Not supported |
 |---|---|---|---|
-| Independent oracle, `appdimens-py`, `appdimens-web`, `appdimens-react-native`, `appdimens-php`, `appdimens-rust`, `appdimens-harmonyos`, `appdimens-go`, `appdimens-flutter`, `appdimens-net-binding`, `appdimens-kmp` (JVM and JavaScript), `appdimens-roku`, C core (`appdimens-gtk`, `-qt`, `-lvgl`, native games) | 15 360 | 0 | 0 |
+| Independent oracle, `appdimens-py`, `appdimens-web`, `appdimens-react-native`, `appdimens-php`, `appdimens-rust`, `appdimens-harmonyos`, `appdimens-go`, `appdimens-flutter`, `appdimens-net-binding`, `appdimens-kmp` (JVM and JavaScript), `appdimens-roku`, C core (`appdimens-gtk`, `-qt`, `-lvgl`, native games) | 15 976 | 0 | 0 |
 
 `appdimens-ios` and `appdimens-games` (.NET, Unity, Godot) run the cases in their own workflows. `appdimens-dynamic` is the
 reference: the vectors come from its source.

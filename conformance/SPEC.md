@@ -27,6 +27,12 @@ A result depends only on the value, the options of the call and this snapshot of
 | `multiWindow` | the app shares the screen with another app |
 | `device` | `phone`, `tablet`, `desktop`, `tv`, `watch`, `car` or `vr`. Without a better source: tablet from `smallestWidth` ≥ 600, otherwise phone |
 
+**The window keeps its fraction.** `width`, `height` and `smallestWidth` are real numbers. When the platform gives a size that is
+not a whole number of dp (1080 pixels at density 2.625 are 411.43 dp), a library must use it as it is: not rounded, not cut, in
+every formula, percentage, comparison and cache key. A public field that has to stay a whole number may exist next to the exact one,
+but no result may come from it. Android is the one exception: its `Configuration` already gives whole dp, and the
+libraries that read it use what it gives. The same window then differs by less than 1 dp, which moves a factor by less than 1 / 300.
+
 Constants:
 
 | Name | Value |

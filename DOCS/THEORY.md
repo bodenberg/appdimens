@@ -4,7 +4,7 @@
 > **In plain words.** This page is the *math* behind AppDimens: the exact formula each strategy uses to turn your `16` into the right size for the current screen.
 > **You don't need it to use the libraries** — for that, read the [Beginner's Guide](GUIDE.md) and [Examples](EXAMPLES.md).
 > Read on if you want to know *why* the sizes come out the way they do, or to check that every platform computes the same numbers.
-> The formulas are identical in all AppDimens libraries: Android, KMP, iOS, Flutter, React Native, Web, .NET, Qt, GTK, LVGL, Roku, Python, PHP, Rust, HarmonyOS, Go and Games. The [conformance kit](../conformance/README.md) checks each one with the same 15 360 cases.
+> The formulas are identical in all AppDimens libraries: Android, KMP, iOS, Flutter, React Native, Web, .NET, Qt, GTK, LVGL, Roku, Python, PHP, Rust, HarmonyOS, Go and Games. The [conformance kit](../conformance/README.md) checks each one with the same 15 976 cases.
 > `appdimens-sdps` and `appdimens-ssps` (Android XML) offer only the `scaled` strategy, as ready-made resources.
 
 A formal, library-faithful account of the scaling kernels published by
@@ -140,7 +140,7 @@ and
 | Symbol | Definition | Value | Source |
 |:---:|:---|:---|:---|
 | $b$ | Design token (the receiver of `.sdp`, `.psdp`, `.asdp`, …) | user‑supplied $\text{dp}$ or $\text{sp}$ | API |
-| $w, h$ | `screenWidthDp`, `screenHeightDp` of the active window | runtime | `Configuration` |
+| $w, h$ | `screenWidthDp`, `screenHeightDp` of the active window, [with the fraction](../conformance/SPEC.md#1-inputs) where the platform gives one (Android gives whole dp) | runtime | `Configuration` |
 | $sw$ | `smallestScreenWidthDp` (the orientation‑invariant short side) | runtime | `Configuration` |
 | $s_{\min}, s_{\max}$ | $\min(w,h)$, $\max(w,h)$ | runtime | derived |
 | $W_0$ | Reference shorter side | $300\,\text{dp}$ | `BASE_WIDTH_DP` |

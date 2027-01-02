@@ -4,8 +4,9 @@
     python3 conformance/reference/generate.py --source ../appdimens-dynamic
     python3 conformance/reference/generate.py --source ../appdimens-dynamic --check
 
-The Kotlin sources are compiled as they are on a plain JVM; only `android.*` is stubbed
-(needs JDK 17+ and Gradle, no Android SDK). `--check` fails when the committed vectors
+The Kotlin sources are compiled on a plain JVM; only `android.*` is stubbed (needs JDK 17+ and Gradle, no Android SDK).
+One thing is changed: the window sizes, whole numbers on Android, become Float, so that the same formulas also answer for the
+windows with a fraction that other platforms have. Whole sizes give the same bits either way. `--check` fails when the committed vectors
 differ from what the reference produces.
 """
 import argparse
@@ -30,6 +31,7 @@ PKG = "com/appdimens/dynamic"
 SUITES = {
     "factors-edge": ("factor", "Thresholds, windows smaller than the device, extreme sizes and custom sensitivity.",
                      {"relative": 3e-6, "absolute": 1e-6}),
+    "window-fraction": ("factor", "Windows whose size in dp has a fraction. It must be kept.", {"relative": 3e-6, "absolute": 1e-6}),
     "names": ("name", "What each public short name computes (base 16, dp).", {"relative": 3e-6, "absolute": 1e-6}),
     "size": ("size", "Values in dp, text (sp) and text without font scale (em), logical and in pixels.",
              {"relative": 3e-6, "absolute": 1e-6}),
@@ -51,6 +53,22 @@ def write(path, text):
         f.write(text)
 
 
+def fractional_windows(src):
+    """Makes the window sizes Float in the copied sources."""
+    path = os.path.join(src, "android/content/res/Configuration.kt")
+    text = open(path, encoding="utf8").read()
+    text, n = re.subn(r"(var (?:screenWidthDp|screenHeightDp|smallestScreenWidthDp)) = 0\b", r"\1 = 0f", text)
+    write(path, text)
+    path = os.path.join(src, "dyn/DimenMetrics.kt")
+    text = open(path, encoding="utf8").read()
+    text, m = re.subn(r"(val (?:screenWidthDp|screenHeightDp|smallestScreenWidthDp)): Int\b", r"\1: Float", text)
+    text = re.sub(r"((?:screenWidthDp|screenHeightDp|smallestScreenWidthDp) = \d+)\b", r"\1f", text)
+    text = text.replace(".coerceAtLeast(0)", ".coerceAtLeast(0f)")
+    write(path, text)
+    if (n, m) != (3, 3):
+        sys.exit("the window sizes of the reference changed: update fractional_windows")
+
+
 def build_project(source, build):
     """Copies the reference sources into a JVM project."""
     spec = importlib.util.spec_from_file_location("parity_generate", os.path.join(source, "tools/parity/generate.py"))
@@ -70,6 +88,7 @@ def build_project(source, build):
     for f in os.listdir(custom):
         if f != "AndroidScreen.kt":
             shutil.copy(os.path.join(custom, f), os.path.join(src, "dyn"))
+    fractional_windows(src)
     # DimenCache pulls in most of Android, so only its constants and calculateRawScaling are copied.
     cache = open(os.path.join(core, "core/DimenCache.kt"), encoding="utf8").read()
     consts = [line for line in cache.splitlines()
@@ -160,7 +179,8 @@ def main():
     source = os.path.abspath(args.source)
 
     screens, table = parity_cases(source)
-    inputs = {"factors-edge": cases.factor_edge(), "names": cases.names(), "size": cases.size(), "space": cases.space(), "units": cases.units(), "radius": cases.radius(),
+    inputs = {"factors-edge": cases.factor_edge(), "window-fraction": cases.window_fraction(),
+              "names": cases.names(), "size": cases.size(), "space": cases.space(), "units": cases.units(), "radius": cases.radius(),
               "resize": cases.resize(), "resize-steps": cases.resize_steps(), "expressions": cases.expressions(), "custom-edge": cases.custom_edge(),
               "documents": cases.documents()}
     requests = [("factor", c) for c in table]
