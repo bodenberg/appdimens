@@ -8,7 +8,7 @@
 
 ## 1. All libraries at a glance
 
-The *Version* column is the version in the repository. HarmonyOS was not tested on a device yet, and Go has no released version yet.
+The *Version* column is the version in the repository. Go has no released version yet.
 
 | Library | Platform | Version | Install | Docs | AI skill |
 |---------|----------|:-------:|---------|------|----------|

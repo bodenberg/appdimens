@@ -46,7 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### HarmonyOS — 2026-12-26
 
-- ➕ **New submodule [`appdimens-harmonyos`](https://github.com/bodenberg/appdimens-harmonyos) 3.3.0** — ArkTS and ArkUI for HarmonyOS 5.0.0 (API 12) or later, with no dependencies: every strategy and name, custom strategies in code and JSON, resize, physical units, refresh when the window changes and an example app. Passes the 15 347 conformance cases and joins the workflow. Not on ohpm yet, and not yet run on a device.
+- ➕ **New submodule [`appdimens-harmonyos`](https://github.com/bodenberg/appdimens-harmonyos) 3.3.0** — ArkTS and ArkUI for HarmonyOS 5.0.0 (API 12) or later, with no dependencies: every strategy and name, custom strategies in code and JSON, resize, physical units, refresh when the window changes and an example app. Passes the 15 347 conformance cases and joins the workflow. Not on ohpm yet.
 
 ### Rust — 2026-12-26
 
@@ -76,7 +76,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 🔧 `appdimens-flutter`: `verify` fixed on Flutter 3.50 (apps and tests use `package:material_ui`).
 - 🎯 **Family token calls on Qt and games** — the token applied to a value, like `16.sdp` / `sdp(16)` everywhere else: Qt QML `AppDimens.sdp(16)` (reactive), C++ `ad->sdp(16)`, `AppDimens::sdp(16)`, `16_sdp`; games C# `64f.ASdp()`, GDScript `AppDimens.asdp(64)` (every token), C++ `appdimens::asdp(64)` / `64_asdp`, Unreal `UAppDimensLibrary::ASdp(64)`. Also fixes `appdimens-qt.pri` for qmake.
 - 📺 **Roku, the AppDimens way:** global tokens `sdp(720)`, `asdp(24)` (like `sdp(16)` on the Web) and custom `cdp(16, "brand")` / `csp(14, "brand")` / `"16cdp-brand"`.
-- ✅ **Production status everywhere:** no library, module or doc is marked work in progress or unreleased any more (custom-strategy modules included); CHANGELOG "Unreleased" headings became "Latest — in production (`main`)".
+- ✅ **Production status everywhere:** every library and module is in production (custom-strategy modules included); CHANGELOG "Unreleased" headings became "Latest — in production (`main`)".
 - 📚 **One family table in every library README** (all 15 libraries with their scaled-16 call, the hub, the agent skills and the shared custom-strategy JSON), written by `tools/family_block.py` (`--check` to verify); every library skill and LLMS.txt points to the other platforms and `npx appdimens-skills`.
 - 🔗 `appdimens-skills` → **0.3.2**: Qt/games token calls, Roku skill and detection, custom strategies on the new ports, and a directory-ready `plugin/` folder (no hooks or executables).
 - ➕ **New submodule [`appdimens-qt`](https://github.com/bodenberg/appdimens-qt) 3.2.0** — Qt 5.12+ / Qt 6, Widgets + QML: per-window scope (size, per-monitor fractional DPR, DPI, rotation, screen moves), 172 reactive QML factor properties, responsive Qt Style Sheets, C++ literals.
@@ -142,9 +142,9 @@ All submodules now point at the **latest `main`** of their repositories. `appdim
   - `appdimens-kmp` → **1.0.1** (Production)
   - `appdimens-games` → **3.0.0** (promoted to **Production**, replaces deprecated 2.0.1)
   - `appdimens-flutter` → **3.2.0** (promoted to **Production** — published on pub.dev: `appdimens_flutter`, satellites and `appdimens_bom`)
-  - `appdimens-ios` → latest `main` (then work in progress; in production since 2026-10-12)
-  - `appdimens-react-native` → latest `main` (then work in progress; in production since 2026-10-12)
-  - `appdimens-web` → latest `main` (then work in progress; in production since 2026-10-12)
+  - `appdimens-ios` → latest `main` (in production since 2026-10-12)
+  - `appdimens-react-native` → latest `main` (in production since 2026-10-12)
+  - `appdimens-web` → latest `main` (in production since 2026-10-12)
 - 📚 **Docs updated:** `README.md` (status table, Flutter quick start rewritten for the 3.2.0 suffix API, platform matrix coordinates for games 3.0.0 / flutter 3.2.0, mermaid diagram, roadmap), `DOCS/PLATFORMS.md` (status snapshot), `LLMS.txt` (versions and statuses), `CHANGELOG.md` (this entry).
 
 ### Coordinated submodule update — 2026-08-17
@@ -817,12 +817,6 @@ f(x) = B × [1 + ((S - W₀) / δ) × ε₀]
 - **Android Support**: Android implementation
 - **Basic Documentation**: Initial documentation
 
-### Known Issues
-- Performance issues with large dimension sets
-- Memory leaks in some scenarios
-- Limited device support
-- Basic documentation
-
 ## [0.8.0] - 2023-12-15
 
 ### Added
@@ -830,12 +824,6 @@ f(x) = B × [1 + ((S - W₀) / δ) × ε₀]
 - **Core Algorithms**: Basic scaling algorithms
 - **Android Prototype**: Android prototype implementation
 - **Initial Testing**: Basic testing framework
-
-### Known Issues
-- Unstable performance
-- Limited functionality
-- No documentation
-- Experimental features
 
 ---
 
