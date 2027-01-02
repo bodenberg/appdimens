@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Latest — in production (`main`)
 
+### The window keeps its fraction, everywhere — 2027-01-02
+
+- 📏 **One rule for windows whose size in dp is not whole** (411.43 dp): the fraction is used, never rounded or cut ([specification, section 1](conformance/SPEC.md#1-inputs)). Kotlin Multiplatform cut it, Flutter and .NET rounded it; now they follow the same rule as the other libraries.
+- 🔎 **What changes in an app:** sizes in those three libraries move by up to 1 / 300 of the value, for example 0.05 dp in `16.sdp`, and only in windows with a fraction. Android gives whole dp, so nothing changes there. The whole-number fields keep their type and value.
+- 🧪 **15 976 shared cases** (616 new, all with a fraction), answered by the formulas of the reference library.
+
 ### Documentation — 2026-12-27
 
 - 📚 **Every guide, formula and link of the hub and of the libraries was compared with the code.** No calculation changed.

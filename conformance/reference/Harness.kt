@@ -29,10 +29,11 @@ private fun Obj.b(k: String) = this[k] as Boolean
 private fun Obj.s(k: String) = this[k] as String
 private fun Obj.o(k: String) = this[k] as Obj
 
+/** The window fields are Float here, see generate.py. */
 private fun configuration(s: Obj) = Configuration().apply {
-    screenWidthDp = s.f("width").toInt()
-    screenHeightDp = s.f("height").toInt()
-    smallestScreenWidthDp = s.f("smallestWidth").toInt()
+    screenWidthDp = s.f("width")
+    screenHeightDp = s.f("height")
+    smallestScreenWidthDp = s.f("smallestWidth")
     densityDpi = (s.f("density") * 160).roundToInt()
     fontScale = s.f("fontScale")
     orientation = if (s.b("landscape")) Configuration.ORIENTATION_LANDSCAPE else Configuration.ORIENTATION_PORTRAIT

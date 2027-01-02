@@ -34,7 +34,7 @@ TV      →    58 dp   ✅ still readable
 ```
 
 - ✅ **Same names on every platform** — `sdp`, `ssp`, `asdp`… mean the same thing on Android, iOS, Flutter, React Native, Web, .NET, Qt, GTK, LVGL, Roku, Python, PHP, Rust, HarmonyOS, Go and in games.
-- ✅ **Production-ready** — every library passes the same 15 360 calculation tests. The table below says how to install each one: most are in their package registry, and the newest ones install from the repository for now (HarmonyOS was not tested on a device yet).
+- ✅ **Production-ready** — every library passes the same 15 976 calculation tests. The table below says how to install each one: most are in their package registry, and the newest ones install from the repository for now (HarmonyOS was not tested on a device yet).
 - ✅ **Tiny and fast** — a calculation takes a few nanoseconds.
 - ✅ **Free and open source** — Apache 2.0.
 
@@ -348,7 +348,7 @@ This hub includes every library as a **Git submodule** (a link to another reposi
 ```text
 appdimens/                   ← you are here (the hub: docs + shared ideas)
 ├── DOCS/                    ← guides, examples, theory, migration
-├── conformance/             ← the exact rules and 15 360 neutral test cases for every library
+├── conformance/             ← the exact rules and 15 976 neutral test cases for every library
 ├── skills/                  ← hub AI skill (routes to the right library)
 ├── appdimens-dynamic/       ← Android Compose / Kotlin / Java
 ├── appdimens-sdps/          ← Android XML sizes
